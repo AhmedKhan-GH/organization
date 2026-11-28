@@ -169,6 +169,11 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     assert "fonts.googleapis.com" not in guide_html
     # Only the product name in the header title uses the display face
     assert '<span class="sb-wordmark">Sample</span> Project' in guide_html
+    # The default features leave out navigation.prune: an inactive section keeps its pages, and its chevron is a
+    # toggle for the section, not a link to its first page.
+    assert "md-nav__item--pruned" not in guide_html
+    assert 'href="../roadmap/core/"' in guide_html
+    assert 'for="__nav_3" id="__nav_3_label"' in guide_html
 
     # Contents tree hook
     contents_html = (site_dir / "contents" / "index.html").read_text(encoding="utf-8")

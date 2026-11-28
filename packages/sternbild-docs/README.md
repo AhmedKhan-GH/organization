@@ -22,6 +22,8 @@ uv pip install -e /path/to/organization/packages/sternbild-docs
 
 Add `sternbild` to the `plugins` list in `mkdocs.yml`. The plugin places the shared theme ahead of Material for MkDocs and behind any project `custom_dir`. When a project declares a minimal `theme: {name: material}` block, the plugin sets Sternbild defaults for slate colors, local fonts, and navigation features.
 
+The default navigation features are `navigation.tabs`, `navigation.sections`, `navigation.indexes` and `navigation.tracking`. They do not include `navigation.prune`, because prune turns each closed section into a link to its first page. Without prune, a section chevron opens or closes the section at every width, and a section title opens the section index page when the section has one. A project that sets its own feature list must also leave out `navigation.prune` to get this behavior.
+
 ```yaml
 theme:
   name: material

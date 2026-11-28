@@ -28,11 +28,13 @@ DEFAULT_PALETTE = {
     "accent": "custom",
 }
 
+# navigation.prune is left out: it replaces every inactive section with a plain link to its first page, so in the
+# narrow drawer a section's chevron opens a page instead of the section. Without it, each chevron opens or closes
+# its section, and a section title opens the section's index page (navigation.indexes) at every width.
 DEFAULT_FEATURES = [
     "navigation.tabs",
     "navigation.sections",
     "navigation.indexes",
-    "navigation.prune",
     "navigation.tracking",
     "toc.follow",
     "content.code.copy",
