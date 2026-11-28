@@ -1,3 +1,3 @@
 """Shared MkDocs theme, roadmap plugin, brand assets, and documentation checks."""
 
-__version__ = "1.0.1"
+__version__ = "2.0.0"
