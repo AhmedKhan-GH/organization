@@ -52,6 +52,10 @@ plugins:
 
 A project can give its docs one page with the full site navigation, for example `docs/contents.md` with the `<!-- docs-tree -->` marker under its title. The package `main.html` replaces the marker with a tree that Material's own navigation macro draws, the same macro that draws the sidebar. Thus the tree has the same look and the same behavior as the sidebar: a chevron opens or closes its section, and a section title opens the section index page. Each section starts closed. A project that sets `extra.homepage` to this page makes the header logo open it.
 
+## Roadmap Navigation
+
+The plugin generates the roadmap pillar pages and the candidate pages, and the project lists them in hand-written `.nav.yml` files. The file `docs/roadmap/.nav.yml` lists the roadmap index page and each pillar page. The file `docs/roadmap/candidates/.nav.yml` lists the candidates index page and each candidate page in the roadmap pillar order. The root `.nav.yml` gives the candidates folder its own section, for example `- Candidates: roadmap/candidates`. Then a candidate page shows the sidebar as a roadmap pillar page does, and both index pages keep their full-width windows. The `check-roadmap` command reports a page that is not in its `.nav.yml` file, and candidate pages in a different order.
+
 ## Brand Assets
 
 Canonical brand files stay in `sternbild_docs/assets/brand/`. The plugin exposes them to MkDocs at build time and does not duplicate files inside the package or across repositories.
@@ -68,7 +72,7 @@ The `sternbild-docs` command checks documentation headings, validates roadmap re
 | Command | Purpose |
 |---|---|
 | `sternbild-docs check-headings [PATH ...]` | Checks H1, H2, and H3 Markdown headings against the Title Case rule. Defaults to `docs/`. Supports `--root`, `--list`, and `--extra-words`. |
-| `sternbild-docs check-roadmap [--root DIR]` | Validates roadmap YAML schemas, ids, dependency graphs, docs links, `.nav.yml` entries, privacy rules, and optional coverage or candidates folders. Supports `--strict-titles` and `--strict-core-scope`. |
+| `sternbild-docs check-roadmap [--root DIR]` | Validates roadmap YAML schemas, ids, dependency graphs, docs links, `.nav.yml` entries for pillar and candidate pages, the order of candidate pages, privacy rules, and optional coverage or candidates folders. Supports `--strict-titles` and `--strict-core-scope`. |
 | `sternbild-docs build-roadmap --out DIR` | Writes generated roadmap Markdown pages, `roadmap/graph.json`, and `roadmap.json` under the output folder. |
 
 ## Verification

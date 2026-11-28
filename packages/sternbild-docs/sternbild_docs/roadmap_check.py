@@ -377,6 +377,45 @@ def check_candidates(
     return sum(len(d["candidates"]) for _, _, d in groups), len(groups)
 
 
+NAV_PAGE = re.compile(r"^\s*-\s*(?:[^:\n]+:\s*)?([^\s:]+\.md)\s*$", re.M)
+
+
+def _check_candidates_nav(
+    root: Path,
+    features: dict[str, tuple[str, dict]],
+    errors: list[str],
+    roadmap_dir: Path,
+    candidates_dir: Path,
+) -> None:
+    """Check that hand-written candidates navigation lists every candidate page in the roadmap pillar order."""
+    nav_rel = "docs/roadmap/%s/.nav.yml" % roadmap_build.CANDIDATES
+    nav_path = root / nav_rel
+    if not nav_path.is_file():
+        return
+    try:
+        pillars = roadmap_build.read_candidates(
+            root,
+            {fid: feat for fid, (_, feat) in features.items()},
+            roadmap_dir=roadmap_dir,
+            candidates_dir=candidates_dir,
+        )
+    except roadmap_build.RegistryError:
+        return  # check_candidates reports the cause.
+    listed = NAV_PAGE.findall(nav_path.read_text(encoding="utf-8"))
+    expected = [p["slug"] + ".md" for p in pillars]
+    for page in expected:
+        if page not in listed:
+            errors.append(
+                "%s/%s.yml: -: %s does not list the candidates page %s"
+                % (roadmap_build.CANDIDATES, page[:-3], nav_rel, page)
+            )
+    if [page for page in listed if page in expected] != [page for page in expected if page in listed]:
+        errors.append(
+            "%s: -: the candidate pages are not in the roadmap pillar order, which is %s"
+            % (nav_rel, ", ".join(expected))
+        )
+
+
 def run_checks(
     root: Path | str,
     *,
@@ -638,6 +677,7 @@ def run_checks(
             candidates_dir=cand_path,
             required=bool(check_candidates_enabled),
         )
+        _check_candidates_nav(root_path, features, errors, rm_dir, cand_path)
 
     status_counts = Counter(f["status"] for _, f in features.values())
     active_statuses = [s for s in STATUSES if status_counts[s] > 0]

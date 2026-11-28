@@ -185,6 +185,68 @@ def test_check_roadmap_optional_coverage_and_candidates(tmp_path: Path):
     assert any("depends_on COR-99, which does not exist" in e for e in errors_bad)
 
 
+def test_candidate_pages_go_in_nav_and_check_their_order(tmp_path: Path):
+    repo = _make_sample_repo(tmp_path)
+    (repo / "candidates").mkdir()
+    (repo / "candidates" / "core.yml").write_text(
+        "pillar: COR\n"
+        "title: Core Engine\n"
+        "proposed: false\n"
+        "candidates:\n"
+        "  - key: compact-log\n"
+        "    title: Log Compaction\n"
+        "    summary: Compacts old event segments.\n"
+        "    serves: Reduces storage use.\n"
+        "    origin: plan-idea\n"
+        "    depends_on: [COR-01]\n",
+        encoding="utf-8",
+    )
+    (repo / "candidates" / "datasets.yml").write_text(
+        "pillar: DAT\n"
+        "title: Datasets\n"
+        "proposed: true\n"
+        "description: Dataset loading and inspection.\n"
+        "candidates:\n"
+        "  - key: dataset-browser\n"
+        "    title: Dataset Browser\n"
+        "    summary: Shows the samples of a dataset.\n"
+        "    serves: Finds bad samples early.\n"
+        "    origin: field\n"
+        "    depends_on: []\n",
+        encoding="utf-8",
+    )
+
+    # The candidate pillar pages can go in the navigation, as the roadmap pillar pages do.
+    generated = {src: in_nav for src, _, in_nav in roadmap.generate(repo, candidates_dir=repo / "candidates")}
+    assert generated["roadmap/candidates/index.md"] is True
+    assert generated["roadmap/candidates/core.md"] is True
+    assert generated["roadmap/candidates/datasets.md"] is True
+    assert generated["roadmap/cor-01.md"] is False
+
+    # Without a candidates .nav.yml there is nothing to check.
+    errors, _, _ = roadmap_check.run_checks(repo)
+    assert errors == []
+
+    nav = repo / "docs" / "roadmap" / "candidates" / ".nav.yml"
+    nav.parent.mkdir()
+    nav.write_text("nav:\n  - index.md\n  - core.md\n  - datasets.md\n", encoding="utf-8")
+    errors, _, _ = roadmap_check.run_checks(repo)
+    assert errors == []
+
+    nav.write_text("nav:\n  - index.md\n  - Core: core.md\n", encoding="utf-8")
+    errors, _, _ = roadmap_check.run_checks(repo)
+    assert errors == [
+        "candidates/datasets.yml: -: docs/roadmap/candidates/.nav.yml does not list the candidates page datasets.md"
+    ]
+
+    nav.write_text("nav:\n  - index.md\n  - datasets.md\n  - core.md\n", encoding="utf-8")
+    errors, _, _ = roadmap_check.run_checks(repo)
+    assert errors == [
+        "docs/roadmap/candidates/.nav.yml: -: the candidate pages are not in the roadmap pillar order, "
+        "which is core.md, datasets.md"
+    ]
+
+
 def test_cli_check_roadmap_and_build_roadmap(tmp_path: Path, capsys):
     repo = _make_sample_repo(tmp_path / "repo")
     out_dir = tmp_path / "out"

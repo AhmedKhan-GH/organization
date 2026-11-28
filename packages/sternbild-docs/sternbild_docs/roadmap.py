@@ -939,13 +939,15 @@ def generate(
             )
         )
     if cand:
+        # The candidate pages can go in the navigation, as the pillar pages do. A docs/roadmap/candidates/.nav.yml
+        # that lists them in the order of read_candidates puts them under Candidates in the roadmap pillar order.
         out.append(("roadmap/%s/index.md" % CANDIDATES, candidates_index(), True))
         for pillar in cand:
             out.append(
                 (
                     "roadmap/%s/%s.md" % (CANDIDATES, pillar["slug"]),
                     candidates_page(pillar, features, by_prefix),
-                    False,
+                    True,
                 )
             )
         out.append(("roadmap/candidates.json", candidates_json(cand, features), True))

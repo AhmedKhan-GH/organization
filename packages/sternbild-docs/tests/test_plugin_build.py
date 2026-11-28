@@ -98,8 +98,18 @@ def _write_sample_site(
             "    depends_on: [COR-01]\n",
             encoding="utf-8",
         )
-        (root / "docs" / "roadmap" / ".nav.yml").write_text(
-            "nav:\n  - index.md\n  - core.md\n  - candidates/index.md\n",
+        # The candidate pages are generated, and a hand-written .nav.yml in their folder lists them.
+        (root / "docs" / "roadmap" / "candidates").mkdir()
+        (root / "docs" / "roadmap" / "candidates" / ".nav.yml").write_text(
+            "nav:\n  - index.md\n  - core.md\n",
+            encoding="utf-8",
+        )
+        (root / "docs" / ".nav.yml").write_text(
+            "nav:\n"
+            "  - index.md\n"
+            "  - guide.md\n"
+            "  - roadmap\n"
+            "  - Candidates: roadmap/candidates\n",
             encoding="utf-8",
         )
 
@@ -288,6 +298,13 @@ def test_mkdocs_strict_build_with_optional_candidates(tmp_path: Path):
     ).read_text(encoding="utf-8")
     assert "assets/candidates.css" in cand_pillar
     assert "Cold Archive" in cand_pillar
+    # The candidate pillar page is in the sidebar under Candidates, like a roadmap pillar page under Roadmap: the
+    # Candidates title opens the navigator index, and the pillar page is the active link.
+    assert 'class="md-nav__link md-nav__link--active"' in cand_pillar
+    assert 'href="../"' in cand_pillar
+    guide_html = (site_dir / "guide" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../roadmap/candidates/"' in guide_html
+    assert 'href="../roadmap/candidates/core/"' in guide_html
 
 
 def test_custom_dir_precedence_explicit_logo_contents_off_and_mermaid(tmp_path: Path):
