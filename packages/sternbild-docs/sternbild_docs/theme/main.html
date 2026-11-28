@@ -37,9 +37,9 @@
   {% endif %}
 {% endblock %}
 
-{#- Material's partials/content.html, with the page table of contents inserted after the first </h1>. The list is
-    built from page.toc: H2 headings with their H3 headings nested. It is omitted when the page hides its toc or has
-    fewer than two H2 headings. When the contents option is on, the <!-- docs-tree --> marker in a page becomes the
+{#- Material's partials/content.html, with the page headings inserted after the first </h1> (partials/sb-toc.html). The
+    list is built from page.toc: H2 headings with their H3 headings nested. It is omitted when the page hides its toc or
+    has fewer than two H2 headings. When the contents option is on, the <!-- docs-tree --> marker in a page becomes the
     whole site navigation (partials/sb-tree.html). -#}
 {% block content %}
   {% set sb_html = page.content %}
@@ -56,8 +56,7 @@
   {% endif %}
   {% set sb_toc = page.toc | first %}
   {% set sb_toc = sb_toc.children if (sb_toc and sb_toc.level == 1) else page.toc %}
-  {% set sb_h2 = sb_toc | selectattr("level", "equalto", 2) | list %}
-  {% if sb_h2 | length >= 2 and not (page.meta and page.meta.hide and "toc" in page.meta.hide) %}
+  {% if sb_toc | selectattr("level", "equalto", 2) | list | length >= 2 and not (page.meta and page.meta.hide and "toc" in page.meta.hide) %}
     {% set sb_parts = sb_html.split("</h1>", 1) %}
     {% if sb_parts | length == 2 %}{{ sb_parts[0] }}</h1>{% endif %}
     {% include "partials/sb-toc.html" %}
@@ -77,7 +76,6 @@
     <script src="{{ 'assets/vendor/mermaid-11.17.2/mermaid.min.js' | url }}"></script>
   {% endif %}
   {{ super() }}
-  <script src="{{ 'assets/toc.js' | url }}"></script>
   {% if config.extra.sternbild and config.extra.sternbild.candidates and page.meta and page.meta.candidates_filter %}
     <script src="{{ 'assets/candidates.js' | url }}"></script>
   {% endif %}

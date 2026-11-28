@@ -22,7 +22,7 @@ uv pip install -e /path/to/organization/packages/sternbild-docs
 
 Add `sternbild` to the `plugins` list in `mkdocs.yml`. The plugin places the shared theme ahead of Material for MkDocs and behind any project `custom_dir`. When a project declares a minimal `theme: {name: material}` block, the plugin sets Sternbild defaults for slate colors, local fonts, and navigation features.
 
-The default features are `navigation.indexes`, `navigation.tracking`, `toc.follow`, `content.code.copy` and `search.suggest`. The section Navigation Layout tells why they do not include `navigation.tabs`, `navigation.sections` or `navigation.prune`.
+The default features are `navigation.indexes`, `content.code.copy` and `search.suggest`. The section Navigation Layout tells why they do not include `navigation.tabs`, `navigation.sections`, `navigation.prune`, `navigation.tracking` or `toc.follow`.
 
 ```yaml
 theme:
@@ -58,7 +58,7 @@ The tree comes from Material's own navigation macro, and it opens its branches i
 - `navigation.sections`, which makes fixed group headings of the top sections on wide screens.
 - `navigation.prune`, which turns each closed section into a link to its first page.
 
-A project that sets its own feature list removes these three features from it.
+A page with at least two H2 headings lists its headings under the H1 (`partials/sb-toc.html`), in the same tree format and at every width. An H2 with H3 headings has a chevron that opens or closes them, and an H2 without H3 headings is a plain link. Each branch starts closed, because no heading is current when a page opens. The list is not Material's table of contents component, and the features `navigation.tracking` and `toc.follow` work only through that component. Thus a project that sets its own feature list removes these five features from it.
 
 ## Contents Page
 

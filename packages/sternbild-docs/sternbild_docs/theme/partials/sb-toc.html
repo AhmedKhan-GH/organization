@@ -1,32 +1,32 @@
-{#- The page's headings, twice: a full list in the flow under the H1 (desktop and tablet), and a compact bar that is
-    pinned under the header once that list has scrolled away (always shown on a phone). Only the bar's list carries
-    data-md-component="toc", so Material's tracking marks the active link there. -#}
-{% macro sb_list(items) %}
-  <ul class="sb-toc__list">
-    {% for h2 in items %}
-      {% if h2.level <= 3 %}
-        <li class="sb-toc__item sb-toc__item--{{ h2.level }}">
-          <a href="{{ h2.url }}" class="md-nav__link"><span>{{ h2.title }}</span></a>
-          {% set kids = h2.children | selectattr("level", "equalto", 3) | list %}
-          {% if h2.level == 2 and kids %}
-            <ul class="sb-toc__list sb-toc__list--sub">
+{#- The page headings under the H1, in the format of the navigation tree: the markup classes of Material's nav-item macro,
+    the sb-tree class and its CSS, as in the sidebar and on the contents page. An H2 with H3 headings has a chevron that
+    opens or closes them in place, and an H2 without H3 headings is a plain link. A title scrolls to its heading. The
+    sidebar opens only the sections that hold the current page. When a page opens, no heading is current, so every
+    branch starts closed. The list is the same at every width. It is not Material's toc component, because that script
+    reads a link target from every md-nav__link, and the chevrons have none. -#}
+<nav class="md-nav sb-tree sb-toc" aria-label="{{ lang.t('toc') | e }}" data-md-level="0">
+  <ul class="md-nav__list">
+    {% for h2 in sb_toc if h2.level <= 3 %}
+      {% set kids = h2.children | selectattr("level", "equalto", 3) | list if h2.level == 2 else [] %}
+      {% if kids %}
+        {% set path = "__toc_" ~ loop.index %}
+        <li class="md-nav__item md-nav__item--nested">
+          <input class="md-nav__toggle md-toggle" type="checkbox" id="{{ path }}">
+          <div class="md-nav__link md-nav__container">
+            <a href="{{ h2.url }}" class="md-nav__link"><span class="md-ellipsis">{{ h2.title }}</span></a>
+            <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" tabindex="0"><span class="md-nav__icon md-icon"></span></label>
+          </div>
+          <nav class="md-nav" data-md-level="1" aria-labelledby="{{ path }}_label" aria-expanded="false">
+            <ul class="md-nav__list">
               {% for h3 in kids %}
-                <li class="sb-toc__item sb-toc__item--3"><a href="{{ h3.url }}" class="md-nav__link"><span>{{ h3.title }}</span></a></li>
+                <li class="md-nav__item"><a href="{{ h3.url }}" class="md-nav__link"><span class="md-ellipsis">{{ h3.title }}</span></a></li>
               {% endfor %}
             </ul>
-          {% endif %}
+          </nav>
         </li>
+      {% else %}
+        <li class="md-nav__item"><a href="{{ h2.url }}" class="md-nav__link"><span class="md-ellipsis">{{ h2.title }}</span></a></li>
       {% endif %}
     {% endfor %}
   </ul>
-{% endmacro %}
-<div class="sb-toc" data-sb-toc data-sb-first="{{ (sb_h2 | first).title | striptags | e }}">
-  <button class="sb-toc__bar" type="button" aria-expanded="false" aria-controls="sb-toc-panel" aria-label="{{ lang.t('toc') | e }}">
-    <span class="sb-toc__label">{{ (sb_h2 | first).title | striptags }}</span>
-    <svg class="sb-toc__chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.2 6 8l4-3.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-  </button>
-  <nav class="sb-toc__panel" id="sb-toc-panel" aria-label="{{ lang.t('toc') | e }}" hidden>
-    <div data-md-component="toc">{{ sb_list(sb_toc) }}</div>
-  </nav>
-</div>
-<nav class="sb-toc-inline" data-sb-toc-inline aria-label="{{ lang.t('toc') | e }}">{{ sb_list(sb_toc) }}</nav>
+</nav>

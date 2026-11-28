@@ -42,6 +42,8 @@ def _write_sample_site(
         "# Operations Guide\n\n"
         "## Storage Engine\n\n"
         "Append-only log storage.\n\n"
+        "### Segment Files\n\n"
+        "Each segment holds one block of records.\n\n"
         "## Verification\n\n"
         "Run automated checks.\n",
         encoding="utf-8",
@@ -156,8 +158,8 @@ def test_resolve_accent_presets_and_hex():
         resolve_accent("not-a-color")
 
 
-def test_default_features_leave_out_tabs_sections_and_prune():
-    for feature in ("navigation.tabs", "navigation.sections", "navigation.prune"):
+def test_default_features_leave_out_tabs_sections_prune_and_toc_tracking():
+    for feature in ("navigation.tabs", "navigation.sections", "navigation.prune", "navigation.tracking", "toc.follow"):
         assert feature not in DEFAULT_FEATURES
     assert "navigation.indexes" in DEFAULT_FEATURES
 
@@ -182,7 +184,18 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     assert "--sb-accent: #4a5bac;" in guide_html
     assert "--sb-accent-hover: #6b7fd6;" in guide_html
     assert "assets/brand/astrolabe-icon-minerals.svg" in guide_html
-    assert "sb-toc-inline" in guide_html
+    # The page headings under the H1 use the navigation tree format at every width: an H2 with H3 headings has a
+    # chevron that starts closed, and an H2 without H3 headings is a plain link. The old pinned bar, its panel and
+    # its script are gone, and the list is not Material's toc component.
+    toc = guide_html.split('<nav class="md-nav sb-tree sb-toc"', 1)[1].split("</nav>\n</nav>", 1)[0]
+    assert guide_html.index('<nav class="md-nav sb-tree sb-toc"') > guide_html.index("</h1>")
+    assert '<a href="#storage-engine" class="md-nav__link">' in toc
+    assert 'id="__toc_1">' in toc and 'for="__toc_1" id="__toc_1_label"' in toc
+    assert '<a href="#segment-files" class="md-nav__link">' in toc
+    assert '<li class="md-nav__item"><a href="#verification" class="md-nav__link">' in toc
+    assert "__toc_2" not in toc
+    for old_part in ("sb-toc__bar", "sb-toc-inline", "sb-toc__panel", "assets/toc.js", 'data-md-component="toc"'):
+        assert old_part not in guide_html
     assert "fonts.googleapis.com" not in guide_html
     # Only the product name in the header title uses the display face
     assert '<span class="sb-wordmark">Sample</span> Project' in guide_html

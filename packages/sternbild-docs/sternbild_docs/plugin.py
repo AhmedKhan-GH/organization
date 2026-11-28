@@ -31,11 +31,11 @@ DEFAULT_PALETTE = {
 # The navigation is one tree for the whole site (theme/partials/sb-tree.html), the same at every width. Thus the defaults
 # leave out navigation.tabs (section tabs in the header), navigation.sections (fixed group headings on wide screens) and
 # navigation.prune (closed sections drawn as links to their first page). A chevron opens or closes its section, and a
-# section title opens the section index page (navigation.indexes).
+# section title opens the section index page (navigation.indexes). The page headings use the same tree format
+# (theme/partials/sb-toc.html) instead of Material's toc component, so navigation.tracking and toc.follow, which work
+# only through that component, are left out too.
 DEFAULT_FEATURES = [
     "navigation.indexes",
-    "navigation.tracking",
-    "toc.follow",
     "content.code.copy",
     "search.suggest",
 ]
