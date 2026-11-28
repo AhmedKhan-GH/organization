@@ -76,11 +76,12 @@
 body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 
 /* Header: the mark and the site wordmark on the deep ground, ruled underneath.
-   Sternbild Display applies only to the site wordmark; the current page title uses the text face. */
+   Sternbild Display applies only to the product name (.sb-wordmark); the rest of the site name, for example
+   "Documentation", and the current page title use the text face. */
 .md-header { background: var(--deep); border-bottom: 1px solid var(--rule-faint); box-shadow: none; }
 .md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.85rem; width: auto; }
 .md-header__title { font-family: var(--text); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
-.md-header__title .md-header__topic:first-child { font-family: var(--display); }
+.md-header__title .sb-wordmark { font-family: var(--display); }
 .md-header__title .md-header__topic + .md-header__topic, .md-header__topic[data-md-component="header-topic"] { font-family: var(--text); }
 .md-tabs { background: var(--deep); border-bottom: 1px solid var(--rule-faint); }
 

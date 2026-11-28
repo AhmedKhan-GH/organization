@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import re
 from pathlib import Path
 
@@ -107,6 +108,7 @@ class SternbildPluginConfig(base.Config):
     coverage = c.Optional(c.Type((str, bool)))
     contents = c.Type(bool, default=True)
     repo_url = c.Optional(c.Type(str))
+    wordmark = c.Optional(c.Type(str))
 
 
 class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
@@ -373,3 +375,23 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
                 self._contents_tree,
             )
         return markdown
+
+    def on_post_page(self, output, page, config):
+        """Wrap the product name in the header title, so only the wordmark uses the display face."""
+        site_name = config.site_name or ""
+        mark = (self.config.wordmark or site_name.split(" ", 1)[0]).strip()
+        if not mark:
+            return output
+        for name in dict.fromkeys((site_name, html.escape(site_name, quote=False))):
+            if mark not in name:
+                continue
+            marked = name.replace(mark, '<span class="sb-wordmark">%s</span>' % mark, 1)
+            pattern = re.compile(
+                r'(<div class="md-header__topic">\s*<span class="md-ellipsis">\s*)'
+                + re.escape(name)
+                + r"(\s*</span>)"
+            )
+            output, count = pattern.subn(lambda m: m.group(1) + marked + m.group(2), output, count=1)
+            if count:
+                break
+        return output

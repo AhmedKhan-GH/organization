@@ -44,6 +44,7 @@ plugins:
 | `coverage` | string or boolean | `null` | Adds optional coverage ledger sections to feature pages. Pass `true` for `<roadmap>/coverage` or pass a folder path. |
 | `contents` | boolean | `true` | Replaces `<!-- docs-tree -->` in `docs/contents.md` with a navigation tree. |
 | `repo_url` | string | `null` | Sets the repository base URL for design document and issue links. Falls back to `repo_url` in `mkdocs.yml`. |
+| `wordmark` | string | first word of `site_name` | Names the product in the header title. Only this name uses Sternbild Display, and the rest of the site name, for example "Documentation", uses the text face. |
 
 ## Brand Assets
 

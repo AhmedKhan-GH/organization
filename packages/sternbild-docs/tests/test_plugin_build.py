@@ -167,6 +167,8 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     assert "assets/brand/astrolabe-icon-minerals.svg" in guide_html
     assert "sb-toc-inline" in guide_html
     assert "fonts.googleapis.com" not in guide_html
+    # Only the product name in the header title uses the display face
+    assert '<span class="sb-wordmark">Sample</span> Project' in guide_html
 
     # Contents tree hook
     contents_html = (site_dir / "contents" / "index.html").read_text(encoding="utf-8")
