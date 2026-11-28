@@ -44,9 +44,13 @@ plugins:
 | `roadmap` | string | `null` | Generates roadmap pillar pages, feature pages, `roadmap/graph.json`, and `roadmap.json` from the named YAML folder. |
 | `candidates` | string | `null` | Generates optional candidate pages, `roadmap/candidates.json`, and candidate navigator assets. |
 | `coverage` | string or boolean | `null` | Adds optional coverage ledger sections to feature pages. Pass `true` for `<roadmap>/coverage` or pass a folder path. |
-| `contents` | boolean | `true` | Replaces `<!-- docs-tree -->` in `docs/contents.md` with a navigation tree. |
+| `contents` | boolean | `true` | Replaces the `<!-- docs-tree -->` marker in a page with the full site navigation. The tree uses the markup, styles and toggles of the sidebar. |
 | `repo_url` | string | `null` | Sets the repository base URL for design document and issue links. Falls back to `repo_url` in `mkdocs.yml`. |
 | `wordmark` | string | first word of `site_name` | Names the product in the header title. Only this name uses Sternbild Display, and the rest of the site name, for example "Documentation", uses the text face. |
+
+## Contents Page
+
+A project can give its docs one page with the full site navigation, for example `docs/contents.md` with the `<!-- docs-tree -->` marker under its title. The package `main.html` replaces the marker with a tree that Material's own navigation macro draws, the same macro that draws the sidebar. Thus the tree has the same look and the same behavior as the sidebar: a chevron opens or closes its section, and a section title opens the section index page. Each section starts closed. A project that sets `extra.homepage` to this page makes the header logo open it.
 
 ## Brand Assets
 

@@ -175,10 +175,19 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     assert 'href="../roadmap/core/"' in guide_html
     assert 'for="__nav_3" id="__nav_3_label"' in guide_html
 
-    # Contents tree hook
+    # The contents marker becomes the site navigation, drawn by Material's nav macro like the sidebar. Its toggle
+    # ids start with __tree, apart from the sidebar's __nav ids, and the old custom tree is gone.
     contents_html = (site_dir / "contents" / "index.html").read_text(encoding="utf-8")
-    assert 'class="docs-tree"' in contents_html
-    assert "Operations Guide" in contents_html
+    assert '<nav class="md-nav sb-tree"' in contents_html
+    assert "<!-- docs-tree -->" not in contents_html
+    tree = contents_html.split('<nav class="md-nav sb-tree"', 1)[1].split("</article>", 1)[0]
+    assert 'href="../guide/"' in tree and "Operations Guide" in tree
+    # The roadmap section: its title opens the index page, and its chevron opens the section.
+    assert 'href="../roadmap/"' in tree and 'href="../roadmap/core/"' in tree
+    assert 'id="__tree_3"' in tree and 'for="__tree_3" id="__tree_3_label"' in tree
+    assert "__nav_" not in tree
+    assert "docs-tree" not in contents_html and "dt-toggle" not in contents_html
+    assert "Expand All" not in contents_html
 
     # Roadmap graph page, pillar page, feature page, and JSON files
     rm_index_html = (site_dir / "roadmap" / "index.html").read_text(encoding="utf-8")
@@ -322,7 +331,7 @@ def test_custom_dir_precedence_explicit_logo_contents_off_and_mermaid(tmp_path: 
     # contents: false leaves the placeholder untouched.
     contents_html = (site_dir / "contents" / "index.html").read_text(encoding="utf-8")
     assert "<!-- docs-tree -->" in contents_html
-    assert 'class="docs-tree"' not in contents_html
+    assert "sb-tree" not in contents_html
 
 
 def test_mermaid_script_loads_only_on_diagram_pages(tmp_path: Path):

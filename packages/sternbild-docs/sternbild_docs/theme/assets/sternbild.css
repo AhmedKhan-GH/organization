@@ -244,34 +244,32 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 /* Subgraph and divider fills come from Material's general gray, which is too bright on the dark ground. */
 .md-typeset .mermaid { --md-default-fg-color--lightest: var(--rule-faint); }
 
-/* Contents: the full docs tree that the header logo opens (sternbild_docs.contents). Each tab and section
-   is a toggle that opens and closes its branch; connector lines show the nesting. */
-.md-typeset .docs-tree { margin-top: .4rem; }
-.md-typeset .docs-tree .dt-actions { display: flex; gap: .5rem; margin: 0 0 1.2rem; }
-.md-typeset .docs-tree .dt-btn {
-  font: inherit; font-size: .72rem; letter-spacing: .04em; padding: .35rem .8rem; cursor: pointer;
-  color: var(--parchment); background: var(--plate); border: 1px solid var(--rule); border-radius: 4px;
+/* Contents: the whole site navigation in a page, in place of the <!-- docs-tree --> marker (partials/sb-tree.html). It is
+   Material's own navigation markup, so it looks and behaves like the sidebar. Material opens and closes branches in place
+   only on wide screens, and it slides them in the narrow drawer. Thus its wide-screen rules are repeated here for every
+   width. The list and link styles of the page text do not apply to the tree. */
+.md-typeset .sb-tree { max-width: 18rem; margin: 0 0 1.6rem; }
+.md-typeset .sb-tree .md-nav__list, .md-typeset .sb-tree .md-nav__item { margin: 0; padding: 0; list-style: none; }
+.md-typeset .sb-tree .md-nav { margin-bottom: -.4rem; }
+.md-typeset .sb-tree .md-nav .md-nav__list { padding: 0 0 .4rem .6rem; }
+.md-typeset .sb-tree .md-nav__title { display: none; }
+.md-typeset .sb-tree .md-nav__link { color: var(--secondary); }
+.md-typeset .sb-tree .md-nav__link:is(:hover, :focus) { color: var(--parchment); }
+.md-typeset .sb-tree .md-nav__toggle ~ .md-nav {
+  display: grid; grid-template-rows: minmax(.4rem, 0fr); visibility: collapse; opacity: 0; transform: none;
+  transition: grid-template-rows .25s cubic-bezier(.86, 0, .07, 1), opacity .25s, visibility 0s .25s;
 }
-.md-typeset .docs-tree .dt-btn:hover { background: var(--plate-hover); border-color: var(--sb-accent); }
-.md-typeset .docs-tree ul, .md-typeset .docs-tree li { list-style: none; margin: 0; padding: 0; }
-.md-typeset .docs-tree li { position: relative; }
-.md-typeset .docs-tree li li { margin-left: 1.1rem; }
-.md-typeset .docs-tree ul ul { margin-left: .45rem; border-left: 1px solid var(--rule); }
-.md-typeset .docs-tree ul ul > li::before {
-  content: ""; position: absolute; left: -1.1rem; top: .85rem; width: .8rem; border-top: 1px solid var(--rule);
+.md-typeset .sb-tree .md-nav__toggle ~ .md-nav > .md-nav__list { overflow: hidden; }
+.md-typeset .sb-tree .md-nav__toggle:checked ~ .md-nav {
+  grid-template-rows: minmax(.4rem, 1fr); visibility: visible; opacity: 1;
+  transition: grid-template-rows .25s cubic-bezier(.86, 0, .07, 1), opacity .15s .1s, visibility;
 }
-.md-typeset .docs-tree .dt-section > ul { display: none; }
-.md-typeset .docs-tree .dt-section.is-open > ul { display: block; }
-.md-typeset .docs-tree .dt-toggle {
-  font: inherit; font-size: .8rem; letter-spacing: .02em; color: var(--parchment); background: none; border: 0;
-  padding: .2rem .3rem .2rem 0; cursor: pointer; text-align: left;
+.md-typeset .sb-tree .md-nav__icon { width: .9rem; height: .9rem; border-radius: 100%; }
+.md-typeset .sb-tree .md-nav__icon::after {
+  display: inline-block; width: 100%; height: 100%; vertical-align: -.1rem; content: ""; background-color: currentcolor;
+  mask: var(--md-nav-icon--next) center / contain no-repeat; transition: transform .25s;
 }
-.md-typeset .docs-tree .dt-toggle::before {
-  content: "\25B8"; display: inline-block; width: 1rem; color: var(--sb-accent); transition: transform .12s;
-}
-.md-typeset .docs-tree .dt-section.is-open > .dt-toggle::before { transform: rotate(90deg); }
-.md-typeset .docs-tree .dt-root > .dt-section > .dt-toggle { font-size: .86rem; text-transform: uppercase; letter-spacing: .08em; padding-top: .45rem; }
-.md-typeset .docs-tree .dt-page a { display: inline-block; padding: .15rem 0 .15rem .15rem; font-size: .8rem; }
+.md-typeset .sb-tree .md-nav__toggle:checked ~ .md-nav__link .md-nav__icon::after { transform: rotate(90deg); }
 
 /* API reference: styles for mkdocstrings and generated C API tables. An object heading names an identifier, so it keeps
    its case in the code face. Section titles are eyebrows over their tables, and class members sit on a hairline. */

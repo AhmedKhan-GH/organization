@@ -1,0 +1,13 @@
+{#- The whole site navigation as a tree in the page. Material's own nav-item macro draws it, so it has the markup, styles
+    and behavior of the sidebar: a chevron opens or closes its section, and a section title opens the section index page.
+    The toggle ids start with __tree, so they do not collide with the __nav ids of the sidebar. main.html puts the tree
+    in place of the <!-- docs-tree --> marker. -#}
+{% import "partials/nav-item.html" as item with context %}
+<nav class="md-nav sb-tree" aria-label="{{ page.title | striptags | e }}" data-md-level="0">
+  <ul class="md-nav__list">
+    {% for nav_item in nav.items %}
+      {% set path = "__tree_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+</nav>

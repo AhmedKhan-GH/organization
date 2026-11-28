@@ -11,7 +11,7 @@ from mkdocs.exceptions import ConfigurationError, PluginError
 from mkdocs.plugins import BasePlugin
 from mkdocs.structure.files import File, InclusionLevel
 
-from sternbild_docs import contents, roadmap
+from sternbild_docs import roadmap
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 THEME_DIR = PACKAGE_DIR / "theme"
@@ -118,7 +118,6 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
 
     def __init__(self) -> None:
         super().__init__()
-        self._contents_tree: str = ""
         self._project_root: Path = Path.cwd()
         self._roadmap_dir: Path | None = None
         self._candidates_dir: Path | None = None
@@ -178,7 +177,6 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
             watch_list.append(target)
 
     def on_config(self, config):
-        self._contents_tree = ""
         self._custom_icon = None
 
         config_file = getattr(config, "config_file_path", None)
@@ -239,6 +237,8 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
         extra = config.extra
         sb_extra = dict(extra.get("sternbild") or {})
         sb_extra["candidates"] = bool(self._candidates_dir)
+        # main.html replaces the <!-- docs-tree --> marker with the site navigation when this is on.
+        sb_extra["contents"] = bool(self.config.contents)
         if accent_pair is not None:
             sb_extra["accent"] = accent_pair[0]
             sb_extra["accent_hover"] = accent_pair[1]
@@ -360,23 +360,6 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
                     inclusion=inclusion,
                 )
         return files
-
-    def on_nav(self, nav, config, files):
-        if self.config.contents:
-            self._contents_tree = contents.build_tree_html(
-                nav,
-                use_directory_urls=bool(config.use_directory_urls),
-            )
-        return nav
-
-    def on_page_markdown(self, markdown, page, config, files):
-        if self.config.contents:
-            return contents.render_contents_markdown(
-                markdown,
-                page,
-                self._contents_tree,
-            )
-        return markdown
 
     def on_post_page(self, output, page, config):
         """Wrap the product name in the header title, so only the wordmark uses the display face."""
