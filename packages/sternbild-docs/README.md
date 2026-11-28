@@ -22,7 +22,7 @@ uv pip install -e /path/to/organization/packages/sternbild-docs
 
 Add `sternbild` to the `plugins` list in `mkdocs.yml`. The plugin places the shared theme ahead of Material for MkDocs and behind any project `custom_dir`. When a project declares a minimal `theme: {name: material}` block, the plugin sets Sternbild defaults for slate colors, local fonts, and navigation features.
 
-The default navigation features are `navigation.tabs`, `navigation.sections`, `navigation.indexes` and `navigation.tracking`. They do not include `navigation.prune`, because prune turns each closed section into a link to its first page. Without prune, a section chevron opens or closes the section at every width, and a section title opens the section index page when the section has one. A project that sets its own feature list must also leave out `navigation.prune` to get this behavior.
+The default features are `navigation.indexes`, `navigation.tracking`, `toc.follow`, `content.code.copy` and `search.suggest`. The section Navigation Layout tells why they do not include `navigation.tabs`, `navigation.sections` or `navigation.prune`.
 
 ```yaml
 theme:
@@ -48,9 +48,21 @@ plugins:
 | `repo_url` | string | `null` | Sets the repository base URL for design document and issue links. Falls back to `repo_url` in `mkdocs.yml`. |
 | `wordmark` | string | first word of `site_name` | Names the product in the header title. Only this name uses Sternbild Display, and the rest of the site name, for example "Documentation", uses the text face. |
 
+## Navigation Layout
+
+The header and the navigation have one layout, with one breakpoint at 60em (960 px). The header always shows the product mark, the site title and search. The navigation is one tree that holds the whole site (`partials/sb-tree.html`). From 60em the tree is a fixed column on the left. Below 60em the same tree is a drawer under the header, and a menu button at the start of the header opens and closes it. Search also shrinks to its icon below 60em.
+
+The tree comes from Material's own navigation macro, and it opens its branches in place at every width. A chevron opens or closes its section, and a section title opens the section index page when the section has one. The sections that hold the current page start open, and the other sections start closed. Thus a project leaves out these Material features, which change the navigation at some widths:
+
+- `navigation.tabs`, which puts the top sections in the header on wide screens.
+- `navigation.sections`, which makes fixed group headings of the top sections on wide screens.
+- `navigation.prune`, which turns each closed section into a link to its first page.
+
+A project that sets its own feature list removes these three features from it.
+
 ## Contents Page
 
-A project can give its docs one page with the full site navigation, for example `docs/contents.md` with the `<!-- docs-tree -->` marker under its title. The package `main.html` replaces the marker with a tree that Material's own navigation macro draws, the same macro that draws the sidebar. Thus the tree has the same look and the same behavior as the sidebar: a chevron opens or closes its section, and a section title opens the section index page. Each section starts closed. A project that sets `extra.homepage` to this page makes the header logo open it.
+A project can give its docs one page with the full site navigation, for example `docs/contents.md` with the `<!-- docs-tree -->` marker under its title. The package `main.html` replaces the marker with a tree that Material's own navigation macro draws, the same macro that draws the sidebar. Thus the tree has the same look and the same behavior as the sidebar: a chevron opens or closes its section, and a section title opens the section index page. Each section starts closed. The page hides the navigation column, because the page shows the same tree, but the drawer still opens below 60em. A project that sets `extra.homepage` to this page makes the header logo open it.
 
 ## Roadmap Navigation
 

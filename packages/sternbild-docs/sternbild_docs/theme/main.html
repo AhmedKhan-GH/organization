@@ -12,16 +12,25 @@
 {% endblock %}
 
 {#- Material's right-hand "On this page" sidebar is dropped: page headings are listed under the H1 instead
-    (see the content block). Only the navigation sidebar is kept, as Material renders it. -#}
+    (see the content block). The navigation sidebar holds the whole site as one tree (partials/sb-tree.html), the same
+    tree as the contents page. From 60em it is a fixed column, and below 60em it is the drawer that the menu button
+    opens (sternbild.css). Material mounts its sidebar script, which sets the column height and shows the current page,
+    from 76.25em for data-md-type="navigation" and from 60em for other types. Thus the type here is "tree". A page with
+    the contents tree hides the column, because it shows the same tree. -#}
 {% block site_nav %}
   {% if nav %}
     {% if page.meta and page.meta.hide %}
       {% set hidden = "hidden" if "navigation" in page.meta.hide %}
     {% endif %}
-    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" {{ hidden }}>
+    {% if config.extra.sternbild and config.extra.sternbild.contents and "<!-- docs-tree -->" in page.content %}
+      {% set hidden = "hidden" %}
+    {% endif %}
+    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="tree" {{ hidden }}>
       <div class="md-sidebar__scrollwrap">
         <div class="md-sidebar__inner">
-          {% include "partials/nav.html" %}
+          {% set sb_tree_prefix = "__nav" %}
+          {% set sb_tree_label = lang.t("nav") %}
+          {% include "partials/sb-tree.html" %}
         </div>
       </div>
     </div>
@@ -35,6 +44,8 @@
 {% block content %}
   {% set sb_html = page.content %}
   {% if config.extra.sternbild and config.extra.sternbild.contents and "<!-- docs-tree -->" in sb_html %}
+    {% set sb_tree_prefix = "__tree" %}
+    {% set sb_tree_label = page.title | striptags %}
     {% set sb_tree %}{% include "partials/sb-tree.html" %}{% endset %}
     {% set sb_html = sb_html.replace("<!-- docs-tree -->", sb_tree) %}
   {% endif %}

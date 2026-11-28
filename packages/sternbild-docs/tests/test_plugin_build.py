@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-from sternbild_docs.plugin import resolve_accent
+from sternbild_docs.plugin import DEFAULT_FEATURES, resolve_accent
 
 
 def _write_sample_site(
@@ -155,6 +156,12 @@ def test_resolve_accent_presets_and_hex():
         resolve_accent("not-a-color")
 
 
+def test_default_features_leave_out_tabs_sections_and_prune():
+    for feature in ("navigation.tabs", "navigation.sections", "navigation.prune"):
+        assert feature not in DEFAULT_FEATURES
+    assert "navigation.indexes" in DEFAULT_FEATURES
+
+
 def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     site_dir = _write_sample_site(
         tmp_path,
@@ -179,18 +186,30 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     assert "fonts.googleapis.com" not in guide_html
     # Only the product name in the header title uses the display face
     assert '<span class="sb-wordmark">Sample</span> Project' in guide_html
-    # The default features leave out navigation.prune: an inactive section keeps its pages, and its chevron is a
-    # toggle for the section, not a link to its first page.
+    # The default features leave out tabs, sections and prune: the header has no section tabs, and the sidebar is one
+    # tree (partials/sb-tree.html) with no fixed group headings. An inactive section keeps its pages, and its chevron
+    # is a toggle for the section, not a link to its first page.
+    assert "md-tabs" not in guide_html
+    assert "md-nav__item--section" not in guide_html
     assert "md-nav__item--pruned" not in guide_html
-    assert 'href="../roadmap/core/"' in guide_html
-    assert 'for="__nav_3" id="__nav_3_label"' in guide_html
+    assert "md-nav--primary" not in guide_html
+    assert 'data-md-type="tree"' in guide_html
+    sidebar = guide_html.split('data-md-component="sidebar"', 1)[1].split('<div class="md-content"', 1)[0]
+    assert '<nav class="md-nav sb-tree"' in sidebar
+    assert 'href="../roadmap/core/"' in sidebar
+    assert 'for="__nav_3" id="__nav_3_label"' in sidebar
+    # The sections that hold the current page start open, and the others start closed.
+    assert not re.search(r'id="__nav_3"\s+checked', sidebar)
+    core_html = (site_dir / "roadmap" / "core" / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'id="__nav_3"\s+checked', core_html)
 
     # The contents marker becomes the site navigation, drawn by Material's nav macro like the sidebar. Its toggle
     # ids start with __tree, apart from the sidebar's __nav ids, and the old custom tree is gone.
     contents_html = (site_dir / "contents" / "index.html").read_text(encoding="utf-8")
     assert '<nav class="md-nav sb-tree"' in contents_html
     assert "<!-- docs-tree -->" not in contents_html
-    tree = contents_html.split('<nav class="md-nav sb-tree"', 1)[1].split("</article>", 1)[0]
+    article = contents_html.split("<article", 1)[1].split("</article>", 1)[0]
+    tree = article.split('<nav class="md-nav sb-tree" aria-label="Contents"', 1)[1]
     assert 'href="../guide/"' in tree and "Operations Guide" in tree
     # The roadmap section: its title opens the index page, and its chevron opens the section.
     assert 'href="../roadmap/"' in tree and 'href="../roadmap/core/"' in tree
@@ -198,6 +217,8 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     assert "__nav_" not in tree
     assert "docs-tree" not in contents_html and "dt-toggle" not in contents_html
     assert "Expand All" not in contents_html
+    # The page shows the tree, so the sidebar column is hidden; the drawer still opens below 60em.
+    assert 'data-md-type="tree" hidden' in contents_html
 
     # Roadmap graph page, pillar page, feature page, and JSON files
     rm_index_html = (site_dir / "roadmap" / "index.html").read_text(encoding="utf-8")

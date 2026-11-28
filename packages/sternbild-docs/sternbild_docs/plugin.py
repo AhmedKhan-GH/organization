@@ -28,12 +28,11 @@ DEFAULT_PALETTE = {
     "accent": "custom",
 }
 
-# navigation.prune is left out: it replaces every inactive section with a plain link to its first page, so in the
-# narrow drawer a section's chevron opens a page instead of the section. Without it, each chevron opens or closes
-# its section, and a section title opens the section's index page (navigation.indexes) at every width.
+# The navigation is one tree for the whole site (theme/partials/sb-tree.html), the same at every width. Thus the defaults
+# leave out navigation.tabs (section tabs in the header), navigation.sections (fixed group headings on wide screens) and
+# navigation.prune (closed sections drawn as links to their first page). A chevron opens or closes its section, and a
+# section title opens the section index page (navigation.indexes).
 DEFAULT_FEATURES = [
-    "navigation.tabs",
-    "navigation.sections",
     "navigation.indexes",
     "navigation.tracking",
     "toc.follow",
