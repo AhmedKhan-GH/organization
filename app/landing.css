@@ -51,7 +51,10 @@ img { display: block; max-width: 100%; height: auto; }
 .title-block { position: relative; text-align: center; padding: 10px 18px 54px; }
 .title-block h1 { margin: 0; font: clamp(40px, 5.6vw, 84px)/1 var(--display); font-weight: normal; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #fff;
                   text-shadow: 0 0 10px rgba(255, 255, 255, .35), 0 0 28px rgba(255, 255, 255, .22), 0 0 60px rgba(255, 255, 255, .12); }
-.seal-domain { font: 19px var(--text); letter-spacing: .1em; fill: var(--bronze); }
+.title-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: last baseline; column-gap: clamp(24px, 3vw, 48px); }
+.title-row .flank { font: clamp(16px, 1.4vw, 20px)/1 var(--text); letter-spacing: .12em; color: var(--bronze); }
+.title-row .flank:first-child { justify-self: end; }
+.title-row .flank:last-child { justify-self: start; }
 .title-block .domains { display: none; margin: 16px 0 0; font: clamp(12px, 1vw, 15px)/1 var(--text); letter-spacing: .12em; color: var(--bronze); }
 .title-block .domains span { color: var(--faint); }
 .mission { margin: 20px auto 0; color: #fff; font-size: clamp(17px, 1.6vw, 21px); white-space: nowrap; }
@@ -163,6 +166,8 @@ footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background:
   .sky { width: auto; min-width: 0; aspect-ratio: auto; padding: 56px 18px 24px; display: flex; flex-direction: column; gap: 56px; container-type: normal; margin-bottom: 0; }
   .sky > svg { display: none; }
   .title-block .domains { display: block; }
+  .title-row { display: block; }
+  .title-row .flank { display: none; }
   .group { display: flex; flex-direction: column; }
   .node, .note { position: static; transform: none; width: auto; }
   .node { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; }
