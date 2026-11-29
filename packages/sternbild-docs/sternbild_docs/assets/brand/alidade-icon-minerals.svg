@@ -23,7 +23,7 @@
       <stop offset="0.55" stop-color="#b38b59"/>
       <stop offset="1" stop-color="#8d6a3e"/>
     </linearGradient>
-  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#90dcaa"/><stop offset="0.5" stop-color="#6cb486"/><stop offset="1" stop-color="#4f8f67"/></linearGradient></defs>
+  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eb969d"/><stop offset="0.5" stop-color="#c1727a"/><stop offset="1" stop-color="#97535a"/></linearGradient></defs>
   <title>current.svg</title>
   <g id="Alidade_app_icon" data-name="Alidade app icon">
     <g filter="url(#filter-1)">

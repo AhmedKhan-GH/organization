@@ -22,7 +22,7 @@
       <stop offset="0" stop-color="#d8b27a"/>
       <stop offset="1" stop-color="#9a7647"/>
     </linearGradient>
-  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6bc5cf"/><stop offset="0.5" stop-color="#469ea8"/><stop offset="1" stop-color="#297a83"/></linearGradient></defs>
+  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#56c6bd"/><stop offset="0.5" stop-color="#2c9f97"/><stop offset="1" stop-color="#027b74"/></linearGradient></defs>
   <title>Caliper</title>
   <g id="Caliper_app_icon" data-name="Caliper app icon">
     <g filter="url(#filter-1)">

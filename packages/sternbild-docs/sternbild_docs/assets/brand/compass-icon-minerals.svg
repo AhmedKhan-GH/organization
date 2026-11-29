@@ -18,7 +18,7 @@
       <stop offset="0.55" stop-color="#b38b59"/>
       <stop offset="1" stop-color="#8d6a3e"/>
     </linearGradient>
-  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#dab6fc"/><stop offset="0.5" stop-color="#b391d2"/><stop offset="1" stop-color="#8e70a9"/></linearGradient></defs>
+  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8bb2f3"/><stop offset="0.5" stop-color="#688dc9"/><stop offset="1" stop-color="#4b6a9f"/></linearGradient></defs>
   <title>current.svg</title>
   <g id="Compass_app_icon" data-name="Compass app icon">
     <g filter="url(#filter-1)">
