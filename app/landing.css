@@ -34,8 +34,15 @@ img { display: block; max-width: 100%; height: auto; }
 .mast .wrap { display: flex; align-items: center; gap: 30px; height: 64px; max-width: none; padding: 0 32px; }
 .brand { display: flex; align-items: center; }
 .brand img { height: 26px; width: auto; }
-.mast .links { display: flex; gap: 28px; margin-left: auto; color: var(--secondary); font: 13px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
+.mast .links { display: flex; align-items: center; gap: 28px; margin-left: auto; color: var(--secondary); font: 13px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
 .mast .links a:hover { color: var(--parchment); }
+/* Newsletter and Join Org are greyed until they open. Join Org is the solid rectangle at the right end. */
+.mast .links .is-disabled { opacity: .45; cursor: not-allowed; user-select: none; }
+.mast .join { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; margin-left: 4px; background: var(--parchment); color: var(--deep); font-size: 12px; letter-spacing: .16em; white-space: nowrap; }
+@media (max-width: 720px) {
+  .mast .wrap { gap: 16px; padding: 0 16px; }
+  .mast .links > :not(.join) { display: none; }   /* phones keep the brand and Join Org */
+}
 
 /* The two flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the
    upright, rising from one point on the horizon. The apps you learn in sit on the inner arc, the apps you work in

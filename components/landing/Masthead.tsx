@@ -11,6 +11,8 @@ export function Masthead() {
         <nav className="links" aria-label="Sternbild">
           <a href="#apps">Apps</a>
           <a href="#research">Research</a>
+          <span className="is-disabled" role="link" aria-disabled="true" title="Opens soon">Newsletter</span>
+          <span className="join is-disabled" role="link" aria-disabled="true" title="Opens soon">Join Org</span>
         </nav>
       </div>
     </header>
