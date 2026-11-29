@@ -45,7 +45,7 @@ img { display: block; max-width: 100%; height: auto; }
 .chart { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); }
 /* The logo is centred on the horizon, so its lower half (107.8 of the drawing's 1000 units) hangs below the sky:
    the sky is sized to leave room for that overhang and the name on the first screen, and keeps it as space below. */
-.sky { position: relative; width: min(100%, calc((100svh - 64px - 178px) * 1.6 / 1.108)); min-width: 760px; aspect-ratio: 16 / 10; container-type: inline-size;
+.sky { position: relative; width: min(100%, calc((100svh - 64px - 178px) * 1.6 / 1.108)); min-width: 0; aspect-ratio: 16 / 10; container-type: inline-size;
        margin: 0 auto calc(max(760px, min(100%, calc((100svh - 64px - 178px) * 1.6 / 1.108))) * .0674); }
 /* The name under the logo, and the mission under the name; the sky above is sized to leave them room on the first screen. */
 .title-block { position: relative; text-align: center; padding: 10px 18px 54px; }
@@ -55,8 +55,6 @@ img { display: block; max-width: 100%; height: auto; }
 .title-row .flank { font: clamp(16px, 1.4vw, 20px)/1 var(--text); letter-spacing: .12em; color: var(--bronze); }
 .title-row .flank:first-child { justify-self: end; }
 .title-row .flank:last-child { justify-self: start; }
-.title-block .domains { display: none; margin: 16px 0 0; font: clamp(12px, 1vw, 15px)/1 var(--text); letter-spacing: .12em; color: var(--bronze); }
-.title-block .domains span { color: var(--faint); }
 .mission { margin: 20px auto 0; color: #fff; font-size: clamp(17px, 1.6vw, 21px); white-space: nowrap; }
 .sky > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
 .sky > svg.beam { will-change: opacity; animation: sky-breathe var(--beam-cycle) ease-in-out var(--beam-phase) infinite; }
@@ -96,7 +94,6 @@ img { display: block; max-width: 100%; height: auto; }
 .note, .node .text { text-shadow: 0 0 2px #161512, 0 0 4px #161512, 0 0 7px #161512, 0 0 10px #161512; }
 .note.west { right: 68.70%; text-align: right; }
 .note.east { left: 68.70%; }
-.down { display: none; }
 
 /* The index: one ruled row per app. */
 .index { padding: 110px 0 0; background: var(--deep); }
@@ -157,52 +154,3 @@ footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background:
 .colophon { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--rule-faint); }
 
 
-/* Phones and narrow windows: the drawing gives way to the two flows read top to bottom. */
-@media (max-width: 820px) {
-  .mast .wrap { padding: 0 18px; }
-  .mast .links { gap: 18px; }
-  .chart { display: flex; flex-direction: column; }
-  .title-block { order: -1; padding: 52px 18px 0; }
-  .sky { width: auto; min-width: 0; aspect-ratio: auto; padding: 56px 18px 24px; display: flex; flex-direction: column; gap: 56px; container-type: normal; margin-bottom: 0; }
-  .sky > svg { display: none; }
-  .title-block .domains { display: block; }
-  .title-row { display: block; }
-  .title-row .flank { display: none; }
-  .group { display: flex; flex-direction: column; }
-  .node, .note { position: static; transform: none; width: auto; }
-  .node { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; }
-  .node img { filter: none; }
-  .node .text, .node.west .text { position: static; transform: none; width: auto; text-align: left; align-items: flex-start; gap: 6px; }
-  .node .step { display: block; font: 11px/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
-  .node .name { font-size: 20px; }
-  .node .url { font-size: 12px; }
-  .node .role { font-size: 15px; }
-  .note, .note.west { order: 4; margin-top: 18px; text-align: left; font-size: 15px; }
-  .node.learn { order: 1; }
-  .node.r { display: none; }
-  .down { display: block; order: 2; width: 76px; height: 40px; }
-  .down line { stroke: var(--bronze); stroke-width: 1.5; }
-  .down path { fill: var(--bronze); }
-  .node.work { order: 3; }
-  .node.core { width: auto; }
-  .node.core .text { transform: none; width: auto; text-align: left; align-items: flex-start; }
-  .node.core .name { font-size: 20px; }
-  .node.core .role { font-size: 15px; }
-  .node.core .step { font-size: 11px; }
-  .index { padding-top: 72px; }
-  .rows a { grid-template-columns: 52px 1fr; gap: 6px 18px; padding: 22px 4px; }
-  .rows img { width: 52px; height: 52px; grid-row: span 2; align-self: start; }
-  .rows .desc { grid-column: 2; font-size: 15px; }
-  .rows .go { display: none; }
-  .research { padding-top: 72px; }
-  .projects { grid-template-columns: minmax(0, 1fr); }
-  .projects li, .projects li + li:not(.lead), .projects li.lead + li { display: grid; grid-template-columns: 64px minmax(0, 1fr);
-    column-gap: 18px; row-gap: 6px; padding: 24px 4px; border-left: 0; }
-  .projects li + li { border-top: 1px solid var(--rule-faint); }
-  .projects img, .projects li.lead img { width: 64px; height: 64px; margin: 0; grid-row: 1 / span 4; align-self: start; }
-  .projects li.lead { grid-template-columns: 64px minmax(0, 1fr); padding: 28px 4px; column-gap: 18px; }
-  .projects li.lead .name { font-size: 22px; }
-  .projects .desc, .projects li.lead .desc { font-size: 15px; }
-  .wrap { padding: 0 18px; }
-  .cols { gap: 48px; }
-}
