@@ -31,6 +31,7 @@ function ChartNode({ project, className, x, y, href, step = "Project" }: { proje
       <span className="text">
         <span className="step">{step}</span>
         <span className="name">{project.name}</span>
+        {project.href && <span className="url">{new URL(project.href).host}</span>}
         <span className="role">{project.role}</span>
       </span>
     </>

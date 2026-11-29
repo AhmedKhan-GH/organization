@@ -69,6 +69,7 @@ img { display: block; max-width: 100%; height: auto; }
 .node.east .text { left: calc(100% + 1.5cqw); }
 .node .step { display: block; font: clamp(9px, .72cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
 .node .name { font: 1.7cqw/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
+.node .url { font: clamp(10px, .82cqw, 13px)/1 var(--text); letter-spacing: .08em; color: var(--bronze); }
 .node .role { font-size: clamp(12px, 1.12cqw, 17px); line-height: 1.35; color: var(--faint); }
 .node:hover .name, .node:focus-visible .name { color: var(--bronze-hover); }
 .node:focus-visible { outline: none; }
@@ -165,6 +166,7 @@ footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background:
   .node .text, .node.west .text { position: static; transform: none; width: auto; text-align: left; align-items: flex-start; gap: 6px; }
   .node .step { display: block; font: 11px/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
   .node .name { font-size: 20px; }
+  .node .url { font-size: 12px; }
   .node .role { font-size: 15px; }
   .note, .note.west { order: 4; margin-top: 18px; text-align: left; font-size: 15px; }
   .node.learn { order: 1; }
