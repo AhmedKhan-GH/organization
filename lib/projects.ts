@@ -26,14 +26,14 @@ const all = {
   },
   astrolabe: {
     name: "Astrolabe",
-    role: "AI Productivity Ecosystem",
+    role: "AI Productivity Framework",
     mark: "astrolabe-icon-minerals.svg?v=20261117",
     description: "One app for specialized work. Move between your tools, with agents where you choose.",
     href: "https://astrolabeapp.ai/",
   },
   compass: {
     name: "Compass",
-    role: "Skill Practice Platform",
+    role: "Fundamental Practice Platform",
     mark: "compass-icon-minerals.svg?v=20261116",
     description: "Practice technical skills from the absolute basics. Understand first, then accelerate.",
     href: "https://compasspractice.io/",
