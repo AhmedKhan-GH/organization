@@ -47,7 +47,7 @@ const all = {
   },
   alioth: {
     name: "Alioth",
-    role: "Artificial intelligence research",
+    role: "Artificial Intelligence Research",
     mark: "alioth-icon.svg?v=20261107",
     description: "Foundational work on how models learn, what they represent inside, how to align them, and how to run them efficiently.",
   },
