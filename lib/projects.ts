@@ -19,7 +19,7 @@ const all = {
   },
   alidade: {
     name: "Alidade",
-    role: "AI Learning Harness",
+    role: "Adaptive Learning System",
     mark: "alidade-icon-minerals.svg?v=20261116",
     description: "Learn any subject, at any depth. Lessons adapt to your understanding in real time.",
     href: "https://alidadelearning.io/",
@@ -40,7 +40,7 @@ const all = {
   },
   caliper: {
     name: "Caliper",
-    role: "ML Graphics Framework",
+    role: "ML Visual Framework",
     mark: "caliper-icon-minerals.svg?v=20261116",
     description: "A native app for interpretability. Observe models directly from the GPU in real time.",
     href: "https://caliperapp.ai/",
