@@ -29,7 +29,7 @@ export default function Home() {
         <Masthead />
         <main id="top">
           <Chart />
-          <IndexSection className="index" id="apps" label="Applications">
+          <IndexSection className="index" id="apps" label="Apps">
             <ProjectList lead={projects.atlas} rest={applications.map(key => projects[key])} kicker="App" />
           </IndexSection>
           <IndexSection className="research" id="research" label="Research">

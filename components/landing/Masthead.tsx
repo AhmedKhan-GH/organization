@@ -10,7 +10,7 @@ export function Masthead() {
           <span>STERNBILD</span>
         </a>
         <nav className="links" aria-label="Sternbild">
-          <a href="#apps">Applications</a>
+          <a href="#apps">Apps</a>
           <a href="#research">Research</a>
         </nav>
       </div>
