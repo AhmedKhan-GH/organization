@@ -9,7 +9,7 @@ export function Footer() {
         <div className="foot">
           <div className="house">
             <AssetImage file="sternbild-lockup.svg" alt="Sternbild" />
-            <span className="house-url">sternbild.org</span>
+            <span className="house-url">sternbild.org · sternbild.ai</span>
           </div>
           <div className="cols">
             <div>
