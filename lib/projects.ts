@@ -71,7 +71,7 @@ const all = {
   },
   quasar: {
     name: "Quasar",
-    role: "Quantitative Finance",
+    role: "Quantitative Analytics",
     mark: "quasar-icon.svg?v=20261107t",
     description: "The mathematics of physics applied to trading, from random walks to how orders move prices.",
   },
