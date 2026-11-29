@@ -55,7 +55,7 @@ const all = {
     name: "Polaris",
     role: "Logistics Systems",
     mark: "polaris-icon.svg?v=20261114",
-    description: "Ontology-driven business systems, and the security to protect their data at scale.",
+    description: "Ontology-driven logistics systems, and the security to protect their data at scale.",
   },
   nebula: {
     name: "Nebula",
@@ -67,7 +67,7 @@ const all = {
     name: "Orion",
     role: "Robotics Systems",
     mark: "orion-icon.svg?v=20261107",
-    description: "Machine learning applied to robotics and biotechnology.",
+    description: "Machine learning applied to robotics.",
   },
   quasar: {
     name: "Quasar",
