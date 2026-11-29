@@ -65,7 +65,7 @@ const all = {
   },
   orion: {
     name: "Orion",
-    role: "Physical Sciences",
+    role: "Engineering Systems",
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics and biotechnology.",
   },
