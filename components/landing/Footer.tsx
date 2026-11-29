@@ -1,6 +1,5 @@
 import { AssetImage } from "@/components/AssetImage";
-import { applications, projects } from "@/lib/projects";
-import { contact, github } from "@/lib/site";
+import { applications, projects, research } from "@/lib/projects";
 
 export function Footer() {
   return (
@@ -20,9 +19,8 @@ export function Footer() {
               })}
             </div>
             <div>
-              <span className="col-h">Sternbild</span>
-              <a href={github}>GitHub ↗</a>
-              <a href={contact}>Contact</a>
+              <span className="col-h">Research</span>
+              {research.map(key => <a key={key} href="#research">{projects[key].name}</a>)}
             </div>
           </div>
         </div>

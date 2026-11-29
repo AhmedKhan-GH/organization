@@ -3,7 +3,7 @@ import { Chart } from "@/components/landing/Chart";
 import { Footer } from "@/components/landing/Footer";
 import { Masthead } from "@/components/landing/Masthead";
 import { IndexSection, ProjectList } from "@/components/landing/ProjectList";
-import { applications, projects } from "@/lib/projects";
+import { applications, projects, research } from "@/lib/projects";
 import { asset, favicons } from "@/lib/site";
 import "./landing.css";
 
@@ -33,7 +33,7 @@ export default function Home() {
             <ProjectList lead={projects.atlas} rest={applications.map(key => projects[key])} kicker="App" />
           </IndexSection>
           <IndexSection className="research" id="research" label="Research">
-            <ProjectList lead={projects.alioth} rest={[projects.polaris, projects.nebula, projects.orion, projects.quasar]} kicker="Project" />
+            <ProjectList lead={projects[research[0]]} rest={research.slice(1).map(key => projects[key])} kicker="Project" />
           </IndexSection>
         </main>
         <Footer />
