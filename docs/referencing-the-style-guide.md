@@ -2,6 +2,10 @@
 
 This document explains how Sternbild projects consume design tokens, brand assets, and documentation tools from this repository. Each project pins a versioned Git tag or stylesheet path instead of vendor copies. Nothing loads from an external service at runtime for native applications.
 
+## Hosted Brand Assets
+
+The Sternbild sites load the app icons and the Sternbild logo directly from this repository's published site, not from local copies. [Asset References](asset-references.md) lists every place that does so, with the base address to change when the site moves.
+
 ## Package Distribution
 
 This repository owns the design tokens, brand assets, and shared documentation theme in one place. Projects consume those files through four distribution paths.
