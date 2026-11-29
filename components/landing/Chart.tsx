@@ -124,6 +124,10 @@ export function Chart() {
               the beams' origin, so its crown spikes and stars lie along the five beams. At .328 it sits below the two
               lower apps. */}
           <image className="seal-base" href={asset("sternbild-logo.svg")} x="632.2" y="772.25" width="335.5" height="335.5" filter="url(#seal-glow)" />
+          {/* The two addresses beside the seal's lower flanks, below the horizon: the logo's lower edges pass x = 725 and
+              x = 875 at y = 1000, and each address keeps 22 units clear of its edge. */}
+          <text className="seal-domain" x="703" y="1006" textAnchor="end">sternbild.org</text>
+          <text className="seal-domain" x="897" y="1006" textAnchor="start">sternbild.ai</text>
         </svg>
 
         <ChartNode project={projects.alioth} className="r south lead" href="#research" x="50.000%" y="18.800%" />
