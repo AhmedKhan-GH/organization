@@ -1,6 +1,6 @@
 import { AssetImage } from "@/components/AssetImage";
 import { applications, projects } from "@/lib/projects";
-import { contact, github, web } from "@/lib/site";
+import { contact, github } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -8,11 +8,8 @@ export function Footer() {
       <div className="wrap">
         <div className="foot">
           <div className="house">
-            <AssetImage file={web("sternbild-logo.svg")} />
-            <span className="house-text">
-              <span className="house-name">STERNBILD</span>
-              <span className="house-url">sternbild.org</span>
-            </span>
+            <AssetImage file="sternbild-lockup.svg" alt="Sternbild" />
+            <span className="house-url">sternbild.org</span>
           </div>
           <div className="cols">
             <div>

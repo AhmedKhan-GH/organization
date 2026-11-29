@@ -30,9 +30,8 @@ p { margin: 0 0 var(--sb-space-4); max-width: 68ch; }
 .mast { position: sticky; top: 0; z-index: 10; background: var(--sb-background); border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint); }
 .mast-in { max-width: var(--page); height: var(--sb-layout-masthead); margin: 0 auto; padding: 0 var(--sb-layout-gutter);
            display: flex; align-items: center; gap: var(--sb-space-4); }
-.brand { display: flex; align-items: center; gap: var(--sb-space-3); text-decoration: none; }
-.brand img { width: var(--sb-logo-min-size); height: var(--sb-logo-min-size); }
-.brand span { font-size: var(--sb-font-size-body); letter-spacing: var(--sb-tracking-wordmark); padding-top: 2px; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand img { height: 26px; width: auto; }
 .mast .doc { padding-left: var(--sb-space-4); border-left: var(--sb-rule-width) solid var(--sb-rule-faint);
              font-size: var(--sb-font-size-label); letter-spacing: var(--sb-tracking-nav); color: var(--sb-text-muted); line-height: 20px; }
 .mast .ver { margin-left: auto; font-size: var(--sb-font-size-caption); color: var(--sb-text-faint); font-variant-numeric: tabular-nums; }
@@ -215,9 +214,8 @@ pre { margin: 0 0 var(--sb-space-6); padding: var(--sb-space-3) 0; border-top: v
 footer { border-top: var(--sb-rule-width) solid var(--sb-rule-faint); }
 .foot { max-width: var(--page); margin: 0 auto; padding: var(--sb-space-14) var(--sb-layout-gutter) var(--sb-space-10);
         display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sb-space-6); }
-.house { display: flex; align-items: center; gap: var(--sb-space-5); text-decoration: none; }
-.house img { width: var(--sb-space-18); height: var(--sb-space-18); }
-.house-name { font-size: var(--sb-font-size-heading); letter-spacing: var(--sb-tracking-wordmark); }
+.house { display: flex; align-items: center; text-decoration: none; }
+.house img { height: 44px; width: auto; }
 .foot p { margin: 0; font-size: var(--sb-font-size-caption); color: var(--sb-text-faint); }
 
 /* Without the rail: the contents move into the opening. */
@@ -252,7 +250,6 @@ footer { border-top: var(--sb-rule-width) solid var(--sb-rule-faint); }
   .table th, .table td { padding-right: var(--sb-space-2); }
   .sw { width: 24px; margin-right: var(--sb-space-2); }
   .hide-narrow { display: none; }
-  .house-name { font-size: var(--sb-font-size-name); }
 }
 @media (max-width: 400px) {
   .mast .doc { display: none; }

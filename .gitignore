@@ -8,7 +8,9 @@ out/
 next-env.d.ts
 # Synced from packages/sternbild-docs/sternbild_docs/assets/brand/
 public/assets/*-icon-minerals.svg
+public/assets/sternbild-lockup.svg
 public/assets/sternbild-seal.svg
+public/assets/sternbild-wordmark.svg
 public/assets/*-web.svg
 public/assets/fonts/
 __pycache__/

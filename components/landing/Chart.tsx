@@ -44,20 +44,21 @@ function ChartNode({ project, className, x, y, href, step = "Project" }: { proje
 }
 
 /**
- * The subtitle runs exactly as wide as the name above it: its size is set from the name's drawn width (the last
- * letter's trailing letter-spacing left out), on load, once the fonts are in, and on resize.
+ * The subtitle runs as wide as the wordmark above it: its size is set from the wordmark's width on initial execution,
+ * on load, once the fonts are in, and on resize.
  */
 const fitMission = `
   (() => {
     const h = document.querySelector('.title-block h1'), m = document.querySelector('.title-block .mission');
+    if (!h || !m) return;
     const width = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
     const fit = () => {
       m.style.fontSize = '';
-      const target = width(h) - (parseFloat(getComputedStyle(h).letterSpacing) || 0);
+      const target = h.getBoundingClientRect().width;
       const base = parseFloat(getComputedStyle(m).fontSize), now = width(m);
       if (target > 0 && now > 0) m.style.fontSize = (base * target / now).toFixed(2) + 'px';
     };
-    fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
+    fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('load', fit); addEventListener('resize', fit);
   })();
 `;
 
@@ -150,7 +151,10 @@ export function Chart() {
       <div className="title-block">
         <div className="title-row">
           <span className="flank">sternbild.org</span>
-          <h1>Sternbild</h1>
+          <h1>
+            <AssetImage className="title-glow" file="sternbild-wordmark.svg" aria-hidden="true" width="5895" height="716" />
+            <AssetImage className="title-ink" file="sternbild-wordmark.svg" alt="Sternbild" width="5895" height="716" />
+          </h1>
           <span className="flank">sternbild.ai</span>
         </div>
         <p className="mission" suppressHydrationWarning>Dedicated to advancing human values in the age of AI</p>

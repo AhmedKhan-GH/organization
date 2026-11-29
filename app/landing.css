@@ -32,9 +32,8 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---- The site ---- */
 .mast { position: sticky; top: 0; z-index: 20; background: rgba(18, 17, 15, .82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule-faint); }
 .mast .wrap { display: flex; align-items: center; gap: 30px; height: 64px; max-width: none; padding: 0 32px; }
-.brand { display: flex; align-items: center; gap: 14px; }
-.brand img { width: 38px; height: 38px; }
-.brand span { font: 17px/1 var(--display); letter-spacing: .3em; padding-top: 2px; }
+.brand { display: flex; align-items: center; }
+.brand img { height: 26px; width: auto; }
 .mast .links { display: flex; gap: 28px; margin-left: auto; color: var(--secondary); font: 13px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
 .mast .links a:hover { color: var(--parchment); }
 
@@ -49,8 +48,10 @@ img { display: block; max-width: 100%; height: auto; }
        margin: 0 auto calc(max(760px, min(100%, calc((100svh - 64px - 178px) * 1.6 / 1.108))) * .0674); }
 /* The name under the logo, and the mission under the name; the sky above is sized to leave them room on the first screen. */
 .title-block { position: relative; text-align: center; padding: 10px 18px 54px; }
-.title-block h1 { margin: 0; font: clamp(40px, 5.6vw, 84px)/1 var(--display); font-weight: normal; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #fff;
-                  text-shadow: 0 0 10px rgba(255, 255, 255, .35), 0 0 28px rgba(255, 255, 255, .22), 0 0 60px rgba(255, 255, 255, .12); }
+.title-block h1 { position: relative; display: inline-block; margin: 0 0 -0.6px; line-height: 0; }
+.title-block .title-ink { position: relative; height: clamp(28.6px, 4.01vw, 60.1px); width: auto; }
+.title-block .title-glow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+                           filter: brightness(2) drop-shadow(0 0 10px rgba(255, 255, 255, .35)) drop-shadow(0 0 28px rgba(255, 255, 255, .22)) drop-shadow(0 0 60px rgba(255, 255, 255, .12)); }
 .title-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: last baseline; column-gap: clamp(24px, 3vw, 48px); }
 .title-row .flank { font: clamp(16px, 1.4vw, 20px)/1 var(--text); letter-spacing: .12em; color: var(--bronze); }
 .title-row .flank:first-child { justify-self: end; }
@@ -141,10 +142,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background: var(--deep); padding: 56px 0 44px; color: var(--faint); font-size: 14px; }
 .foot { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-start; }
-.house { display: flex; align-items: center; gap: 20px; }
-.house img { width: 72px; height: 72px; }
-.house-text { display: flex; flex-direction: column; gap: 10px; }
-.house-name { font: 24px/1 var(--display); letter-spacing: .3em; color: var(--parchment); }
+.house { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.house img { height: 44px; width: auto; }
 .house-url { font: 15px/1 var(--text); letter-spacing: .04em; color: var(--faint); }
 .cols { display: flex; gap: 72px; }
 .cols div { display: flex; flex-direction: column; gap: 12px; }
