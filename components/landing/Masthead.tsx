@@ -1,5 +1,4 @@
 import { AssetImage } from "@/components/AssetImage";
-import { contact, github } from "@/lib/site";
 
 /** The sticky masthead: the logo and name at the left, the links at the right. */
 export function Masthead() {
@@ -11,10 +10,8 @@ export function Masthead() {
           <span>STERNBILD</span>
         </a>
         <nav className="links" aria-label="Sternbild">
-          <a href="#apps">Apps</a>
-          <a className="wide" href="#research">Research</a>
-          <a className="wide" href={github}>GitHub ↗</a>
-          <a href={contact}>Contact</a>
+          <a href="#apps">Applications</a>
+          <a href="#research">Research</a>
         </nav>
       </div>
     </header>

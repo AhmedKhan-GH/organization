@@ -154,7 +154,6 @@ footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background:
 @media (max-width: 820px) {
   .mast .wrap { padding: 0 18px; }
   .mast .links { gap: 18px; }
-  .mast .links .wide { display: none; }
   .chart { display: flex; flex-direction: column; }
   .title-block { order: -1; padding: 52px 18px 0; }
   .sky { width: auto; min-width: 0; aspect-ratio: auto; padding: 56px 18px 24px; display: flex; flex-direction: column; gap: 56px; container-type: normal; margin-bottom: 0; }
