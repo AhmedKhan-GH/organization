@@ -33,7 +33,7 @@ const all = {
   },
   compass: {
     name: "Compass",
-    role: "Fundamental Practice Platform",
+    role: "Introductory Practice Platform",
     mark: "compass-icon-minerals.svg?v=20261116",
     description: "Practice technical skills from the absolute basics. Understand first, then accelerate.",
     href: "https://compasspractice.io/",
