@@ -134,6 +134,8 @@ export function Chart() {
         <ChartNode project={projects.quasar} className="r west" href="#research" x="31.942%" y="16.191%" />
         <ChartNode project={projects.orion} className="r east" href="#research" x="83.700%" y="30.900%" />
         <ChartNode project={projects.nebula} className="r east" href="#research" x="68.058%" y="16.191%" />
+        {/* Betelgeuse on the second ring, on the 18-degree ray to the right, inside Caliper's 36-degree ray. */}
+        <ChartNode project={projects.betelgeuse} className="r east" href="#research" x="62.643%" y="42.855%" />
 
         {/* Atlas, the organization's central knowledge base, on the upright between the first and second rings. */}
         <ChartNode project={projects.atlas} step="App" className="south core" href={projects.atlas.href} x="50.000%" y="47.000%" />

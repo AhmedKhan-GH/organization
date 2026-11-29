@@ -69,6 +69,12 @@ const all = {
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics.",
   },
+  betelgeuse: {
+    name: "Betelgeuse",
+    role: "Biotech Research",
+    mark: "betelgeuse-icon.svg?v=20261129",
+    description: "Machine learning applied to biotechnology.",
+  },
   quasar: {
     name: "Quasar",
     role: "Quantitative Research",
@@ -84,4 +90,4 @@ export const projects: Record<ProjectKey, Project> = all;
 export const applications: ProjectKey[] = ["alidade", "astrolabe", "compass", "caliper"];
 
 /** The research projects, in the order the site lists them. */
-export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "quasar"];
+export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "betelgeuse", "quasar"];
