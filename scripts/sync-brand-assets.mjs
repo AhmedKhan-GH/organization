@@ -1,7 +1,7 @@
 // Copies canonical brand assets from packages/sternbild-docs/sternbild_docs/assets/brand into public/assets.
 // Plain Node (18 or later) with no external dependencies.
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,10 +40,23 @@ function syncDirectory(sourceDir, targetDir) {
 
 syncDirectory(sourceRoot, targetRoot);
 
+// Filter-free copies for on-page display: Safari draws SVG filters (the soft shadows and the beam blur) at a low
+// resolution, so the marks look pixelated. Each top-level SVG with a filter gets a "-web.svg" twin without filters.
+let webCopies = 0;
+for (const name of readdirSync(targetRoot)) {
+  if (!name.endsWith(".svg") || name.endsWith("-web.svg")) continue;
+  const svg = readFileSync(join(targetRoot, name), "utf8");
+  if (!svg.includes("<filter")) continue;
+  const clean = svg.replace(/<filter\b[\s\S]*?<\/filter>\s*/g, "").replace(/\s*filter="url\(#[^)]*\)"/g, "");
+  const webPath = join(targetRoot, name.replace(/\.svg$/, "-web.svg"));
+  if (!existsSync(webPath) || readFileSync(webPath, "utf8") !== clean) writeFileSync(webPath, clean);
+  webCopies += 1;
+}
+
 if (total === 0) {
   throw new Error(`No brand assets found in ${relative(root, sourceRoot)}`);
 }
 
 console.log(
-  `Brand assets synced to ${relative(root, targetRoot)} (${total} files, ${copied} updated).`,
+  `Brand assets synced to ${relative(root, targetRoot)} (${total} files, ${copied} updated, ${webCopies} web copies).`,
 );

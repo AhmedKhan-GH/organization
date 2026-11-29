@@ -1,4 +1,5 @@
 import { AssetImage } from "@/components/AssetImage";
+import { web } from "@/lib/site";
 import type { Project } from "@/lib/projects";
 
 /** One ruled section of the page, with its bronze label. */
@@ -18,7 +19,7 @@ export function IndexSection({ id, className, label, children }: { id: string; c
 function Entry({ project, size, kicker }: { project: Project; size: string; kicker?: string }) {
   return (
     <>
-      <AssetImage file={project.mark} width={size} height={size} />
+      <AssetImage file={web(project.mark)} width={size} height={size} />
       {kicker ? <span className="kicker">{kicker}</span> : null}
       <span className="name">{project.name}</span>
       <span className="role">{project.role}</span>

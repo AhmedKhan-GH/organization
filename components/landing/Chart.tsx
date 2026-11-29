@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { AssetImage } from "@/components/AssetImage";
 import { InlineScript } from "@/components/InlineScript";
-import { asset } from "@/lib/site";
+import { asset, web } from "@/lib/site";
 import { projects, type Project } from "@/lib/projects";
 
 /*
@@ -27,7 +27,7 @@ function ChartNode({ project, className, x, y, href, step = "Project" }: { proje
   const style = { "--x": x, "--y": y } as CSSProperties;
   const inner = (
     <>
-      <AssetImage file={project.mark} width="120" height="120" />
+      <AssetImage file={web(project.mark)} width="120" height="120" />
       <span className="text">
         <span className="step">{step}</span>
         <span className="name">{project.name}</span>
@@ -123,7 +123,9 @@ export function Chart() {
           {/* The logo centred on the horizon: its rays' meeting point, (512, 851.1) in the logo file's 1024 units, is
               the beams' origin, so its crown spikes and stars lie along the five beams. At .328 it sits below the two
               lower apps. */}
-          <image className="seal-base" href={asset("sternbild-logo.svg")} x="632.2" y="772.25" width="335.5" height="335.5" filter="url(#seal-glow)" />
+          <image className="seal-glow" href={asset("sternbild-logo.svg")} x="632.2" y="772.25" width="335.5" height="335.5" filter="url(#seal-glow)" />
+          {/* The glow above is soft by nature; the seal itself is drawn again on top from the filter-free copy, so it stays crisp. */}
+          <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="632.2" y="772.25" width="335.5" height="335.5" />
         </svg>
 
         <ChartNode project={projects.alioth} className="r south lead" href="#research" x="50.000%" y="18.800%" />

@@ -1,4 +1,5 @@
 import { AssetImage } from "@/components/AssetImage";
+import { web } from "@/lib/site";
 
 /** The sticky masthead: the logo and name at the left, the links at the right. */
 export function Masthead() {
@@ -6,7 +7,7 @@ export function Masthead() {
     <header className="mast">
       <div className="wrap">
         <a className="brand" href="#top">
-          <AssetImage file="sternbild-logo.svg" />
+          <AssetImage file={web("sternbild-logo.svg")} />
           <span>STERNBILD</span>
         </a>
         <nav className="links" aria-label="Sternbild">

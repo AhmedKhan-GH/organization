@@ -3,6 +3,8 @@ export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** The published URL of a file in public/assets/, such as a mark or a font. */
 export const asset = (file: string) => `${basePath}/assets/${file}`;
+/** The filter-free twin of an SVG asset, which the sync step writes for crisp display (see sync-brand-assets.mjs). */
+export const web = (file: string) => file.replace(/\.svg(?=$|\?)/, "-web.svg");
 
 /** The published URL of a page, such as "/" or "/design/". */
 export const page = (path: string) => `${basePath}${path}`;
