@@ -147,6 +147,7 @@ export function Chart() {
       </div>
       <div className="title-block">
         <h1>Sternbild</h1>
+        <p className="domains">sternbild.org<span aria-hidden="true"> · </span>sternbild.ai</p>
         <p className="mission" suppressHydrationWarning>Dedicated to advancing human values in the age of AI</p>
         <InlineScript code={fitMission} />
       </div>
