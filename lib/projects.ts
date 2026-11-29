@@ -53,7 +53,7 @@ const all = {
   },
   polaris: {
     name: "Polaris",
-    role: "Logistics Systems",
+    role: "Logistics Research",
     mark: "polaris-icon.svg?v=20261114",
     description: "Ontology-driven logistics systems, and the security to protect their data at scale.",
   },
@@ -65,7 +65,7 @@ const all = {
   },
   orion: {
     name: "Orion",
-    role: "Robotics Systems",
+    role: "Robotics Research",
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics.",
   },
