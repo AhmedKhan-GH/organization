@@ -2,21 +2,21 @@
 
 Date: 29 November 2026.
 
-The Sternbild sites load the brand icons and the Sternbild logo from this repository's published site. A change to an icon here therefore reaches every site after one push. This page lists every place that loads an asset from this site, so that the address can change everywhere when the site moves.
+The Sternbild sites load the brand icons, the Sternbild logo, and the Sternbild lockup from this site. Thus, one push to this repository updates every published site. This page records every place that loads an asset from this site.
 
 ## Base Address
 
-Every reference below starts with this address:
+Every external reference below starts with this address:
 
 ```
 https://ahmedkhan-gh.github.io/organization/assets/
 ```
 
-The masters live in `packages/sternbild-docs/sternbild_docs/assets/brand/`. The build copies them to `public/assets/`, and GitHub Pages publishes them at the base address. When the site moves to its own domain, for example `https://sternbild.org/assets/`, replace the base address in every row below. Then run the recheck command to find any reference that this page does not list.
+The master files live in `packages/sternbild-docs/sternbild_docs/assets/brand/`, and `scripts/build-lockup.py` writes `sternbild-lockup.svg` and `sternbild-wordmark.svg` there. The build copies these masters to `public/assets/`, and GitHub Pages publishes them at the base address. When the site moves to a new domain, replace the base address in every row below. Then run the recheck command to find any unlisted reference.
 
-## References
+## External References
 
-The table holds 38 references in six places. A row marked live is on the published site of its repository. A row marked local is committed but not published.
+The table holds 39 external references across six targets. A live row is on the published site, and a local row is committed locally without a push.
 
 | Repository | Branch and State | File | Line | Asset |
 |---|---|---|---|---|
@@ -24,12 +24,13 @@ The table holds 38 references in six places. A row marked live is on the publish
 | caliper | main, live on GitHub Pages | `site/index.html` | 8 | `caliper-icon-minerals-32.png` |
 | caliper | main, live on GitHub Pages | `site/index.html` | 9 | `caliper-icon-minerals.svg` |
 | caliper | main, live on GitHub Pages | `site/index.html` | 10 | `caliper-icon-minerals-180.png` |
-| caliper | main, live on GitHub Pages | `site/index.html` | 507 | `caliper-icon-minerals.svg` |
-| caliper | main, live on GitHub Pages | `site/index.html` | 2489 | `sternbild-logo.svg` |
-| caliper | branch site/renaissance-landing, local | `HEAD` | README.md | `2` |
-| caliper | branch site/renaissance-landing, local | `HEAD` | site/index.html | `8` |
-| caliper | branch site/renaissance-landing, local | `HEAD` | site/index.html | `9` |
-| caliper | branch site/renaissance-landing, local | `HEAD` | site/index.html | `10` |
+| caliper | main, live on GitHub Pages | `site/index.html` | 505 | `caliper-icon-minerals.svg` |
+| caliper | main, live on GitHub Pages | `site/index.html` | 2487 | `sternbild-lockup.svg` |
+| caliper | branch site/renaissance-landing, local | `README.md` | 2 | `caliper-icon-minerals.svg` |
+| caliper | branch site/renaissance-landing, local | `site/index.html` | 8 | `caliper-icon-minerals-32.png` |
+| caliper | branch site/renaissance-landing, local | `site/index.html` | 9 | `caliper-icon-minerals.svg` |
+| caliper | branch site/renaissance-landing, local | `site/index.html` | 10 | `caliper-icon-minerals-180.png` |
+| caliper | branch site/renaissance-landing, local | `site/index.html` | 95 | `sternbild-lockup.svg` |
 | compass | main, live on GitHub Pages | `apps/web/src/app/layout.tsx` | 15 | `compass-icon-minerals.svg` |
 | compass | main, live on GitHub Pages | `apps/web/src/app/layout.tsx` | 16 | `compass-icon-minerals-32.png` |
 | compass | main, live on GitHub Pages | `apps/web/src/app/layout.tsx` | 18 | `compass-icon-minerals-180.png` |
@@ -37,9 +38,9 @@ The table holds 38 references in six places. A row marked live is on the publish
 | compass | main, live on GitHub Pages | `site/index.html` | 10 | `compass-icon-minerals-32.png` |
 | compass | main, live on GitHub Pages | `site/index.html` | 11 | `compass-icon-minerals.svg` |
 | compass | main, live on GitHub Pages | `site/index.html` | 12 | `compass-icon-minerals-180.png` |
-| compass | main, live on GitHub Pages | `site/index.html` | 120 | `compass-icon-minerals.svg` |
-| compass | main, live on GitHub Pages | `site/index.html` | 166 | `compass-icon-minerals.svg` |
-| compass | main, live on GitHub Pages | `site/index.html` | 180 | `sternbild-logo.svg` |
+| compass | main, live on GitHub Pages | `site/index.html` | 118 | `compass-icon-minerals.svg` |
+| compass | main, live on GitHub Pages | `site/index.html` | 164 | `compass-icon-minerals.svg` |
+| compass | main, live on GitHub Pages | `site/index.html` | 178 | `sternbild-lockup.svg` |
 | astrolabe | main, live on GitHub Pages | `site/404.html` | 9 | `astrolabe-icon-minerals-32.png` |
 | astrolabe | main, live on GitHub Pages | `site/404.html` | 10 | `astrolabe-icon-minerals.svg` |
 | astrolabe | main, live on GitHub Pages | `site/404.html` | 11 | `astrolabe-icon-minerals-180.png` |
@@ -47,31 +48,44 @@ The table holds 38 references in six places. A row marked live is on the publish
 | astrolabe | main, live on GitHub Pages | `site/index.html` | 10 | `astrolabe-icon-minerals-32.png` |
 | astrolabe | main, live on GitHub Pages | `site/index.html` | 11 | `astrolabe-icon-minerals.svg` |
 | astrolabe | main, live on GitHub Pages | `site/index.html` | 12 | `astrolabe-icon-minerals-180.png` |
-| astrolabe | main, live on GitHub Pages | `site/index.html` | 147 | `astrolabe-icon-minerals.svg` |
-| astrolabe | main, live on GitHub Pages | `site/index.html` | 330 | `sternbild-logo.svg` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `10` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `11` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `12` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `137` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `170` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `187` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `189` |
-| alidade | main, local (no remote) | `HEAD` | site/index.html | `197` |
-| atlas | main, local (private) | `HEAD` | web/src/components/site-frame.tsx | `7` |
+| astrolabe | main, live on GitHub Pages | `site/index.html` | 145 | `astrolabe-icon-minerals.svg` |
+| astrolabe | main, live on GitHub Pages | `site/index.html` | 328 | `sternbild-lockup.svg` |
+| alidade | main, local (no remote) | `site/index.html` | 10 | `alidade-icon-minerals-32.png` |
+| alidade | main, local (no remote) | `site/index.html` | 11 | `alidade-icon-minerals.svg` |
+| alidade | main, local (no remote) | `site/index.html` | 12 | `alidade-icon-minerals-180.png` |
+| alidade | main, local (no remote) | `site/index.html` | 135 | `alidade-icon-minerals.svg` |
+| alidade | main, local (no remote) | `site/index.html` | 168 | `alidade-icon-minerals.svg` |
+| alidade | main, local (no remote) | `site/index.html` | 185 | `alidade-icon-minerals.svg` |
+| alidade | main, local (no remote) | `site/index.html` | 187 | `astrolabe-icon-minerals.svg` |
+| alidade | main, local (no remote) | `site/index.html` | 195 | `sternbild-lockup.svg` |
+| atlas | main, local (private) | `web/src/components/site-frame.tsx` | 7 | `atlas-icon-minerals.svg` |
 
-## Kept as Local Files
+## Internal Lockup and Wordmark References
 
-Some files must stay local, because a build step reads them from the disk:
+This site loads `sternbild-lockup.svg` and `sternbild-wordmark.svg` through `AssetImage` from its own `basePath`:
 
-- Atlas keeps `quarto/theme/atlas-icon-minerals.svg` and `latex/atlas-icon-minerals.pdf` for its book build. These copies carry the current colors, but a change to the master does not reach them. Update them by hand after a change.
-- The Caliper landing branch keeps `site/assets/caliper-icon-minerals-web.svg` and `site/assets/sternbild-logo-web.svg`. These are copies without SVG filters, because Safari draws the filters at a low resolution. This site does not publish such copies yet.
+| Repository | Branch and State | File | Line | Asset |
+|---|---|---|---|---|
+| organization | main, live on GitHub Pages | `components/landing/Masthead.tsx` | 9 | `sternbild-lockup.svg` |
+| organization | main, live on GitHub Pages | `components/landing/Footer.tsx` | 11 | `sternbild-lockup.svg` |
+| organization | main, live on GitHub Pages | `components/landing/Chart.tsx` | 155 | `sternbild-wordmark.svg` |
+| organization | main, live on GitHub Pages | `components/landing/Chart.tsx` | 156 | `sternbild-wordmark.svg` |
+| organization | main, live on GitHub Pages | `components/guide/Chrome.tsx` | 13 | `sternbild-lockup.svg` |
+| organization | main, live on GitHub Pages | `components/guide/Chrome.tsx` | 59 | `sternbild-lockup.svg` |
+
+## Local Copies
+
+Some files remain local because a build step or local page reads them from disk:
+
+- Atlas keeps `quarto/theme/atlas-icon-minerals.svg` and `latex/atlas-icon-minerals.pdf` for its book build. Update these two files manually after a master change.
+- The Caliper landing branch keeps `site/assets/caliper-icon-minerals-web.svg` without SVG filters for crisp display in Safari.
 
 ## Recheck
 
-Run this command in each repository to list every reference to the base address:
+Run this command in each repository to list every external reference to the base address:
 
 ```
 git grep -n -I "ahmedkhan-gh.github.io/organization/assets/" -- . ':!node_modules'
 ```
 
-The repositories are the Caliper worktrees under `~/.worktrees/caliper/`, `~/WebstormProjects/compass`, `~/RustroverProjects/astrolabe`, `~/WebstormProjects/alidade` and `~/PycharmProjects/atlas`.
+The repositories are the Caliper worktrees under `~/.worktrees/caliper/`, `~/WebstormProjects/compass`, `~/RustroverProjects/astrolabe`, `~/WebstormProjects/alidade`, and `~/PycharmProjects/atlas`.
