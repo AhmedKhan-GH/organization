@@ -19,7 +19,7 @@ const all = {
   },
   alidade: {
     name: "Alidade",
-    role: "Learning harness",
+    role: "AI augmented learning harness",
     mark: "alidade-icon-minerals.svg?v=20261116",
     description: "Learn any subject, at any depth. Lessons adapt to your understanding in real time.",
     href: "https://alidadelearning.io/",
@@ -53,25 +53,25 @@ const all = {
   },
   polaris: {
     name: "Polaris",
-    role: "Business systems",
+    role: "Applied ML in Business Systems",
     mark: "polaris-icon.svg?v=20261114",
     description: "Ontology-driven business systems, and the security to protect their data at scale.",
   },
   nebula: {
     name: "Nebula",
-    role: "Semiconductor design",
+    role: "Applied ML in Semiconductor Design",
     mark: "nebula-icon.svg?v=20261114",
     description: "From first hardware programs to a full GPU for graphics and machine learning.",
   },
   orion: {
     name: "Orion",
-    role: "Applied machine learning",
+    role: "Applied ML in Physical Sciences",
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics and biotechnology.",
   },
   quasar: {
     name: "Quasar",
-    role: "Quantitative finance",
+    role: "Applied ML in Quantitative Finance",
     mark: "quasar-icon.svg?v=20261107t",
     description: "The mathematics of physics applied to trading, from random walks to how orders move prices.",
   },

@@ -11,7 +11,7 @@ const ladder = [
   { token: "label", use: ", navigation", meta: "Text 13 px, tracked 0.18 em", sample: "heading s-nav", text: "Research" },
   { token: "body", meta: "Plex 17/1.65", sample: "s-body", text: "Every value on this page comes from one file of design tokens." },
   { token: "desc", meta: "Plex 16/1.55, secondary", sample: "s-desc", text: "Ontology-driven business systems, and the security to protect their data at scale." },
-  { token: "small", meta: "Plex 15/1.35, faint", sample: "s-small", text: "Semiconductor design" },
+  { token: "small", meta: "Plex 15/1.35, faint", sample: "s-small", text: "Applied ML in Semiconductor Design" },
   { token: "caption", meta: "Plex 14 px, faint", sample: "s-caption", text: "Keep clear space of at least half the diamond's width on every side." },
   { token: "label-s", meta: "Plex 12 px capitals, tracked 0.08 em", sample: "s-label-s", text: "Contrast on ground" },
 ];
