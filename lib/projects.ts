@@ -40,7 +40,7 @@ const all = {
   },
   caliper: {
     name: "Caliper",
-    role: "ML Interpretability Framework",
+    role: "ML Visual Framework",
     mark: "caliper-icon-minerals.svg?v=20261116",
     description: "A native app for interpretability. Observe models directly from the GPU in real time.",
     href: "https://caliperapp.ai/",
