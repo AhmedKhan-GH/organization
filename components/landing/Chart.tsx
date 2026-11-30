@@ -44,21 +44,20 @@ function ChartNode({ project, className, x, y, href, step = "Project" }: { proje
 }
 
 /**
- * The subtitle runs as wide as the wordmark above it: its size is set from the wordmark's width on initial execution,
- * on load, once the fonts are in, and on resize.
+ * The subtitle runs exactly as wide as the name above it: its size is set from the name's drawn width (the last
+ * letter's trailing letter-spacing left out), on load, once the fonts are in, and on resize.
  */
 const fitMission = `
   (() => {
     const h = document.querySelector('.title-block h1'), m = document.querySelector('.title-block .mission');
-    if (!h || !m) return;
     const width = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
     const fit = () => {
       m.style.fontSize = '';
-      const target = h.getBoundingClientRect().width;
+      const target = width(h) - (parseFloat(getComputedStyle(h).letterSpacing) || 0);
       const base = parseFloat(getComputedStyle(m).fontSize), now = width(m);
       if (target > 0 && now > 0) m.style.fontSize = (base * target / now).toFixed(2) + 'px';
     };
-    fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('load', fit); addEventListener('resize', fit);
+    fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
   })();
 `;
 
@@ -114,7 +113,7 @@ export function Chart() {
           </defs>
           {/* The horizon (dimming a little to either side), and three rings about the point, each a little fainter
               outwards: through the apps you learn in, the apps you work in, and the research projects. On the upright,
-              Alioth sits between the second and third rings and Atlas between the first and second. */}
+              Alioth sits on the third ring and Atlas on the second. */}
           <g className="construction">
             <line x1="-400" y1="940" x2="2000" y2="940" stroke="url(#horizon)" />
             <path d="M 530 940 A 270 270 0 0 1 1070 940" strokeOpacity="1" />
@@ -129,7 +128,7 @@ export function Chart() {
           <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="632.2" y="772.25" width="335.5" height="335.5" />
         </svg>
 
-        <ChartNode project={projects.alioth} className="r south lead" href="#research" x="50.000%" y="18.800%" />
+        <ChartNode project={projects.alioth} className="r south lead" href="#research" x="50.000%" y="11.000%" />
         <ChartNode project={projects.polaris} className="r west" href="#research" x="16.300%" y="30.900%" />
         <ChartNode project={projects.quasar} className="r west" href="#research" x="31.942%" y="16.191%" />
         <ChartNode project={projects.orion} className="r east" href="#research" x="83.700%" y="30.900%" />
@@ -139,8 +138,8 @@ export function Chart() {
         {/* Eclipse mirrors Betelgeuse: the second ring, on the 18-degree ray to the left, inside Astrolabe's 36-degree ray. */}
         <ChartNode project={projects.eclipse} className="r west" href="#research" x="37.357%" y="42.855%" />
 
-        {/* Atlas, the organization's central knowledge base, on the upright between the first and second rings. */}
-        <ChartNode project={projects.atlas} step="App" className="south core" href={projects.atlas.href} x="50.000%" y="47.000%" />
+        {/* Atlas, the organization's central knowledge base, on the upright on the second ring. */}
+        <ChartNode project={projects.atlas} step="App" className="south core" href={projects.atlas.href} x="50.000%" y="39.000%" />
 
         <div className="group">
           <ChartNode project={projects.alidade} step="App" className="west learn" href={projects.alidade.href} x="37.072%" y="76.646%" />
@@ -155,10 +154,7 @@ export function Chart() {
       <div className="title-block">
         <div className="title-row">
           <span className="flank">sternbild.org</span>
-          <h1>
-            <AssetImage className="title-glow" file="sternbild-wordmark.svg" aria-hidden="true" width="5895" height="716" />
-            <AssetImage className="title-ink" file="sternbild-wordmark.svg" alt="Sternbild" width="5895" height="716" />
-          </h1>
+          <h1>Sternbild</h1>
           <span className="flank">sternbild.ai</span>
         </div>
         <p className="mission" suppressHydrationWarning>Dedicated to advancing human values in the age of AI</p>
