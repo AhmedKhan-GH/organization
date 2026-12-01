@@ -262,6 +262,10 @@ def test_mkdocs_strict_build_default_bronze_and_project_relative_icon(tmp_path: 
     assert result.returncode == 0, result.stdout + result.stderr
 
     index_html = (site_dir / "index.html").read_text(encoding="utf-8")
+    # The shared header bar loads from the organization site and sits above Material's header.
+    assert "organization/shared/sternbild-bar.js" in index_html
+    assert '<sternbild-bar variant="product">' in index_html
+    assert index_html.index("<sternbild-bar") < index_html.index('class="md-header')
     assert "--sb-accent:" not in index_html
     assert "assets/custom-mark.svg" in index_html
     assert (site_dir / "assets" / "custom-mark.svg").is_file()

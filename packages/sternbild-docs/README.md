@@ -45,6 +45,10 @@ plugins:
 | `contents` | boolean | `true` | Replaces `<!-- docs-tree -->` in `docs/contents.md` with a navigation tree. |
 | `repo_url` | string | `null` | Sets the repository base URL for design document and issue links. Falls back to `repo_url` in `mkdocs.yml`. |
 
+## Header Bar
+
+The theme puts the shared Sternbild header bar above Material's header. The bar is the Web Component `<sternbild-bar variant="product">`, and the organization site serves its script at `https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js`. Thus a change to the bar in the organization repository updates every Sternbild site, and the theme needs no release for it. The link inside the tag is the fallback for a page without JavaScript. The bar scrolls away with the page, and Material's header stays sticky.
+
 ## Page Headings
 
 A page with at least two H2 headings lists its headings under the H1 (`partials/sb-toc.html`), as a tree with chevrons at every width. An H2 with H3 headings has a chevron that opens or closes them in place, and an H2 without H3 headings is a plain link. Each branch starts closed, because no heading is current when a page opens. The list uses the markup classes of Material's navigation macro, and its styles apply only to the list, so the header and the sidebar keep Material's own look. The list is not Material's table of contents component. The features `navigation.tracking` and `toc.follow` work only through that component, and the plugin leaves them out of the default features.

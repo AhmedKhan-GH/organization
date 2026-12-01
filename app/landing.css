@@ -31,24 +31,12 @@ img { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
 /* ---- The site ---- */
-.mast { position: sticky; top: 0; z-index: 20; background: rgba(18, 17, 15, .82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule-faint); }
-.mast .wrap { display: flex; align-items: center; gap: 30px; height: 64px; max-width: none; padding: 0 32px; }
-.brand { display: flex; align-items: center; }
-.brand img { height: 26px; width: auto; }
-.mast .links { display: flex; align-items: center; gap: 28px; margin-left: auto; color: var(--secondary); font: 13px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
-.mast .links a:hover { color: var(--parchment); }
-/* Newsletter and Join Org are greyed until they open. Join Org is the solid rectangle at the right end. */
-.mast .links .is-disabled { opacity: .45; cursor: not-allowed; user-select: none; }
-.mast .join { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; margin-left: 4px; background: var(--parchment); color: var(--deep); font-size: 12px; letter-spacing: .16em; white-space: nowrap; }
+/* The header bar is the shared <sternbild-bar> (public/shared/sternbild-bar.js), which carries its own styles. */
 /* The page has two layouts: the desktop layout, and the phone layout at 649px and narrower. 649px is the widest width at
    which the desktop layout, with the chart's names, clips: the name Betelgeuse in the research list runs past the right
    edge and the page scrolls sideways. It was measured in Chrome at a height of 900px with the phone rules switched
    off, in 1px steps from 1200px down to 320px. The names, the header, the title row, the mission and the lists clip
-   nowhere above it. Every phone rule below uses this one width. */
-@media (max-width: 649px) {
-  .mast .wrap { gap: 16px; padding: 0 16px; }
-  .mast .links > :not(.join) { display: none; }   /* phones keep the brand and Join Org */
-}
+   nowhere above it. Every phone rule below uses this one width, and so does the header bar. */
 
 /* The two flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the
    upright, rising from one point on the horizon. The apps you learn in sit on the inner arc, the apps you work in

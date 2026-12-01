@@ -3,8 +3,6 @@
 @font-face { font-family: "Sternbild Display Bold"; src: url("/organization/assets/fonts/SternbildDisplay-Bold.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Source Code Pro"; src: url("/organization/assets/fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
 
-.mast .links a[aria-current="page"] { color: var(--parchment); }
-
 /* The showcase: the logo and the wordmark on the night ground, as at the website's opening. */
 .as-hero { display: flex; flex-direction: column; align-items: center; padding: 96px 24px 76px; text-align: center;
            background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); border-bottom: 1px solid var(--rule-faint); }

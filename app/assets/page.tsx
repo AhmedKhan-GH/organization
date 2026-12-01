@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function Assets() {
   return (
     <div id="site">
-      <Masthead current="assets" />
+      <Masthead />
       <main id="top">
         <section className="as-hero" aria-label="The Sternbild logo and wordmark">
           <AssetImage className="as-hero-logo" file={web("sternbild-logo.svg")} alt="" width="1024" height="1024" />

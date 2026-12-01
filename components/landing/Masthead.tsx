@@ -1,25 +1,19 @@
-import { AssetImage } from "@/components/AssetImage";
 import { page } from "@/lib/site";
 
 /**
- * The sticky masthead: the lockup at the left, the links at the right. The links name full paths, so they work from
- * every page and not only from the landing page.
+ * The sticky masthead is the shared Sternbild header bar. Every Sternbild site loads the same script from this site,
+ * and the organization pages load it from their own build. The link inside the tag is the fallback for a page without
+ * JavaScript.
  */
-export function Masthead({ current }: { current?: "assets" }) {
+export function Masthead() {
   return (
-    <header className="mast">
-      <div className="wrap">
-        <a className="brand" href={page("/#top")}>
-          <AssetImage file="sternbild-lockup.svg" alt="Sternbild" />
-        </a>
-        <nav className="links" aria-label="Sternbild">
-          <a href={page("/#apps")}>Apps</a>
-          <a href={page("/#research")}>Research</a>
-          <a href={page("/assets/")} aria-current={current === "assets" ? "page" : undefined}>Assets</a>
-          <span className="is-disabled" role="link" aria-disabled="true" title="Opens soon">Newsletter</span>
-          <span className="join is-disabled" role="link" aria-disabled="true" title="Opens soon">Join Org</span>
-        </nav>
-      </div>
-    </header>
+    <>
+      {/* The script is synchronous on purpose: the bar must exist when the page first paints, or the page below shifts. */}
+      {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+      <script src={page("/shared/sternbild-bar.js")} />
+      <sternbild-bar sticky="">
+        <a href={page("/#top")}>Sternbild</a>
+      </sternbild-bar>
+    </>
   );
 }

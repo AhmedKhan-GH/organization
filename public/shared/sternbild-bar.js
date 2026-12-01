@@ -1,0 +1,145 @@
+/*
+ * <sternbild-bar>: the Sternbild header bar. The organization site serves this one file, so a change here updates
+ * every Sternbild site.
+ *
+ *   <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
+ *   <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
+ *
+ * The bar has two variants:
+ *   main     The organization site's header: 64 px tall, with Apps, Research, Assets, Newsletter and Join Org. At
+ *            649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
+ *   product  The bar above a product site's own header, with Learn More and Join Org. It is 52 px tall with a 1 px
+ *            rule. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
+ *            and the buttons share a second row.
+ * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
+ * top of the window.
+ */
+(function () {
+  var ORG = "https://ahmedkhan-gh.github.io/organization";
+  var FONT = "Sternbild Bar Plex";
+  var LOCKUP = ORG + "/assets/sternbild-lockup.svg";
+  var C = { deep: "#12110f", rule: "#2c2b28", parchment: "#e8e0d0", secondary: "#c1baaa", bronze: "#b38b59" };
+
+  // Font faces do not work from inside a shadow root, so the face goes into the document, once.
+  if (!document.getElementById("sternbild-bar-fonts")) {
+    var face = document.createElement("style");
+    face.id = "sternbild-bar-fonts";
+    face.textContent =
+      '@font-face { font-family: "' + FONT + '"; src: url("' + ORG +
+      '/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }';
+    document.head.appendChild(face);
+  }
+
+  var COMMON = [
+    ":host { display: block; }",
+    ":host([sticky]) { position: sticky; top: 0; z-index: 20; }",
+    "* { box-sizing: border-box; }",
+    "a { color: inherit; text-decoration: none; }",
+    "a:focus-visible { outline: 1px solid " + C.bronze + "; outline-offset: 3px; }",
+    ".row { display: flex; align-items: center; }",
+    ".brand { display: flex; align-items: center; }",
+    ".brand img { display: block; max-width: 100%; width: auto; }",
+    ".off { opacity: .45; cursor: not-allowed; user-select: none; }",
+    ".join { display: inline-flex; align-items: center; background: " + C.parchment + "; color: " + C.deep + ";",
+    '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }',
+  ].join("\n");
+
+  var MAIN = [
+    ":host { --bar-h: 64px; }",
+    "header { background: rgba(18, 17, 15, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);",
+    "  border-bottom: 1px solid " + C.rule + "; }",
+    ".row { gap: 30px; height: var(--bar-h); padding: 0 32px; }",
+    ".brand img { height: 26px; }",
+    "nav { display: flex; align-items: center; gap: 28px; margin-left: auto; color: " + C.secondary + ";",
+    '  font: 13px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .18em; text-transform: uppercase; }',
+    'nav a:hover, nav a[aria-current="page"] { color: ' + C.parchment + "; }",
+    ".join { height: 30px; padding: 0 14px; margin-left: 4px; }",
+    "@media (max-width: 649px) {",
+    "  .row { gap: 16px; padding: 0 16px; }",
+    "  nav > :not(.join) { display: none; }",
+    "}",
+  ].join("\n");
+
+  var PRODUCT = [
+    ":host { --bar-h: 52px; }",
+    "header { background: " + C.deep + "; border-bottom: 1px solid " + C.rule + "; }",
+    ".row { height: var(--bar-h); padding: 0 48px; }",
+    ".brand { display: inline-flex; }",
+    ".brand img { height: 29px; flex: none; }",
+    ".cta { margin-left: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 14px;",
+    "  border: 1px solid " + C.parchment + "; color: " + C.parchment + ';',
+    '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase;',
+    "  white-space: nowrap; transition: background .15s; }",
+    ".cta:hover, .cta:focus-visible { background: rgba(232, 224, 208, .1); }",
+    ".join { height: 30px; padding: 0 14px; }",
+    ".cta + .join { margin-left: 10px; }",
+    "@media (max-width: 760px) {",
+    "  .row { padding: 0 16px; }",
+    "  .cta, .join { padding: 0 12px; }",
+    "  .cta + .join { margin-left: 8px; }",
+    "}",
+    "@media (max-width: 460px) {",
+    "  .row { height: auto; flex-wrap: wrap; padding: 6px 16px 12px; }",
+    "  .brand { flex-basis: 100%; height: 44px; }",
+    "  .join, .cta { flex: 1; justify-content: center; margin-top: 4px; }",
+    "  .cta { margin-left: 0; }",
+    "}",
+  ].join("\n");
+
+  var LINKS = [
+    { text: "Apps", href: ORG + "/#apps" },
+    { text: "Research", href: ORG + "/#research" },
+    { text: "Assets", href: ORG + "/assets/" },
+  ];
+
+  function here() {
+    return location.origin + location.pathname.replace(/\/index\.html$/, "/");
+  }
+
+  function el(tag, props, text) {
+    var e = document.createElement(tag);
+    for (var k in props) e.setAttribute(k, props[k]);
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function disabled(text, cls) {
+    return el("span", { class: cls, role: "link", "aria-disabled": "true", title: "Opens soon" }, text);
+  }
+
+  class SternbildBar extends HTMLElement {
+    connectedCallback() {
+      if (this.shadowRoot) return;
+      var product = this.getAttribute("variant") === "product";
+      var root = this.attachShadow({ mode: "open" });
+      var style = el("style");
+      style.textContent = COMMON + "\n" + (product ? PRODUCT : MAIN);
+
+      var row = el("div", { class: "row" });
+      var brand = el("a", { class: "brand", href: ORG + (product ? "/" : "/#top") });
+      brand.appendChild(el("img", { src: LOCKUP, alt: "Sternbild", width: "161", height: "29" }));
+      row.appendChild(brand);
+
+      if (product) {
+        row.appendChild(el("a", { class: "cta", href: ORG + "/" }, "Learn More"));
+        row.appendChild(disabled("Join Org", "join off"));
+      } else {
+        var nav = el("nav", { "aria-label": "Sternbild" });
+        LINKS.forEach(function (item) {
+          var a = el("a", { href: item.href }, item.text);
+          if (item.href === here()) a.setAttribute("aria-current", "page");
+          nav.appendChild(a);
+        });
+        nav.appendChild(disabled("Newsletter", "off"));
+        nav.appendChild(disabled("Join Org", "join off"));
+        row.appendChild(nav);
+      }
+
+      var header = el("header");
+      header.appendChild(row);
+      root.append(style, header);
+    }
+  }
+
+  if (!customElements.get("sternbild-bar")) customElements.define("sternbild-bar", SternbildBar);
+})();

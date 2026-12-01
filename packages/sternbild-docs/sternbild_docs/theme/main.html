@@ -11,6 +11,14 @@
   {% endif %}
 {% endblock %}
 
+{#- The shared Sternbild header bar sits above Material's header. The organization site serves the script, so a change
+    there updates every Sternbild site. The link inside the tag is the fallback for a page without JavaScript. -#}
+{% block header %}
+  <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
+  <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
+  {{ super() }}
+{% endblock %}
+
 {#- Material's right-hand "On this page" sidebar is dropped: page headings are listed under the H1 instead
     (see the content block). Only the navigation sidebar is kept, as Material renders it. -#}
 {% block site_nav %}
