@@ -1,13 +1,15 @@
+/* Served from the organization site at https://ahmedkhan-gh.github.io/organization/shared/sternbild-docs.css, so a
+   change here reaches every Sternbild docs site without a theme release. Font URLs are absolute for the same reason. */
 /* Sternbild documentation theme: shared palette, three typefaces, hairline rules, and small radii.
    Sternbild Display applies only to the site wordmark; headings and body text use IBM Plex Sans Condensed. */
-@font-face { font-family: "Sternbild Display"; src: url("fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Atlas Display"; src: url("fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Alidade Display"; src: url("fonts/AlidadeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Astrolabe Display"; src: url("fonts/AstrolabeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Compass Display"; src: url("fonts/CompassDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Caliper Display"; src: url("fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Plex Condensed"; src: url("fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Source Code Pro"; src: url("fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Sternbild Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Atlas Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alidade Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/AlidadeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Astrolabe Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/AstrolabeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Compass Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/CompassDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caliper Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Plex Condensed"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Source Code Pro"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
 
 :root {
   --deep: #12110f;
@@ -93,9 +95,14 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 .md-header__title, [dir=ltr] .md-header__title { height: 60px; margin: 0 0 0 10px; font-family: var(--text); font-size: .8rem; line-height: 60px; letter-spacing: .18em; text-transform: uppercase; }
 .md-header__title .md-header__topic:first-child { box-sizing: border-box; height: 60px; padding-top: 2px; font-family: var(--sb-name-font); font-size: 20px; letter-spacing: var(--sb-name-tracking); font-kerning: normal; font-variant-ligatures: common-ligatures; font-feature-settings: "liga" 1, "kern" 1; font-synthesis: none; }
 .md-header__title .md-header__topic + .md-header__topic, .md-header__topic[data-md-component="header-topic"] { font-family: var(--text); }
+/* Material hides the header logo below 1220 px. The product sites keep their icon at every width, so the docs do too,
+   and the side padding steps from 32 px to 16 px at 900 px, together with the shared bar and product header. */
 @media (max-width: 76.1875em) {
-  .md-header__inner { padding: 0 8px 0 16px; }
+  .md-header__button.md-logo { display: inline-block; }
   .md-header__title, [dir=ltr] .md-header__title { margin-left: 8px; }
+}
+@media (max-width: 900px) {
+  .md-header .md-header__inner.md-grid { padding: 0 8px 0 16px; }
 }
 .md-tabs { background: var(--deep); border-bottom: 1px solid var(--rule-faint); }
 

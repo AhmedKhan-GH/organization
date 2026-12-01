@@ -3,6 +3,9 @@
 {% block styles %}
   {{ super() }}
   <link rel="stylesheet" href="{{ 'assets/sternbild.css' | url }}">
+  {#- The hosted copy of the same stylesheet loads after the packaged one, so style changes reach every docs site
+      without a theme release. The packaged copy keeps the docs styled if the organization site cannot be reached. -#}
+  <link rel="stylesheet" href="https://ahmedkhan-gh.github.io/organization/shared/sternbild-docs.css">
   {% if config.extra.sternbild and config.extra.sternbild.accent %}
     <style>:root { --sb-accent: {{ config.extra.sternbild.accent }}; --sb-accent-hover: {{ config.extra.sternbild.accent_hover }}; }</style>
   {% endif %}

@@ -40,6 +40,13 @@ function syncDirectory(sourceDir, targetDir) {
 
 syncDirectory(sourceRoot, targetRoot);
 
+// The docs theme's stylesheet is published beside the shared bar, so every docs site loads the current styles.
+const docsCss = join(root, "packages", "sternbild-docs", "sternbild_docs", "theme", "assets", "sternbild.css");
+const sharedDir = join(root, "public", "shared");
+mkdirSync(sharedDir, { recursive: true });
+const docsCssTarget = join(sharedDir, "sternbild-docs.css");
+if (!existsSync(docsCssTarget) || !readFileSync(docsCss).equals(readFileSync(docsCssTarget))) copyFileSync(docsCss, docsCssTarget);
+
 // Filter-free copies for on-page display: Safari draws SVG filters (the soft shadows and the beam blur) at a low
 // resolution, so the marks look pixelated. Each top-level SVG with a filter gets a "-web.svg" twin without filters.
 let webCopies = 0;
