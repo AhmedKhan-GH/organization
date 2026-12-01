@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { GuideFooter, GuideMasthead, GuideOpening, GuideRail } from "@/components/guide/Chrome";
+import { GuideFooter, GuideOpening, GuideRail } from "@/components/guide/Chrome";
+import { Masthead } from "@/components/landing/Masthead";
 import { ColourSection } from "@/components/guide/sections/Colour";
 import { InterfaceSection } from "@/components/guide/sections/Interface";
 import { LayoutSection } from "@/components/guide/sections/Layout";
@@ -23,7 +24,7 @@ export default function StyleGuide() {
       {/* The guide is styled only by the published tokens, loaded by their hosted path, and by its own guide.css. */}
       <link rel="stylesheet" href={designFile("v1/sternbild.css")} precedence="default" />
       <a className="skip" href="#content">Skip to the guide</a>
-      <GuideMasthead />
+      <Masthead />
       <GuideOpening />
       <div className="page">
         <GuideRail />

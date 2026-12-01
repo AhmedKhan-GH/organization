@@ -4,21 +4,6 @@ import { page } from "@/lib/site";
 import { version } from "@/lib/tokens";
 import { ContentsList } from "./Contents";
 
-/** The masthead: the lockup at the left, the guide's version at the right. */
-export function GuideMasthead() {
-  return (
-    <header className="mast">
-      <div className="mast-in">
-        <a className="brand" href={page("/")}>
-          <AssetImage file="sternbild-lockup.svg" alt="Sternbild" />
-        </a>
-        <span className="doc heading">Style guide</span>
-        <span className="ver">{`Version ${version}`}</span>
-      </div>
-    </header>
-  );
-}
-
 /** The opening, on the aura: the title, what the guide covers, its facts, and the contents on narrow screens. */
 export function GuideOpening() {
   return (

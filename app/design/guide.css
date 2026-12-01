@@ -26,15 +26,7 @@ p { margin: 0 0 var(--sb-space-4); max-width: 68ch; }
 .skip { position: absolute; left: -9999px; top: var(--sb-space-3); }
 .skip:focus { left: var(--sb-layout-gutter-narrow); z-index: 20; background: var(--sb-background); padding: var(--sb-space-2) var(--sb-space-3); }
 
-/* The masthead: the logo at the left, visible and small, beside the name. */
-.mast { position: sticky; top: 0; z-index: 10; background: var(--sb-background); border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint); }
-.mast-in { max-width: var(--page); height: var(--sb-layout-masthead); margin: 0 auto; padding: 0 var(--sb-layout-gutter);
-           display: flex; align-items: center; gap: var(--sb-space-4); }
-.brand { display: flex; align-items: center; text-decoration: none; }
-.brand img { height: 26px; width: auto; }
-.mast .doc { padding-left: var(--sb-space-4); border-left: var(--sb-rule-width) solid var(--sb-rule-faint);
-             font-size: var(--sb-font-size-label); letter-spacing: var(--sb-tracking-nav); color: var(--sb-text-muted); line-height: 20px; }
-.mast .ver { margin-left: auto; font-size: var(--sb-font-size-caption); color: var(--sb-text-faint); font-variant-numeric: tabular-nums; }
+/* The page opens with the shared Sternbild bar (components/landing/Masthead.tsx), 64 px tall, as on every organization page. */
 
 /* The opening, on the aura. */
 .opening { background: var(--sb-gradient-aura); border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint); }
@@ -226,9 +218,7 @@ footer { border-top: var(--sb-rule-width) solid var(--sb-rule-faint); }
 }
 /* Phones and narrow windows: one column, the narrow margin and section spacing. */
 @media (max-width: 820px) {
-  .mast-in, .opening-in, .page, .foot { padding-left: var(--sb-layout-gutter-narrow); padding-right: var(--sb-layout-gutter-narrow); }
-  .mast-in { gap: var(--sb-space-3); }
-  .mast .ver { display: none; }
+  .opening-in, .page, .foot { padding-left: var(--sb-layout-gutter-narrow); padding-right: var(--sb-layout-gutter-narrow); }
   .opening-in { padding-top: var(--sb-space-12); padding-bottom: var(--sb-space-10); }
   .opening h1 { font-size: var(--sb-font-size-heading); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -250,9 +240,6 @@ footer { border-top: var(--sb-rule-width) solid var(--sb-rule-faint); }
   .table th, .table td { padding-right: var(--sb-space-2); }
   .sw { width: 24px; margin-right: var(--sb-space-2); }
   .hide-narrow { display: none; }
-}
-@media (max-width: 400px) {
-  .mast .doc { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
