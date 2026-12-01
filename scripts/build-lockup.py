@@ -9,7 +9,7 @@ Generates:
   - packages/sternbild-docs/sternbild_docs/assets/brand/sternbild-wordmark.svg
   - packages/sternbild-docs/sternbild_docs/assets/brand/sternbild-lockup.svg
 
-Both files outline "STERNBILD" from Sternbild Display Regular into SVG paths
+Both files outline "STERNBILD" from Sternbild Display Bold into SVG paths
 with zero runtime font dependency and tight-to-ink viewBox bounds.
 """
 
@@ -34,9 +34,8 @@ DEFAULT_FONT = (
     / "assets"
     / "brand"
     / "fonts"
-    / "SternbildDisplay-Regular.otf"
+    / "SternbildDisplay-Bold.otf"
 )
-DEFAULT_LOCKUP_FONT = DEFAULT_FONT.with_name("SternbildDisplay-Bold.otf")
 DEFAULT_LOGO = REPO_ROOT / "public" / "assets" / "sternbild-logo.svg"
 DEFAULT_OUT_DIR = (
     REPO_ROOT / "packages" / "sternbild-docs" / "sternbild_docs" / "assets" / "brand"
@@ -345,13 +344,7 @@ def main() -> None:
         "--font",
         type=Path,
         default=DEFAULT_FONT,
-        help="Path to the wordmark font, SternbildDisplay-Regular.otf.",
-    )
-    parser.add_argument(
-        "--lockup-font",
-        type=Path,
-        default=DEFAULT_LOCKUP_FONT,
-        help="Path to the lockup font, SternbildDisplay-Bold.otf.",
+        help="Path to SternbildDisplay-Bold.otf.",
     )
     parser.add_argument(
         "--logo",
@@ -371,10 +364,7 @@ def main() -> None:
     positions, bounds = layout_word(font, WORD)
 
     wordmark_svg = build_wordmark_svg(font, positions, bounds)
-    # The lockup sits at small sizes beside the logo, so it uses the Bold.
-    lockup_font = TTFont(args.lockup_font)
-    lockup_positions, lockup_bounds = layout_word(lockup_font, WORD)
-    lockup_svg = build_lockup_svg(lockup_font, lockup_positions, lockup_bounds, args.logo)
+    lockup_svg = build_lockup_svg(font, positions, bounds, args.logo)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     wordmark_path = args.out_dir / "sternbild-wordmark.svg"

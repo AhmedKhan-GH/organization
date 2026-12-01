@@ -126,7 +126,7 @@ img { display: block; max-width: 100%; height: auto; }
   .title-block { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 28px; padding: 6px 24px 44px; }
   .title-row { display: contents; }
   .title-block h1 { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
-  .title-block .title-ink { height: calc((100vw - 48px) * 716 / 5895); }
+  .title-block .title-ink { width: calc(100vw - 48px); height: auto; }
   .mission { grid-column: 1 / -1; grid-row: 2; margin-top: 16px; }
   .title-row .flank { grid-row: 3; margin-top: 22px; font-size: 15px; }
 }

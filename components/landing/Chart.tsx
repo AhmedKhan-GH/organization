@@ -152,8 +152,8 @@ export function Chart() {
         <div className="title-row">
           <span className="flank">sternbild.org</span>
           <h1>
-            <AssetImage className="title-glow" file="sternbild-wordmark.svg" aria-hidden="true" width="5895" height="716" />
-            <AssetImage className="title-ink" file="sternbild-wordmark.svg" alt="Sternbild" width="5895" height="716" />
+            <AssetImage className="title-glow" file="sternbild-wordmark.svg" aria-hidden="true" width="6230" height="716" />
+            <AssetImage className="title-ink" file="sternbild-wordmark.svg" alt="Sternbild" width="6230" height="716" />
           </h1>
           <span className="flank">sternbild.ai</span>
         </div>
