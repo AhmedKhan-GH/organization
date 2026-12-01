@@ -5,7 +5,7 @@ export type Project = {
   /** The mark's file in public/assets/, with the query that refreshes caches when the drawing changes. */
   mark: string;
   description: string;
-  /** The project's own site, for the applications that have one. */
+  /** The project's own site: the applications' product sites and the research projects' blogs. */
   href?: string;
   /** The project's own display face for its name, for a project that has one. Other names use Sternbild Display. */
   font?: "caliper";
@@ -50,42 +50,49 @@ const all = {
   },
   alioth: {
     name: "Alioth",
+    href: "https://projectalioth.blog/",
     role: "Artificial Intelligence Research",
     mark: "alioth-icon.svg?v=20261201",
     description: "Foundational work on how models learn, what they represent inside, how to align them, and how to run them efficiently.",
   },
   polaris: {
     name: "Polaris",
+    href: "https://projectpolaris.blog/",
     role: "Logistics Research",
     mark: "polaris-icon.svg?v=20261114",
     description: "Ontology-driven logistics systems, and the security to protect their data at scale.",
   },
   nebula: {
     name: "Nebula",
+    href: "https://projectnebula.blog/",
     role: "Semiconductor Research",
     mark: "nebula-icon.svg?v=20261114",
     description: "From first hardware programs to a full GPU for graphics and machine learning.",
   },
   orion: {
     name: "Orion",
+    href: "https://projectorion.blog/",
     role: "Robotics Research",
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics.",
   },
   betelgeuse: {
     name: "Betelgeuse",
+    href: "https://projectbetelgeuse.blog/",
     role: "Biotech Research",
     mark: "betelgeuse-icon.svg?v=20261129",
     description: "Machine learning applied to biotechnology.",
   },
   eclipse: {
     name: "Eclipse",
+    href: "https://projecteclipse.blog/",
     role: "Cybersecurity Research",
     mark: "eclipse-icon.svg?v=20261129",
     description: "Machine learning applied to cybersecurity.",
   },
   quasar: {
     name: "Quasar",
+    href: "https://projectquasar.blog/",
     role: "Quantitative Research",
     mark: "quasar-icon.svg?v=20261107t",
     description: "The mathematics of physics applied to trading, from random walks to how orders move prices.",

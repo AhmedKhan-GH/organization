@@ -131,9 +131,9 @@ export function Chart() {
         <ChartNode project={projects.orion} className="r east" x="83.700%" y="30.900%" />
         <ChartNode project={projects.nebula} className="r east" x="68.058%" y="16.191%" />
         {/* Betelgeuse on the second ring, on the 18-degree ray to the right, inside Caliper's 36-degree ray. */}
-        <ChartNode project={projects.betelgeuse} className="r east" x="62.643%" y="42.855%" />
+        <ChartNode project={projects.betelgeuse} className="r east rise" x="62.643%" y="42.855%" />
         {/* Eclipse mirrors Betelgeuse: the second ring, on the 18-degree ray to the left, inside Astrolabe's 36-degree ray. */}
-        <ChartNode project={projects.eclipse} className="r west" x="37.357%" y="42.855%" />
+        <ChartNode project={projects.eclipse} className="r west rise" x="37.357%" y="42.855%" />
 
         {/* Atlas, the organization's central knowledge base, on the upright on the second ring. */}
         <ChartNode project={projects.atlas} step="App" className="south core" x="50.000%" y="39.000%" />
