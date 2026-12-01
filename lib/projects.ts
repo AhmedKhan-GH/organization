@@ -7,6 +7,8 @@ export type Project = {
   description: string;
   /** The project's own site, for the applications that have one. */
   href?: string;
+  /** The project's own display face for its name, for a project that has one. Other names use Sternbild Display. */
+  font?: "caliper";
 };
 
 const all = {
@@ -44,6 +46,7 @@ const all = {
     mark: "caliper-icon-minerals.svg?v=20261129",
     description: "A native app for interpretability. Observe models directly from the GPU in real time.",
     href: "https://caliperapp.ai/",
+    font: "caliper",
   },
   alioth: {
     name: "Alioth",
@@ -91,6 +94,9 @@ const all = {
 
 export type ProjectKey = keyof typeof all;
 export const projects: Record<ProjectKey, Project> = all;
+
+/** The classes of the project's name: a project with its own display face sets its name in that face. */
+export const nameClass = (project: Project) => (project.font ? `name font-${project.font}` : "name");
 
 /** The id of the project's entry in the page's lists, which the drawing's marks link to. */
 export const entryId = (project: Project) => project.name.toLowerCase();

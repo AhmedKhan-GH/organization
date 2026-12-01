@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { AssetImage } from "@/components/AssetImage";
 import { InlineScript } from "@/components/InlineScript";
 import { asset, web } from "@/lib/site";
-import { entryId, projects, type Project } from "@/lib/projects";
+import { entryId, nameClass, projects, type Project } from "@/lib/projects";
 
 /*
  * The two flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the upright,
@@ -31,7 +31,7 @@ function ChartNode({ project, className, x, y, step = "Project" }: { project: Pr
       <AssetImage file={web(project.mark)} width="120" height="120" />
       <span className="text">
         <span className="step">{step}</span>
-        <span className="name">{project.name}</span>
+        <span className={nameClass(project)}>{project.name}</span>
         {project.href && <span className="url">{new URL(project.href).host}</span>}
         <span className="role">{project.role}</span>
       </span>

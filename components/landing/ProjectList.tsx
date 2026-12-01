@@ -1,6 +1,6 @@
 import { AssetImage } from "@/components/AssetImage";
 import { web } from "@/lib/site";
-import { entryId, type Project } from "@/lib/projects";
+import { entryId, nameClass, type Project } from "@/lib/projects";
 
 /** One ruled section of the page, with its bronze label. */
 export function IndexSection({ id, className, label, children }: { id: string; className: string; label: string; children: React.ReactNode }) {
@@ -21,7 +21,7 @@ function Entry({ project, size, kicker }: { project: Project; size: string; kick
     <>
       <AssetImage file={web(project.mark)} width={size} height={size} />
       {kicker ? <span className="kicker">{kicker}</span> : null}
-      <span className="name">{project.name}</span>
+      <span className={nameClass(project)}>{project.name}</span>
       <span className="role">{project.role}</span>
       <span className="desc">{project.description}</span>
       {project.href ? <span className="url">{new URL(project.href).host} ↗</span> : null}

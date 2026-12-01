@@ -1,6 +1,7 @@
 /* The landing page's styles, as they were inline in the static page. Only the two font URLs changed: a stylesheet
    bundled by Next.js is served from _next/, so they name the published path, under the base path in next.config.ts. */
 @font-face { font-family: "Sternbild Display"; src: url("/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caliper Display"; src: url("/organization/assets/fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Plex Condensed"; src: url("/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
 
 /* The Sternbild palette. */
@@ -212,5 +213,9 @@ footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background:
 .cols a { color: var(--secondary); }
 .cols a:hover { color: var(--parchment); }
 .colophon { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--rule-faint); }
+
+/* Caliper's name is its own wordmark. It is set in Caliper Display, at the same capital height as the other names and with
+   the font's own spacing, as on Caliper's site. */
+.name.font-caliper { font-family: "Caliper Display", var(--display); letter-spacing: 0; font-kerning: normal; font-synthesis: none; }
 
 
