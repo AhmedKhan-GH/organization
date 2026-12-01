@@ -92,6 +92,9 @@ const all = {
 export type ProjectKey = keyof typeof all;
 export const projects: Record<ProjectKey, Project> = all;
 
+/** The id of the project's entry in the page's lists, which the drawing's marks link to. */
+export const entryId = (project: Project) => project.name.toLowerCase();
+
 /** The applications, in the order the site lists them. */
 export const applications: ProjectKey[] = ["alidade", "astrolabe", "compass", "caliper"];
 

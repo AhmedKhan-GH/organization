@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { AssetImage } from "@/components/AssetImage";
 import { InlineScript } from "@/components/InlineScript";
 import { asset, web } from "@/lib/site";
-import { projects, type Project } from "@/lib/projects";
+import { entryId, projects, type Project } from "@/lib/projects";
 
 /*
  * The two flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the upright,
@@ -22,11 +22,12 @@ const beams = [
 ];
 
 /** One place on the drawing: a mark with its kicker, name and role, at (x, y) in percent of the drawing. The
- * kicker is "App" for the applications and "Project" for the research projects. */
-function ChartNode({ project, className, x, y, href, step = "Project" }: { project: Project; className: string; x: string; y: string; href?: string; step?: string }) {
+ * kicker is "App" for the applications and "Project" for the research projects. Each place links to the project's
+ * entry in the lists below, and the entry links on to the project's own site. */
+function ChartNode({ project, className, x, y, step = "Project" }: { project: Project; className: string; x: string; y: string; step?: string }) {
   const style = { "--x": x, "--y": y } as CSSProperties;
-  const inner = (
-    <>
+  return (
+    <a className={`node ${className}`} href={`#${entryId(project)}`} style={style}>
       <AssetImage file={web(project.mark)} width="120" height="120" />
       <span className="text">
         <span className="step">{step}</span>
@@ -34,12 +35,7 @@ function ChartNode({ project, className, x, y, href, step = "Project" }: { proje
         {project.href && <span className="url">{new URL(project.href).host}</span>}
         <span className="role">{project.role}</span>
       </span>
-    </>
-  );
-  return href ? (
-    <a className={`node ${className}`} href={href} style={style}>{inner}</a>
-  ) : (
-    <div className={`node ${className}`} style={style}>{inner}</div>
+    </a>
   );
 }
 
@@ -129,27 +125,27 @@ export function Chart() {
           <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="632.2" y="772.25" width="335.5" height="335.5" />
         </svg>
 
-        <ChartNode project={projects.alioth} className="r south lead" href="#research" x="50.000%" y="11.000%" />
-        <ChartNode project={projects.polaris} className="r west" href="#research" x="16.300%" y="30.900%" />
-        <ChartNode project={projects.quasar} className="r west" href="#research" x="31.942%" y="16.191%" />
-        <ChartNode project={projects.orion} className="r east" href="#research" x="83.700%" y="30.900%" />
-        <ChartNode project={projects.nebula} className="r east" href="#research" x="68.058%" y="16.191%" />
+        <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="11.000%" />
+        <ChartNode project={projects.polaris} className="r west" x="16.300%" y="30.900%" />
+        <ChartNode project={projects.quasar} className="r west" x="31.942%" y="16.191%" />
+        <ChartNode project={projects.orion} className="r east" x="83.700%" y="30.900%" />
+        <ChartNode project={projects.nebula} className="r east" x="68.058%" y="16.191%" />
         {/* Betelgeuse on the second ring, on the 18-degree ray to the right, inside Caliper's 36-degree ray. */}
-        <ChartNode project={projects.betelgeuse} className="r east" href="#research" x="62.643%" y="42.855%" />
+        <ChartNode project={projects.betelgeuse} className="r east" x="62.643%" y="42.855%" />
         {/* Eclipse mirrors Betelgeuse: the second ring, on the 18-degree ray to the left, inside Astrolabe's 36-degree ray. */}
-        <ChartNode project={projects.eclipse} className="r west" href="#research" x="37.357%" y="42.855%" />
+        <ChartNode project={projects.eclipse} className="r west" x="37.357%" y="42.855%" />
 
         {/* Atlas, the organization's central knowledge base, on the upright on the second ring. */}
-        <ChartNode project={projects.atlas} step="App" className="south core" href={projects.atlas.href} x="50.000%" y="39.000%" />
+        <ChartNode project={projects.atlas} step="App" className="south core" x="50.000%" y="39.000%" />
 
         <div className="group">
-          <ChartNode project={projects.alidade} step="App" className="west learn" href={projects.alidade.href} x="37.072%" y="76.646%" />
-          <ChartNode project={projects.astrolabe} step="App" className="west work" href={projects.astrolabe.href} x="26.635%" y="53.659%" />
+          <ChartNode project={projects.alidade} step="App" className="west learn" x="37.072%" y="76.646%" />
+          <ChartNode project={projects.astrolabe} step="App" className="west work" x="26.635%" y="53.659%" />
         </div>
 
         <div className="group">
-          <ChartNode project={projects.compass} step="App" className="east learn" href={projects.compass.href} x="62.928%" y="76.646%" />
-          <ChartNode project={projects.caliper} step="App" className="east work" href={projects.caliper.href} x="73.365%" y="53.659%" />
+          <ChartNode project={projects.compass} step="App" className="east learn" x="62.928%" y="76.646%" />
+          <ChartNode project={projects.caliper} step="App" className="east work" x="73.365%" y="53.659%" />
         </div>
       </div>
       <div className="title-block">

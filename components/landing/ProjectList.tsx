@@ -1,6 +1,6 @@
 import { AssetImage } from "@/components/AssetImage";
 import { web } from "@/lib/site";
-import type { Project } from "@/lib/projects";
+import { entryId, type Project } from "@/lib/projects";
 
 /** One ruled section of the page, with its bronze label. */
 export function IndexSection({ id, className, label, children }: { id: string; className: string; label: string; children: React.ReactNode }) {
@@ -47,11 +47,11 @@ function Linked({ project, size, kicker }: { project: Project; size: string; kic
 export function ProjectList({ lead, rest, kicker }: { lead: Project; rest: Project[]; kicker?: string }) {
   return (
     <ul className="projects">
-      <li className="lead">
+      <li className="lead" id={entryId(lead)}>
         <Linked project={lead} size="128" kicker={kicker} />
       </li>
       {rest.map(project => (
-        <li key={project.name}>
+        <li key={project.name} id={entryId(project)}>
           <Linked project={project} size="88" kicker={kicker} />
         </li>
       ))}
