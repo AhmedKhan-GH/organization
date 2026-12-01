@@ -23,13 +23,14 @@
       <stop offset="0.5" stop-color="#e8e0d0"/>
       <stop offset="1" stop-color="#cfc3aa"/>
     </linearGradient>
+  <linearGradient id="frame-gradient" x1="512" y1="102" x2="512" y2="922" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d6b07a"/><stop offset="0.5" stop-color="#b38b59"/><stop offset="1" stop-color="#8a6a42"/></linearGradient>
   </defs>
   <title>Alioth</title>
   <g id="Layer_1" data-name="Layer 1">
     <g filter="url(#filter-1)">
       <path id="Tile" d="M512 100 L868.802 306 L868.802 718 L512 924 L155.198 718 L155.198 306 Z" fill="url(#linear-gradient-1)"/>
     </g>
-    <path id="Border" d="M512 113.004 L857.541 312.502 L857.541 711.498 L512 910.996 L166.459 711.498 L166.459 312.502 Z" fill="none" stroke="#e8e0d0" stroke-width="22.523"/>
+    <path id="Border" d="M512 113.004 L857.541 312.502 L857.541 711.498 L512 910.996 L166.459 711.498 L166.459 312.502 Z" fill="none" stroke="url(#frame-gradient)" stroke-width="22.523"/>
     <g filter="url(#filter-2)">
       <g id="Alioth">
         <path id="Mirror_segment" data-name="Mirror segment" d="M582.437 380 L547.218 441 L476.782 441 L441.563 380 L476.782 319 L547.218 319 Z" fill="url(#linear-gradient-2)" opacity="0.5"/>
