@@ -103,6 +103,34 @@ img { display: block; max-width: 100%; height: auto; }
 .note.west { right: 68.70%; text-align: right; }
 .note.east { left: 68.70%; }
 
+/* Below 700px the labels have no room beside their marks, so the drawing shows the marks alone, a little larger, and
+   the lists below name them. The labels stay in the page for screen readers, because the marks carry no alt text. */
+@container (max-width: 699px) {
+  .sky .node .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sky .node { width: 9.75%; }
+  .sky .node.r { width: 7.8%; }
+  .sky .node.r.lead, .sky .node.core { width: 11.2%; }
+}
+/* A phone held upright shows the drawing a quarter wider than the screen: the outer marks still sit inside it, and
+   only the horizon and the outer ring run off the sides. */
+@media (max-width: 560px) {
+  .sky { width: 125%; margin-left: -12.5%; }
+}
+/* On a short screen, such as a phone on its side, the sky keeps a size where the marks read, and the name follows below. */
+@media (max-height: 560px) {
+  .sky { width: min(100%, 520px); margin-left: auto; }
+}
+/* On a phone the wordmark runs the width of the screen, the mission is fitted under it as on a wide screen, and the
+   two domains sit on a line of their own beneath. */
+@media (max-width: 720px) {
+  .title-block { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 28px; padding: 6px 24px 44px; }
+  .title-row { display: contents; }
+  .title-block h1 { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .title-block .title-ink { height: calc((100vw - 48px) * 716 / 5895); }
+  .mission { grid-column: 1 / -1; grid-row: 2; margin-top: 16px; }
+  .title-row .flank { grid-row: 3; margin-top: 22px; font-size: 15px; }
+}
+
 /* The index: one ruled row per app. */
 .index { padding: 110px 0 0; background: var(--deep); }
 .label { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
@@ -146,6 +174,32 @@ img { display: block; max-width: 100%; height: auto; }
 .projects li.lead .desc { font-size: 18px; max-width: 56ch; }
 .projects a.card { display: contents; color: inherit; text-decoration: none; }
 .projects li:has(a.card:hover) .name { color: var(--bronze-hover); }
+
+/* A small tablet has room for two entries side by side: the second in each row has the rule at its left, and the rows
+   after the first have a rule above. */
+@media (min-width: 721px) and (max-width: 900px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects li:not(.lead), .projects li.lead + li { border-left: 0; padding-left: 8px; }
+  .projects li:not(.lead):nth-child(odd) { border-left: 1px solid var(--rule-faint); padding-left: 24px; }
+  .projects li:not(.lead):nth-child(n+4) { border-top: 1px solid var(--rule-faint); }
+}
+/* A phone lists the entries one under the other, each with its mark at the left of its text, as the lead has on a wide screen. */
+@media (max-width: 720px) {
+  .wrap { padding: 0 20px; }
+  .index, .research { padding-top: 76px; }
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .projects li, .projects li.lead { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; row-gap: 8px;
+                                    align-items: start; padding: 28px 4px; border-left: 0; }
+  .projects li + li:not(.lead), .projects li.lead + li { border-left: 0; padding-left: 4px; }
+  .projects li + li { border-top: 1px solid var(--rule-faint); }
+  .projects li.lead { grid-template-columns: 72px minmax(0, 1fr); padding: 32px 12px; border-bottom: 0; }
+  .projects img, .projects li.lead img { width: 56px; height: 56px; margin: 0; grid-row: 1 / span 5; }
+  .projects li.lead img { width: 72px; height: 72px; }
+  .projects .kicker, .projects .name, .projects .role, .projects .desc, .projects .url { grid-column: 2; }
+  .projects li.lead .name { font-size: 22px; }
+  .projects li.lead .desc { font-size: 17px; }
+  footer { margin-top: 96px; }
+}
 
 footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background: var(--deep); padding: 56px 0 44px; color: var(--faint); font-size: 14px; }
 .foot { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-start; }
