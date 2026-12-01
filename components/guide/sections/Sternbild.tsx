@@ -6,7 +6,7 @@ export function SternbildSection() {
   return (
     <Section id="sternbild">
       <p>Sternbild is an organization that builds applications and runs research projects. Its name means constellation. The applications are Atlas, Alidade, Astrolabe, Compass and Caliper. The research projects are Alioth, Polaris, Nebula, Orion and Quasar, each named after a star or an object in the sky.</p>
-      <p>The identity is small and consistent. It has one logo, one seal and one drawing system for every mark, a warm night palette with bronze as its only accent, two typefaces in a single weight, square corners and 1&nbsp;px rules.</p>
+      <p>The identity is small and consistent. It has one logo, one seal and one drawing system for every mark, a warm night palette with bronze as its only accent, a house display face with application wordmark faces, one text face, square corners and 1&nbsp;px rules.</p>
       <DataTable
         columns={[{ label: "Part", td: "key" }, { label: "What it is" }, { label: "Section", th: "hide-narrow", td: "hide-narrow muted" }]}
         rows={[
@@ -15,7 +15,7 @@ export function SternbildSection() {
           ["Seal", "The same drawing in flat white, with no ground", sectionNumbers("logo")],
           ["Marks", "One for each application and research project, in the seal's drawing system", sectionNumbers("marks")],
           ["Colour", "Night grounds, parchment text in three strengths, bronze used rarely", sectionNumbers("colour")],
-          ["Type", "Sternbild Display only for the names of Sternbild, its applications and its projects; IBM Plex Sans Condensed for everything else, including every heading", sectionNumbers("type")],
+          ["Type", "Sternbild Display for the names of Sternbild and projects without their own display face, application wordmark faces (Caliper Display, Astrolabe Display) for those applications, and IBM Plex Sans Condensed for everything else, including every heading", sectionNumbers("type")],
           ["Structure", "Alignment, 1 px rules and type instead of boxes; square corners", sectionNumbers("layout", "interface")],
         ]}
       />

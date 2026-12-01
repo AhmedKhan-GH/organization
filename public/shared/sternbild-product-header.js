@@ -15,8 +15,9 @@
  * Attributes:
  *   name   The product name. The header shows it in capitals.
  *   icon   The URL of the product icon. It is 32 px square and lines up under the Sternbild lockup.
- *   font   "caliper" shows the name in Caliper Display with no letter spacing. Any other value, or none, shows the
- *          name in Sternbild Display with the house letter spacing.
+ *   font   An application wordmark face ("caliper" or "astrolabe") shows the name in that product's own display face
+ *          with no letter spacing. Any other value, or none, shows the name in Sternbild Display with the house letter
+ *          spacing.
  *   home   The URL that the icon and the name open.
  *
  * Children, in the light DOM, keep their own events and the page's own scripts:
@@ -37,7 +38,10 @@
   var ORG = "https://ahmedkhan-gh.github.io/organization";
   var PLEX = "Sternbild Header Plex";
   var DISPLAY = "Sternbild Header Display";
-  var CALIPER = "Sternbild Header Caliper";
+  var PRODUCT_FONTS = {
+    caliper: { family: "Sternbild Header Caliper", file: "CaliperDisplay-Regular.woff2" },
+    astrolabe: { family: "Sternbild Header Astrolabe", file: "AstrolabeDisplay-Regular.woff2" }
+  };
   var C = {
     ground: "#181715", deep: "#12110f", rule: "#2c2b28", parchment: "#e8e0d0", secondary: "#c1baaa",
     bronze: "#b38b59", hover: "#c49b68",
@@ -47,19 +51,24 @@
 
   // Font faces do not work from inside a shadow root, so the faces go into the document, once. A face downloads only
   // when a page uses it.
-  if (!document.getElementById("sternbild-product-header-fonts")) {
+  function ensureFonts() {
+    if (document.getElementById("sternbild-product-header-fonts")) return;
     var face = document.createElement("style");
     face.id = "sternbild-product-header-fonts";
-    face.textContent = [
-      ["" + PLEX, "IBMPlexSansCondensed-Regular.ttf", "truetype"],
-      ["" + DISPLAY, "SternbildDisplay-Regular.woff2", "woff2"],
-      ["" + CALIPER, "CaliperDisplay-Regular.woff2", "woff2"],
-    ].map(function (f) {
+    var faces = [
+      [PLEX, "IBMPlexSansCondensed-Regular.ttf", "truetype"],
+      [DISPLAY, "SternbildDisplay-Regular.woff2", "woff2"],
+    ];
+    Object.keys(PRODUCT_FONTS).forEach(function (key) {
+      faces.push([PRODUCT_FONTS[key].family, PRODUCT_FONTS[key].file, "woff2"]);
+    });
+    face.textContent = faces.map(function (f) {
       return '@font-face { font-family: "' + f[0] + '"; src: url("' + ORG + "/assets/fonts/" + f[1] + '") format("' +
         f[2] + '"); font-display: swap; }';
     }).join("\n");
     document.head.appendChild(face);
   }
+  ensureFonts();
 
   var TEXT = '"' + PLEX + '", -apple-system, "Helvetica Neue", sans-serif';
 
@@ -74,9 +83,9 @@
     ".brand:focus-visible { outline: 1px solid " + C.bronze + "; outline-offset: 3px; }",
     ".brand img { display: block; width: 32px; height: 32px; flex: none; }",
     ".lockup { position: relative; display: inline-block; padding-top: 2px; }",
-    '.name { font: 20px/1 "' + DISPLAY + '", "' + PLEX + '", sans-serif; letter-spacing: .22em; font-kerning: normal;',
+    '.name { font: 20px/1 var(--sb-header-font, "' + DISPLAY + '"), "' + PLEX + '", sans-serif;',
+    '  letter-spacing: var(--sb-header-tracking, .22em); font-kerning: normal; font-feature-settings: "kern" 1;',
     "  font-synthesis: none; text-transform: uppercase; color: " + C.parchment + "; }",
-    '.caliper .name { font-family: "' + CALIPER + '", "' + DISPLAY + '", "' + PLEX + '", sans-serif; letter-spacing: 0; }',
     ".nav { display: flex; gap: 36px; font: 17px/1 " + TEXT + "; color: " + C.secondary + "; }",
     ".no-nav .nav { display: none; }",
     ".actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }",
@@ -123,9 +132,14 @@
       var style = el("style");
       style.textContent = CSS;
 
+      ensureFonts();
       var header = el("header");
       var wrap = el("div", { class: "wrap" });
-      if (this.getAttribute("font") === "caliper") wrap.classList.add("caliper");
+      var fontKey = (this.getAttribute("font") || "").toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(PRODUCT_FONTS, fontKey)) {
+        wrap.style.setProperty("--sb-header-font", '"' + PRODUCT_FONTS[fontKey].family + '", "' + DISPLAY + '"');
+        wrap.style.setProperty("--sb-header-tracking", "0");
+      }
       var brand = el("a", { class: "brand", href: this.getAttribute("home") || "./" });
       brand.appendChild(el("img", { src: this.getAttribute("icon") || "", width: "32", height: "32", alt: "" }));
       var lockup = el("span", { class: "lockup" });

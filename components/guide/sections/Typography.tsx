@@ -6,7 +6,7 @@ const ladder = [
   { token: "hero", meta: "Display, 40 to 84 px with the window, tracked 0.3 em", sample: "display s-hero", text: "Sternbild" },
   { token: "heading-l", meta: "Display 28 px, tracked 0.22 em", sample: "display s-heading-l", text: "Alioth" },
   { token: "heading", meta: "Text 24/1.2, tracked 0.06 em", sample: "heading s-heading", text: "Typography" },
-  { token: "name", meta: "Display 19 px, tracked 0.22 em", sample: "display s-name", text: "Caliper" },
+  { token: "name", meta: "Display 19 px, tracked 0.22 em", sample: "display s-name", text: "Atlas" },
   { token: "label", meta: "Text 13 px, tracked 0.26 em", sample: "heading s-label", text: "Applications" },
   { token: "label", use: ", navigation", meta: "Text 13 px, tracked 0.18 em", sample: "heading s-nav", text: "Research" },
   { token: "body", meta: "Plex 17/1.65", sample: "s-body", text: "Every value on this page comes from one file of design tokens." },
@@ -19,19 +19,45 @@ const ladder = [
 export function TypographySection() {
   return (
     <Section id="type">
-      <p>Sternbild Display in two weights, Caliper Display, and one text face. The Bold weight of Sternbild Display sets the Sternbild lockup and the title wordmark, and Caliper Display, Caliper&apos;s own typeface, sets the Caliper name. Sternbild Display sets only the names of Sternbild, its applications and its projects: wordmarks, name lockups, a name beside its mark, and the imprint. IBM Plex Sans Condensed sets everything else, including every heading, page title, label, navigation link and numeral. A title that is a product name, such as the hero on a landing page, is the name and uses Sternbild Display; all other headings and page titles use Plex. Hierarchy comes from size, colour, case and tracking, never from bold or italic.</p>
+      <p>Sternbild uses Sternbild Display in two weights, application wordmark faces (Caliper Display and Astrolabe Display), and one text face. The Bold weight of Sternbild Display sets the Sternbild lockup and the title wordmark. An application with its own display face sets its name and landing title in that face, in capitals and with its own spacing. Sternbild and projects without their own display face use Sternbild Display for wordmarks, name lockups, a name beside its mark, and the imprint. IBM Plex Sans Condensed sets everything else, including every heading, page title, label, navigation link, and numeral. Hierarchy comes from size, colour, case, and tracking, never from bold or italic.</p>
 
       <h3>Sternbild Display</h3>
       <p className="glyphs display">ABCDEFGHIJKLM NOPQRSTUVWXYZ<br />0123456789 . , : ; · – - ’ &apos; ? !</p>
       <Spec
         rows={[
-          ["Role", "The names of Sternbild, its applications and its projects, as wordmarks, as the product-name title on a landing page, and beside their marks. Never an ordinary heading, a label, navigation, a numeral or running text."],
+          ["Role", "The names of Sternbild and of applications and projects without their own display face, as wordmarks, as the product-name title on a landing page, and beside their marks. Never an ordinary heading, a label, navigation, a numeral or running text."],
           ["Coverage", "48 characters: the 26 capitals, the ten figures, the space and eleven marks of punctuation. It has no lowercase, no slash, no number sign and no ampersand, so it is always set in capitals and never given identifiers."],
           ["Figures", "The figures are tabular, so they align in columns."],
           ["Tracking", "Always tracked: 0.3 em for STERNBILD on the website, 0.22 em for application and project names, 0.1 em for an application's wordmark."],
           ["Applications", "The wordmark only, never below 16 px."],
           ["File", <><code>assets/fonts/SternbildDisplay-Regular.woff2</code> and <code>assets/fonts/SternbildDisplay-Bold.woff2</code>, version 1.000</>],
           ["Licence", "Sternbild's own typeface, with original outlines drawn in 2026. No licence file accompanies it yet."],
+        ]}
+      />
+
+      <h3>Caliper Display</h3>
+      <p className="glyphs caliper-display">ABCDEFGHIJKLM NOPQRSTUVWXYZ<br />0123456789 . , - &amp; / ·</p>
+      <Spec
+        rows={[
+          ["Role", "Caliper's own display face, in the Meridian design. It sets the Caliper name as a wordmark, in product and documentation headers, on the landing page, and beside its mark."],
+          ["Coverage", "43 characters: the 26 capitals, the ten figures, the space and six marks (& , - . / ·). It has no lowercase, so it is always set in capitals."],
+          ["Spacing", "Set at 0 tracking with OpenType GPOS kerning enabled. Shares the 1000-unit em and 700-unit cap height of Sternbild Display so inherited font sizes align across applications."],
+          ["Applications", "The wordmark only, never below 16 px."],
+          ["File", <><code>assets/fonts/CaliperDisplay-Regular.woff2</code> and <code>assets/fonts/CaliperDisplay-Regular.otf</code></>],
+          ["Licence", <>Drawn by Sternbild for Caliper in 2026. The copyright notice is in <code>assets/fonts/COPYRIGHT-caliperdisplay.txt</code>.</>],
+        ]}
+      />
+
+      <h3>Astrolabe Display</h3>
+      <p className="glyphs astrolabe-display">ABCDEFGHIJKLM NOPQRSTUVWXYZ<br />0123456789 . , - &amp; / ·</p>
+      <Spec
+        rows={[
+          ["Role", "Astrolabe's own display face, in the Rete design. It sets the Astrolabe name as a wordmark, in product and documentation headers, on the landing page, and beside its mark."],
+          ["Coverage", "43 characters: the 26 capitals, the ten figures, the space and six marks (& , - . / ·). It has no lowercase, so it is always set in capitals."],
+          ["Spacing", "Set at 0 tracking with OpenType GPOS kerning enabled. Shares the 1000-unit em and 700-unit cap height of Sternbild Display so inherited font sizes align across applications."],
+          ["Applications", "The wordmark only, never below 16 px."],
+          ["File", <><code>assets/fonts/AstrolabeDisplay-Regular.woff2</code> and <code>assets/fonts/AstrolabeDisplay-Regular.otf</code></>],
+          ["Licence", <>Drawn by Sternbild for Astrolabe in 2026. The copyright notice is in <code>assets/fonts/COPYRIGHT-astrolabedisplay.txt</code>.</>],
         ]}
       />
 
@@ -48,7 +74,7 @@ export function TypographySection() {
       />
 
       <h3>Code</h3>
-      <p>Caliper sets literal code, data cells, identifiers and paths in Source Code Pro, under the SIL Open Font License 1.1. The font file is not in this repository yet, so this page falls back to the system&apos;s monospace face.</p>
+      <p>Applications and documentation set literal code, data cells, identifiers and paths in Source Code Pro, under the SIL Open Font License 1.1. The font file is <code>assets/fonts/SourceCodePro-Regular.ttf</code> and its licence is in <code>assets/fonts/OFL-sourcecodepro.txt</code>.</p>
 
       <h3>Scale</h3>
       <ul className="ladder">

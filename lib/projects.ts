@@ -1,3 +1,11 @@
+/** Application wordmark display faces, keyed by project key. */
+export const productFonts = {
+  caliper: { family: "Caliper Display", file: "CaliperDisplay-Regular.woff2" },
+  astrolabe: { family: "Astrolabe Display", file: "AstrolabeDisplay-Regular.woff2" },
+} as const;
+
+export type ProductFont = keyof typeof productFonts;
+
 /** The applications and research projects, as the landing page names and describes them. */
 export type Project = {
   name: string;
@@ -8,7 +16,7 @@ export type Project = {
   /** The project's own site: the applications' product sites and the research projects' blogs. */
   href?: string;
   /** The project's own display face for its name, for a project that has one. Other names use Sternbild Display. */
-  font?: "caliper";
+  font?: ProductFont;
 };
 
 const all = {
@@ -32,6 +40,7 @@ const all = {
     mark: "astrolabe-icon-minerals.svg?v=20261129",
     description: "One app for specialized work. Move between your tools, with agents where you choose.",
     href: "https://astrolabeapp.ai/",
+    font: "astrolabe",
   },
   compass: {
     name: "Compass",

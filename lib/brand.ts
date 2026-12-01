@@ -94,6 +94,24 @@ export const displayFaces: Typeface[] = [
     ],
     licence: "Drawn by Sternbild for Caliper in 2026.",
   },
+  {
+    family: "Astrolabe Display",
+    style: "Regular, the Rete design",
+    face: "as-face-astrolabe",
+    sample: "ASTROLABE",
+    use: "Astrolabe's own typeface. It sets the Astrolabe name, in capitals and with its own spacing.",
+    downloads: [
+      {
+        kind: "Font",
+        files: [
+          { label: "OTF", file: "fonts/AstrolabeDisplay-Regular.otf" },
+          { label: "WOFF2", file: "fonts/AstrolabeDisplay-Regular.woff2" },
+          { label: "Copyright", file: "fonts/COPYRIGHT-astrolabedisplay.txt" },
+        ],
+      },
+    ],
+    licence: "Drawn by Sternbild for Astrolabe in 2026.",
+  },
 ];
 
 /** The faces that set everything that is not a name. */

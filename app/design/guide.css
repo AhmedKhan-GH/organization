@@ -1,5 +1,8 @@
 /* The style guide's styles, as they were inline in the static page. The page links design/v1/sternbild.css first,
    which defines every --sb- property used here. */
+@font-face { font-family: "Caliper Display"; src: url("/organization/assets/fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Astrolabe Display"; src: url("/organization/assets/fonts/AstrolabeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Code Pro"; src: url("/organization/assets/fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
 /* Every colour, face, size, rule and duration below comes from sternbild.css. */
 :root { color-scheme: dark; --page: calc(var(--sb-layout-max) + 2 * var(--sb-layout-gutter)); }
 *, *::before, *::after { box-sizing: border-box; }
@@ -90,6 +93,9 @@ h3 { margin: var(--sb-space-12) 0 var(--sb-space-4); font-family: var(--sb-font-
 .spec dt { color: var(--sb-text-faint); }
 .spec dd { margin: 0; overflow-wrap: anywhere; }
 .name { font-family: var(--sb-font-family-display); text-transform: uppercase; font-size: var(--sb-font-size-name); letter-spacing: var(--sb-tracking-name); line-height: var(--sb-leading-solid); }
+.name[class*="font-"] { letter-spacing: 0; font-kerning: normal; font-feature-settings: "kern" 1; font-synthesis: none; }
+.name.font-caliper { font-family: "Caliper Display", var(--sb-font-family-display); }
+.name.font-astrolabe { font-family: "Astrolabe Display", var(--sb-font-family-display); }
 .specimen-name { font-family: var(--sb-font-family-text); }
 .role { font-size: var(--sb-font-size-small); line-height: var(--sb-leading-tight); color: var(--sb-text-faint); }
 
@@ -122,6 +128,12 @@ h3 { margin: var(--sb-space-12) 0 var(--sb-space-4); font-family: var(--sb-font-
 /* Typography */
 .glyphs { font-size: 40px; letter-spacing: var(--sb-tracking-heading); line-height: var(--sb-leading-heading); overflow-wrap: anywhere; margin: 0 0 var(--sb-space-4); }
 .glyphs.text { font-family: var(--sb-font-family-text); text-transform: none; font-size: var(--sb-font-size-heading); letter-spacing: 0; }
+.glyphs.caliper-display, .glyphs.astrolabe-display {
+  letter-spacing: .08em; font-kerning: normal; font-feature-settings: "kern" 1; font-synthesis: none;
+  text-transform: uppercase; line-height: var(--sb-leading-heading);
+}
+.glyphs.caliper-display { font-family: "Caliper Display", var(--sb-font-family-display); }
+.glyphs.astrolabe-display { font-family: "Astrolabe Display", var(--sb-font-family-display); }
 .ladder { margin: 0 0 var(--sb-space-6); padding: 0; list-style: none; border-top: var(--sb-rule-width) solid var(--sb-rule); }
 .ladder li { display: grid; grid-template-columns: 13em minmax(0, 1fr); column-gap: var(--sb-space-6); align-items: baseline;
              padding: var(--sb-space-4) 0; border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint); }

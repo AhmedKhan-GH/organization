@@ -1,5 +1,5 @@
 import { AssetImage } from "@/components/AssetImage";
-import { projects, type ProjectKey } from "@/lib/projects";
+import { nameClass, projects, type ProjectKey } from "@/lib/projects";
 
 /** The mark's file name, without the query that refreshes caches on the landing page. */
 export const markFile = (key: ProjectKey) => projects[key].mark.split("?")[0];
@@ -11,7 +11,7 @@ export function MarkList({ keys, className }: { keys: ProjectKey[]; className?: 
       {keys.map(key => (
         <li key={key}>
           <AssetImage file={markFile(key)} />
-          <span className="name">{projects[key].name}</span>
+          <span className={nameClass(projects[key])}>{projects[key].name}</span>
           <span className="role">{projects[key].role}</span>
           <span className="file">{markFile(key)}</span>
         </li>
