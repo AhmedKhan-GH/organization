@@ -200,6 +200,7 @@ img { display: block; max-width: 100%; height: auto; }
   .projects li.lead .name { font-size: 22px; }
   .projects li.lead .desc { font-size: 17px; }
   footer { margin-top: 96px; }
+  .cols { flex-wrap: wrap; gap: 32px 48px; }
 }
 
 footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background: var(--deep); padding: 56px 0 44px; color: var(--faint); font-size: 14px; }

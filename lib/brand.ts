@@ -1,0 +1,142 @@
+import { applications, projects, research, type Project, type ProjectKey } from "@/lib/projects";
+import { hex, type ColorPath } from "@/lib/tokens";
+
+/** A file in public/assets/ that the Assets page offers for download, with the label on its link. */
+export type Download = { label: string; file: string };
+
+/** A group of downloads under one heading, such as "PNG" with one link per size. */
+export type DownloadGroup = { kind: string; files: Download[] };
+
+/** One drawing of the house: the logo, the seal, the lockup or the wordmark. */
+export type LogoAsset = { name: string; file: string; use: string; wide?: boolean; downloads: DownloadGroup[] };
+
+const svg = (file: string): DownloadGroup => ({ kind: "SVG", files: [{ label: "SVG", file }] });
+
+export const logos: LogoAsset[] = [
+  {
+    name: "Logo",
+    file: "sternbild-logo-web.svg",
+    use: "The seal on its own shaded diamond with five faint beams. It is used at every size on screen, and as the tab and app icon.",
+    downloads: [
+      svg("sternbild-logo.svg"),
+      { kind: "PNG", files: [32, 180, 512, 1024, 2048].map(size => ({ label: String(size), file: `sternbild-${size}.png` })) },
+    ],
+  },
+  {
+    name: "Seal",
+    file: "sternbild-seal.svg",
+    use: "The flat white drawing with no ground, for where it stands alone on the night ground.",
+    downloads: [svg("sternbild-seal.svg")],
+  },
+  {
+    name: "Lockup",
+    file: "sternbild-lockup.svg",
+    use: "The logo beside the name in Sternbild Display Bold, for mastheads and footers.",
+    wide: true,
+    downloads: [svg("sternbild-lockup.svg")],
+  },
+  {
+    name: "Wordmark",
+    file: "sternbild-wordmark.svg",
+    use: "The name alone in Sternbild Display Bold, set as the title under the logo.",
+    wide: true,
+    downloads: [svg("sternbild-wordmark.svg")],
+  },
+];
+
+/** The sizes in which each application mark is exported as PNG. */
+const markSizes = [32, 180, 256, 512, 1024, 2048];
+
+/** A mark's file without the query that refreshes caches, such as "atlas-icon-minerals.svg". */
+const markFile = (project: Project) => project.mark.split("?")[0];
+
+export type MarkAsset = { key: ProjectKey; project: Project; downloads: DownloadGroup[] };
+
+/** Atlas leads the applications, as on the landing page. */
+export const applicationMarks: MarkAsset[] = (["atlas", ...applications] as ProjectKey[]).map(key => {
+  const project = projects[key];
+  const file = markFile(project);
+  const stem = file.replace(/\.svg$/, "");
+  return {
+    key,
+    project,
+    downloads: [svg(file), { kind: "PNG", files: markSizes.map(size => ({ label: String(size), file: `${stem}-${size}.png` })) }],
+  };
+});
+
+export const researchMarks: MarkAsset[] = research.map(key => ({ key, project: projects[key], downloads: [svg(markFile(projects[key]))] }));
+
+/** A display typeface, shown in its own face. `face` is the CSS class that sets it. */
+export type Typeface = { family: string; style: string; face: string; sample: string; use: string; downloads: DownloadGroup[]; licence: string };
+
+export const displayFaces: Typeface[] = [
+  {
+    family: "Sternbild Display",
+    style: "Regular",
+    face: "as-face-sternbild",
+    sample: "STERNBILD",
+    use: "Sets the names of Sternbild, its applications and its projects, always in capitals and always tracked.",
+    downloads: [{ kind: "Font", files: [{ label: "OTF", file: "fonts/SternbildDisplay-Regular.otf" }, { label: "WOFF2", file: "fonts/SternbildDisplay-Regular.woff2" }] }],
+    licence: "Sternbild's own typeface, with original outlines drawn in 2026.",
+  },
+  {
+    family: "Sternbild Display",
+    style: "Bold",
+    face: "as-face-sternbild-bold",
+    sample: "STERNBILD",
+    use: "Sets the Sternbild lockup and the title wordmark.",
+    downloads: [{ kind: "Font", files: [{ label: "OTF", file: "fonts/SternbildDisplay-Bold.otf" }, { label: "WOFF2", file: "fonts/SternbildDisplay-Bold.woff2" }] }],
+    licence: "Sternbild's own typeface, with original outlines drawn in 2026.",
+  },
+  {
+    family: "Caliper Display",
+    style: "Regular, the Meridian design",
+    face: "as-face-caliper",
+    sample: "CALIPER",
+    use: "Caliper's own typeface. It sets the Caliper name, in capitals and with its own spacing.",
+    downloads: [
+      {
+        kind: "Font",
+        files: [
+          { label: "OTF", file: "fonts/CaliperDisplay-Regular.otf" },
+          { label: "WOFF2", file: "fonts/CaliperDisplay-Regular.woff2" },
+          { label: "Copyright", file: "fonts/COPYRIGHT-caliperdisplay.txt" },
+        ],
+      },
+    ],
+    licence: "Drawn by Sternbild for Caliper in 2026.",
+  },
+];
+
+/** The faces that set everything that is not a name. */
+export const textFaces: Typeface[] = [
+  {
+    family: "IBM Plex Sans Condensed",
+    style: "Regular",
+    face: "as-face-text",
+    sample: "Dedicated to advancing human values in the age of AI",
+    use: "Sets everything that is not a name: headings, labels, navigation, numerals and running text.",
+    downloads: [{ kind: "Font", files: [{ label: "TTF", file: "fonts/IBMPlexSansCondensed-Regular.ttf" }, { label: "Licence", file: "fonts/OFL-ibmplexsanscondensed.txt" }] }],
+    licence: "SIL Open Font License 1.1.",
+  },
+  {
+    family: "Source Code Pro",
+    style: "Regular",
+    face: "as-face-code",
+    sample: "caliper.watch(model, optimizer)",
+    use: "Sets literal code, data cells, identifiers and paths.",
+    downloads: [{ kind: "Font", files: [{ label: "TTF", file: "fonts/SourceCodePro-Regular.ttf" }, { label: "Licence", file: "fonts/OFL-sourcecodepro.txt" }] }],
+    licence: "SIL Open Font License 1.1.",
+  },
+];
+
+/** The capitals and figures that every display face covers. */
+export const glyphRows = ["ABCDEFGHIJKLM", "NOPQRSTUVWXYZ", "0123456789"];
+
+/** The night palette, from the design tokens. */
+const paletteNames = ["deep", "ground", "plate", "rule", "parchment", "secondary", "faint", "bronze"] as const;
+
+export const palette = paletteNames.map(name => {
+  const path = `palette.${name}` as ColorPath;
+  return { name: name[0].toUpperCase() + name.slice(1), token: `--sb-palette-${name}`, hex: hex(path) };
+});

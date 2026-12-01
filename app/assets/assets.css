@@ -1,0 +1,86 @@
+/* The Assets page. It loads after landing.css, which gives it the palette, the masthead, the sections and the footer.
+   Its own classes start with "as-", so they never meet the landing page's. */
+@font-face { font-family: "Sternbild Display Bold"; src: url("/organization/assets/fonts/SternbildDisplay-Bold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Code Pro"; src: url("/organization/assets/fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
+
+.mast .links a[aria-current="page"] { color: var(--parchment); }
+
+/* The showcase: the logo and the wordmark on the night ground, as at the website's opening. */
+.as-hero { display: flex; flex-direction: column; align-items: center; padding: 96px 24px 76px; text-align: center;
+           background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); border-bottom: 1px solid var(--rule-faint); }
+.as-hero-logo { width: clamp(128px, 15vw, 200px); height: auto; filter: drop-shadow(0 0 30px rgba(255, 246, 232, .14)); }
+.as-hero-word { width: min(520px, calc(100vw - 48px)); height: auto; margin-top: 40px; }
+.as-title { margin: 48px 0 0; font: 13px/1 var(--text); letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
+.as-intro { max-width: 44em; margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: var(--secondary); }
+.as-intro a { color: var(--bronze); border-bottom: 1px solid rgba(179, 139, 89, .4); transition: color .15s, border-color .15s; }
+.as-intro a:hover, .as-intro a:focus-visible { color: var(--bronze-hover); border-color: var(--bronze-hover); }
+
+.as-section { padding: 96px 0 0; background: var(--deep); }
+.as-lead { max-width: 62ch; margin: -6px 0 28px; font-size: 16px; line-height: 1.55; color: var(--secondary); }
+
+/* Cards: a preview on its plate, then the name, the use and the files. */
+.as-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.as-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.as-marks { grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); }
+/* The five applications share one row on a wide screen. */
+@media (min-width: 1100px) { .as-marks.as-apps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.as-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule-faint); background: var(--ground); }
+.as-card.as-wide { grid-column: 1 / -1; }
+.as-plate { display: flex; align-items: center; justify-content: center; height: 240px; padding: 28px;
+            background: radial-gradient(90% 80% at 50% 40%, #1f1e1b, var(--deep)); border-bottom: 1px solid var(--rule-faint); }
+.as-logos .as-plate img { width: 168px; height: auto; }
+.as-wide .as-plate { height: 200px; }
+.as-wide .as-plate img { width: min(640px, 82%); }
+.as-mark .as-plate { height: 184px; }
+.as-mark .as-plate img { width: 104px; height: 104px; }
+.as-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 22px 22px; }
+.as-name { margin: 0; font: 15px/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--parchment); }
+.as-use { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--secondary); }
+.as-mark .name { font: 19px/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--parchment); }
+.as-mark .name.font-caliper { font-family: "Caliper Display", var(--display); letter-spacing: 0; }
+.as-role { font-size: 15px; line-height: 1.35; color: var(--faint); }
+
+/* Downloads: a label for each kind, then one plain rectangle per file. */
+.as-dl { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 8px; }
+.as-dl-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.as-dl-kind { margin-right: 2px; font: 11px/1 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.as-dl a { display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border: 1px solid var(--rule);
+           font: 12.5px/1 var(--text); letter-spacing: .06em; color: var(--parchment); transition: border-color .15s, color .15s; }
+.as-dl a:hover, .as-dl a:focus-visible { border-color: var(--bronze); color: var(--bronze-hover); outline: none; }
+
+/* Typefaces: the name, use and files at the left, and a specimen set in the face at the right. */
+.as-faces { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.as-face { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 44px; align-items: center;
+           padding: 40px 8px; border-bottom: 1px solid var(--rule-faint); }
+.as-face-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.as-style { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--bronze); }
+.as-licence { margin: 4px 0 0; font-size: 13.5px; color: var(--faint); }
+.as-specimen { display: flex; flex-direction: column; gap: 10px; min-width: 0; color: var(--parchment); }
+.as-sample { font-size: clamp(38px, 6vw, 84px); line-height: 1; }
+.as-glyphs { font-size: clamp(17px, 2.2vw, 28px); line-height: 1.25; color: var(--secondary); overflow-wrap: anywhere; }
+.as-face-sternbild { font-family: var(--display); }
+.as-face-sternbild-bold { font-family: "Sternbild Display Bold", var(--display); }
+.as-face-sternbild .as-sample, .as-face-sternbild-bold .as-sample { letter-spacing: .22em; }
+.as-face-sternbild .as-glyphs, .as-face-sternbild-bold .as-glyphs { letter-spacing: .16em; }
+.as-face-caliper { font-family: "Caliper Display", var(--display); font-kerning: normal; font-synthesis: none; }
+.as-face-caliper .as-glyphs { letter-spacing: .08em; }
+.as-face-small .as-sample { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.3; }
+.as-face-text { font-family: var(--text); }
+.as-face-code { font-family: "Source Code Pro", ui-monospace, monospace; }
+
+/* The palette. */
+.as-palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 18px; }
+.as-palette li { display: flex; flex-direction: column; gap: 8px; }
+.as-swatch { display: block; height: 88px; border: 1px solid var(--rule); }
+.as-swatch-name { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--parchment); }
+.as-swatch-hex { font: 13px/1 "Source Code Pro", ui-monospace, monospace; color: var(--faint); }
+
+@media (max-width: 720px) {
+  .as-hero { padding: 64px 20px 56px; }
+  .as-intro { font-size: 17px; }
+  .as-section { padding-top: 72px; }
+  .as-logos { grid-template-columns: minmax(0, 1fr); }
+  .as-plate { height: 200px; }
+  .as-wide .as-plate { height: 150px; }
+  .as-face { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 32px 4px; }
+}

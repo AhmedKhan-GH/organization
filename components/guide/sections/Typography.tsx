@@ -19,7 +19,7 @@ const ladder = [
 export function TypographySection() {
   return (
     <Section id="type">
-      <p>Two typefaces in one weight. Sternbild Display sets only the names of Sternbild, its applications and its projects: wordmarks, name lockups, a name beside its mark, and the imprint. IBM Plex Sans Condensed sets everything else, including every heading, page title, label, navigation link and numeral. A title that is a product name, such as the hero on a landing page, is the name and uses Sternbild Display; all other headings and page titles use Plex. Hierarchy comes from size, colour, case and tracking, never from bold or italic.</p>
+      <p>Sternbild Display in two weights, Caliper Display, and one text face. The Bold weight of Sternbild Display sets the Sternbild lockup and the title wordmark, and Caliper Display, Caliper&apos;s own typeface, sets the Caliper name. Sternbild Display sets only the names of Sternbild, its applications and its projects: wordmarks, name lockups, a name beside its mark, and the imprint. IBM Plex Sans Condensed sets everything else, including every heading, page title, label, navigation link and numeral. A title that is a product name, such as the hero on a landing page, is the name and uses Sternbild Display; all other headings and page titles use Plex. Hierarchy comes from size, colour, case and tracking, never from bold or italic.</p>
 
       <h3>Sternbild Display</h3>
       <p className="glyphs display">ABCDEFGHIJKLM NOPQRSTUVWXYZ<br />0123456789 . , : ; · – - ’ &apos; ? !</p>
@@ -30,7 +30,7 @@ export function TypographySection() {
           ["Figures", "The figures are tabular, so they align in columns."],
           ["Tracking", "Always tracked: 0.3 em for STERNBILD on the website, 0.22 em for application and project names, 0.1 em for an application's wordmark."],
           ["Applications", "The wordmark only, never below 16 px."],
-          ["File", <><code>assets/fonts/SternbildDisplay-Regular.woff2</code>, version 1.000</>],
+          ["File", <><code>assets/fonts/SternbildDisplay-Regular.woff2</code> and <code>assets/fonts/SternbildDisplay-Bold.woff2</code>, version 1.000</>],
           ["Licence", "Sternbild's own typeface, with original outlines drawn in 2026. No licence file accompanies it yet."],
         ]}
       />
