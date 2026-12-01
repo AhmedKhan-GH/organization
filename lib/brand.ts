@@ -4,7 +4,7 @@ import { hex, type ColorPath } from "@/lib/tokens";
 /** A file in public/assets/ that the Assets page offers for download, with the label on its link. */
 export type Download = { label: string; file: string };
 
-/** A group of downloads under one heading, such as "PNG" with one link per size. */
+/** A group of downloads under one heading, such as "Font" with one link per file. */
 export type DownloadGroup = { kind: string; files: Download[] };
 
 /** One drawing of the house: the logo, the seal, the lockup or the wordmark. */
@@ -17,10 +17,7 @@ export const logos: LogoAsset[] = [
     name: "Logo",
     file: "sternbild-logo-web.svg",
     use: "The seal on its own shaded diamond with five faint beams. It is used at every size on screen, and as the tab and app icon.",
-    downloads: [
-      svg("sternbild-logo.svg"),
-      { kind: "PNG", files: [32, 180, 512, 1024, 2048].map(size => ({ label: String(size), file: `sternbild-${size}.png` })) },
-    ],
+    downloads: [svg("sternbild-logo.svg")],
   },
   {
     name: "Seal",
@@ -44,9 +41,6 @@ export const logos: LogoAsset[] = [
   },
 ];
 
-/** The sizes in which each application mark is exported as PNG. */
-const markSizes = [32, 180, 256, 512, 1024, 2048];
-
 /** A mark's file without the query that refreshes caches, such as "atlas-icon-minerals.svg". */
 const markFile = (project: Project) => project.mark.split("?")[0];
 
@@ -55,13 +49,7 @@ export type MarkAsset = { key: ProjectKey; project: Project; downloads: Download
 /** Atlas leads the applications, as on the landing page. */
 export const applicationMarks: MarkAsset[] = (["atlas", ...applications] as ProjectKey[]).map(key => {
   const project = projects[key];
-  const file = markFile(project);
-  const stem = file.replace(/\.svg$/, "");
-  return {
-    key,
-    project,
-    downloads: [svg(file), { kind: "PNG", files: markSizes.map(size => ({ label: String(size), file: `${stem}-${size}.png` })) }],
-  };
+  return { key, project, downloads: [svg(markFile(project))] };
 });
 
 export const researchMarks: MarkAsset[] = research.map(key => ({ key, project: projects[key], downloads: [svg(markFile(projects[key]))] }));

@@ -45,7 +45,7 @@ export default function Assets() {
         </IndexSection>
 
         <IndexSection className="as-section" id="application-marks" label="Application Marks">
-          <p className="as-lead">Each application wears a square with 45° corner cuts, framed in its own Minerals colour. The PNG exports are square, at the sizes listed.</p>
+          <p className="as-lead">Each application wears a square with 45° corner cuts, framed in its own Minerals colour.</p>
           <ul className="as-grid as-marks as-apps">
             {applicationMarks.map(mark => <MarkCard key={mark.key} mark={mark} />)}
           </ul>
