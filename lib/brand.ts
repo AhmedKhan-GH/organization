@@ -39,6 +39,13 @@ export const logos: LogoAsset[] = [
     wide: true,
     downloads: [svg("sternbild-wordmark.svg")],
   },
+  {
+    name: "Atlas Wordmark",
+    file: "atlas-wordmark.svg",
+    use: "The Atlas name in Atlas Display, with its joined lockup, for Atlas book covers and pages.",
+    wide: true,
+    downloads: [svg("atlas-wordmark.svg")],
+  },
 ];
 
 /** A mark's file without the query that refreshes caches, such as "atlas-icon-minerals.svg". */

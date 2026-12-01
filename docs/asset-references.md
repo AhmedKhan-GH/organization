@@ -12,7 +12,7 @@ Every external reference below starts with this address:
 https://ahmedkhan-gh.github.io/organization/assets/
 ```
 
-The master files live in `packages/sternbild-docs/sternbild_docs/assets/brand/`: the logo, the seal, the lockup, the wordmark, every application and research mark, the placeholder hexagon and the fonts. `scripts/build-lockup.py` writes `sternbild-lockup.svg` and `sternbild-wordmark.svg` there. The PNG exports of the logo and the application marks stay in `public/assets/`. The Assets page, at `https://ahmedkhan-gh.github.io/organization/assets/`, shows every master with its downloads. The build copies these masters to `public/assets/`, and GitHub Pages publishes them at the base address. When the site moves to a new domain, replace the base address in every row below. Then run the recheck command to find any unlisted reference.
+The master files live in `packages/sternbild-docs/sternbild_docs/assets/brand/`: the logo, the seal, the lockup, the wordmark, every application and research mark, the placeholder hexagon and the fonts. `scripts/build-lockup.py` writes `sternbild-lockup.svg`, `sternbild-wordmark.svg` and `atlas-wordmark.svg` there. The PNG exports of the logo and the application marks stay in `public/assets/`. The Assets page, at `https://ahmedkhan-gh.github.io/organization/assets/`, shows every master with its downloads. The build copies these masters to `public/assets/`, and GitHub Pages publishes them at the base address. When the site moves to a new domain, replace the base address in every row below. Then run the recheck command to find any unlisted reference.
 
 ## External References
 
