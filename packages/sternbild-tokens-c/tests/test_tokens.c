@@ -108,12 +108,21 @@ int main(void) {
   check_file_magic(SB_TEST_FONT_MONO, ttf_magic, 4);
   check_file_magic(SB_TEST_FONT_DISPLAY_OTF, otf_magic, 4);
   check_file_magic(SB_TEST_FONT_DISPLAY_WOFF2, woff2_magic, 4);
-  check_file_magic(SB_TEST_FONT_CALIPER_OTF, otf_magic, 4);
-  check_file_magic(SB_TEST_FONT_CALIPER_WOFF2, woff2_magic, 4);
-  check_text_contains(SB_TEST_FONT_CALIPER_COPYRIGHT, "Caliper Display");
+  check_file_magic(SB_TEST_FONT_ALIDADE_OTF, otf_magic, 4);
+  check_file_magic(SB_TEST_FONT_ALIDADE_WOFF2, woff2_magic, 4);
+  check_text_contains(SB_TEST_FONT_ALIDADE_COPYRIGHT, "Alidade Display");
   check_file_magic(SB_TEST_FONT_ASTROLABE_OTF, otf_magic, 4);
   check_file_magic(SB_TEST_FONT_ASTROLABE_WOFF2, woff2_magic, 4);
   check_text_contains(SB_TEST_FONT_ASTROLABE_COPYRIGHT, "Astrolabe Display");
+  check_file_magic(SB_TEST_FONT_ATLAS_OTF, otf_magic, 4);
+  check_file_magic(SB_TEST_FONT_ATLAS_WOFF2, woff2_magic, 4);
+  check_text_contains(SB_TEST_FONT_ATLAS_COPYRIGHT, "Atlas Display");
+  check_file_magic(SB_TEST_FONT_CALIPER_OTF, otf_magic, 4);
+  check_file_magic(SB_TEST_FONT_CALIPER_WOFF2, woff2_magic, 4);
+  check_text_contains(SB_TEST_FONT_CALIPER_COPYRIGHT, "Caliper Display");
+  check_file_magic(SB_TEST_FONT_COMPASS_OTF, otf_magic, 4);
+  check_file_magic(SB_TEST_FONT_COMPASS_WOFF2, woff2_magic, 4);
+  check_text_contains(SB_TEST_FONT_COMPASS_COPYRIGHT, "Compass Display");
 
   check_svg(SB_TEST_SEAL_SVG);
   check_svg(SB_TEST_ASTROLABE_SVG);

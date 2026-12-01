@@ -26,8 +26,11 @@ if(NOT TARGET sternbild::tokens)
   set(_sb_font_display_otf "${_sb_fonts_dir}/SternbildDisplay-Regular.otf")
   set(_sb_font_display_woff2 "${_sb_fonts_dir}/SternbildDisplay-Regular.woff2")
   set(_sb_wordmark_fonts
-    "caliper:CaliperDisplay-Regular:COPYRIGHT-caliperdisplay.txt"
+    "alidade:AlidadeDisplay-Regular:COPYRIGHT-alidadedisplay.txt"
     "astrolabe:AstrolabeDisplay-Regular:COPYRIGHT-astrolabedisplay.txt"
+    "atlas:AtlasDisplay-Regular:COPYRIGHT-atlasdisplay.txt"
+    "caliper:CaliperDisplay-Regular:COPYRIGHT-caliperdisplay.txt"
+    "compass:CompassDisplay-Regular:COPYRIGHT-compassdisplay.txt"
   )
   set(_sb_font_files
     "${_sb_font_ui}"

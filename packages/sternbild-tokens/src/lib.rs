@@ -23,14 +23,14 @@ pub mod fonts {
     pub const DISPLAY_WOFF2: &[u8] = include_bytes!(
         "../../sternbild-docs/sternbild_docs/assets/brand/fonts/SternbildDisplay-Regular.woff2"
     );
-    pub const CALIPER_DISPLAY_OTF: &[u8] = include_bytes!(
-        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CaliperDisplay-Regular.otf"
+    pub const ALIDADE_DISPLAY_OTF: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/AlidadeDisplay-Regular.otf"
     );
-    pub const CALIPER_DISPLAY_WOFF2: &[u8] = include_bytes!(
-        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CaliperDisplay-Regular.woff2"
+    pub const ALIDADE_DISPLAY_WOFF2: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/AlidadeDisplay-Regular.woff2"
     );
-    pub const CALIPER_DISPLAY_COPYRIGHT: &str = include_str!(
-        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-caliperdisplay.txt"
+    pub const ALIDADE_DISPLAY_COPYRIGHT: &str = include_str!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-alidadedisplay.txt"
     );
     pub const ASTROLABE_DISPLAY_OTF: &[u8] = include_bytes!(
         "../../sternbild-docs/sternbild_docs/assets/brand/fonts/AstrolabeDisplay-Regular.otf"
@@ -40,6 +40,33 @@ pub mod fonts {
     );
     pub const ASTROLABE_DISPLAY_COPYRIGHT: &str = include_str!(
         "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-astrolabedisplay.txt"
+    );
+    pub const ATLAS_DISPLAY_OTF: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/AtlasDisplay-Regular.otf"
+    );
+    pub const ATLAS_DISPLAY_WOFF2: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/AtlasDisplay-Regular.woff2"
+    );
+    pub const ATLAS_DISPLAY_COPYRIGHT: &str = include_str!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-atlasdisplay.txt"
+    );
+    pub const CALIPER_DISPLAY_OTF: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CaliperDisplay-Regular.otf"
+    );
+    pub const CALIPER_DISPLAY_WOFF2: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CaliperDisplay-Regular.woff2"
+    );
+    pub const CALIPER_DISPLAY_COPYRIGHT: &str = include_str!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-caliperdisplay.txt"
+    );
+    pub const COMPASS_DISPLAY_OTF: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CompassDisplay-Regular.otf"
+    );
+    pub const COMPASS_DISPLAY_WOFF2: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CompassDisplay-Regular.woff2"
+    );
+    pub const COMPASS_DISPLAY_COPYRIGHT: &str = include_str!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-compassdisplay.txt"
     );
 }
 
@@ -220,25 +247,31 @@ pub mod icons {
 
         pub const fn wordmark_otf(self) -> Option<&'static [u8]> {
             match self {
-                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_OTF),
+                App::Alidade => Some(crate::fonts::ALIDADE_DISPLAY_OTF),
                 App::Astrolabe => Some(crate::fonts::ASTROLABE_DISPLAY_OTF),
-                _ => None,
+                App::Atlas => Some(crate::fonts::ATLAS_DISPLAY_OTF),
+                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_OTF),
+                App::Compass => Some(crate::fonts::COMPASS_DISPLAY_OTF),
             }
         }
 
         pub const fn wordmark_woff2(self) -> Option<&'static [u8]> {
             match self {
-                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_WOFF2),
+                App::Alidade => Some(crate::fonts::ALIDADE_DISPLAY_WOFF2),
                 App::Astrolabe => Some(crate::fonts::ASTROLABE_DISPLAY_WOFF2),
-                _ => None,
+                App::Atlas => Some(crate::fonts::ATLAS_DISPLAY_WOFF2),
+                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_WOFF2),
+                App::Compass => Some(crate::fonts::COMPASS_DISPLAY_WOFF2),
             }
         }
 
         pub const fn wordmark_copyright(self) -> Option<&'static str> {
             match self {
-                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_COPYRIGHT),
+                App::Alidade => Some(crate::fonts::ALIDADE_DISPLAY_COPYRIGHT),
                 App::Astrolabe => Some(crate::fonts::ASTROLABE_DISPLAY_COPYRIGHT),
-                _ => None,
+                App::Atlas => Some(crate::fonts::ATLAS_DISPLAY_COPYRIGHT),
+                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_COPYRIGHT),
+                App::Compass => Some(crate::fonts::COMPASS_DISPLAY_COPYRIGHT),
             }
         }
     }
@@ -350,33 +383,56 @@ mod tests {
         assert!(fonts::MONO_TTF.starts_with(b"\x00\x01\x00\x00"));
         assert!(fonts::DISPLAY_OTF.starts_with(b"OTTO"));
         assert!(fonts::DISPLAY_WOFF2.starts_with(b"wOF2"));
-        assert!(fonts::CALIPER_DISPLAY_OTF.starts_with(b"OTTO"));
-        assert!(fonts::CALIPER_DISPLAY_WOFF2.starts_with(b"wOF2"));
-        assert!(fonts::CALIPER_DISPLAY_COPYRIGHT.contains("Caliper Display"));
-        assert!(fonts::CALIPER_DISPLAY_COPYRIGHT.contains("Copyright 2026 Sternbild."));
-        assert!(fonts::ASTROLABE_DISPLAY_OTF.starts_with(b"OTTO"));
-        assert!(fonts::ASTROLABE_DISPLAY_WOFF2.starts_with(b"wOF2"));
-        assert!(fonts::ASTROLABE_DISPLAY_COPYRIGHT.contains("Astrolabe Display"));
-        assert!(fonts::ASTROLABE_DISPLAY_COPYRIGHT.contains("Copyright 2026 Sternbild."));
         assert!(fonts::UI_LICENSE.contains("SIL OPEN FONT LICENSE"));
         assert!(fonts::MONO_LICENSE.contains("SIL OPEN FONT LICENSE"));
 
-        assert_eq!(icons::App::Caliper.wordmark_otf(), Some(fonts::CALIPER_DISPLAY_OTF));
-        assert_eq!(icons::App::Caliper.wordmark_woff2(), Some(fonts::CALIPER_DISPLAY_WOFF2));
-        assert_eq!(
-            icons::App::Caliper.wordmark_copyright(),
-            Some(fonts::CALIPER_DISPLAY_COPYRIGHT)
-        );
-        assert_eq!(icons::App::Astrolabe.wordmark_otf(), Some(fonts::ASTROLABE_DISPLAY_OTF));
-        assert_eq!(icons::App::Astrolabe.wordmark_woff2(), Some(fonts::ASTROLABE_DISPLAY_WOFF2));
-        assert_eq!(
-            icons::App::Astrolabe.wordmark_copyright(),
-            Some(fonts::ASTROLABE_DISPLAY_COPYRIGHT)
-        );
-        for app in [icons::App::Alidade, icons::App::Atlas, icons::App::Compass] {
-            assert!(app.wordmark_otf().is_none(), "{}", app.name());
-            assert!(app.wordmark_woff2().is_none(), "{}", app.name());
-            assert!(app.wordmark_copyright().is_none(), "{}", app.name());
+        let wordmarks = [
+            (
+                icons::App::Alidade,
+                "Alidade Display",
+                fonts::ALIDADE_DISPLAY_OTF,
+                fonts::ALIDADE_DISPLAY_WOFF2,
+                fonts::ALIDADE_DISPLAY_COPYRIGHT,
+            ),
+            (
+                icons::App::Astrolabe,
+                "Astrolabe Display",
+                fonts::ASTROLABE_DISPLAY_OTF,
+                fonts::ASTROLABE_DISPLAY_WOFF2,
+                fonts::ASTROLABE_DISPLAY_COPYRIGHT,
+            ),
+            (
+                icons::App::Atlas,
+                "Atlas Display",
+                fonts::ATLAS_DISPLAY_OTF,
+                fonts::ATLAS_DISPLAY_WOFF2,
+                fonts::ATLAS_DISPLAY_COPYRIGHT,
+            ),
+            (
+                icons::App::Caliper,
+                "Caliper Display",
+                fonts::CALIPER_DISPLAY_OTF,
+                fonts::CALIPER_DISPLAY_WOFF2,
+                fonts::CALIPER_DISPLAY_COPYRIGHT,
+            ),
+            (
+                icons::App::Compass,
+                "Compass Display",
+                fonts::COMPASS_DISPLAY_OTF,
+                fonts::COMPASS_DISPLAY_WOFF2,
+                fonts::COMPASS_DISPLAY_COPYRIGHT,
+            ),
+        ];
+
+        assert_eq!(wordmarks.len(), icons::App::ALL.len());
+        for (app, family, otf, woff2, copyright) in wordmarks {
+            assert!(otf.starts_with(b"OTTO"), "{}", app.name());
+            assert!(woff2.starts_with(b"wOF2"), "{}", app.name());
+            assert!(copyright.contains(family), "{}", app.name());
+            assert!(copyright.contains("Copyright 2026 Sternbild."), "{}", app.name());
+            assert_eq!(app.wordmark_otf(), Some(otf), "{}", app.name());
+            assert_eq!(app.wordmark_woff2(), Some(woff2), "{}", app.name());
+            assert_eq!(app.wordmark_copyright(), Some(copyright), "{}", app.name());
         }
     }
 

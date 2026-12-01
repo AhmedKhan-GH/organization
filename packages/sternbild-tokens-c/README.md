@@ -45,7 +45,7 @@ Read canonical file paths from `sternbild::tokens` with `get_target_property`. C
 | `STERNBILD_FONTS_DIR` | Canonical directory for font binaries and OFL texts. |
 | `STERNBILD_FONT_UI`, `STERNBILD_FONT_MONO` | Paths to IBM Plex Sans Condensed and Source Code Pro TTF files. |
 | `STERNBILD_FONT_DISPLAY_OTF`, `STERNBILD_FONT_DISPLAY_WOFF2` | Paths to Sternbild Display OTF and WOFF2 files. |
-| `STERNBILD_FONT_<APP>_OTF`, `STERNBILD_FONT_<APP>_WOFF2`, `STERNBILD_FONT_<APP>_COPYRIGHT` | Paths to application wordmark OTF, WOFF2, and copyright files (`CALIPER`, `ASTROLABE`). |
+| `STERNBILD_FONT_<APP>_OTF`, `STERNBILD_FONT_<APP>_WOFF2`, `STERNBILD_FONT_<APP>_COPYRIGHT` | Paths to application wordmark OTF, WOFF2, and copyright files (`ALIDADE`, `ASTROLABE`, `ATLAS`, `CALIPER`, `COMPASS`). |
 | `STERNBILD_FONT_FILES` | Full list of canonical font files, copyright notices, and OFL texts. |
 | `STERNBILD_SEAL_SVG`, `STERNBILD_ICON_SVGS` | Canonical seal SVG and Minerals application SVGs. |
 | `STERNBILD_ICON_PNGS` | Canonical Minerals application PNG rasters at 32 to 2048 px. |

@@ -28,7 +28,7 @@ The generator `design/build.mjs` writes `src/tokens.rs` directly from `design/to
 | `logo`, `rule`, `RADIUS`, `CUT` | Logo limits, rule width, square radius, and corner cut. |
 | `motion` | Millisecond durations and the standard cubic-bezier curve. |
 | `app` | Desktop interface metrics and `font_size` constants. |
-| `fonts` | Embedded `UI_TTF`, `MONO_TTF`, `DISPLAY_OTF`, `DISPLAY_WOFF2`, application wordmark fonts (`CALIPER_DISPLAY_*`, `ASTROLABE_DISPLAY_*`), and license or copyright texts. |
+| `fonts` | Embedded `UI_TTF`, `MONO_TTF`, `DISPLAY_OTF`, `DISPLAY_WOFF2`, application wordmark fonts (`ALIDADE_DISPLAY_*`, `ASTROLABE_DISPLAY_*`, `ATLAS_DISPLAY_*`, `CALIPER_DISPLAY_*`, `COMPASS_DISPLAY_*`), and license or copyright texts. |
 | `icons` | Embedded seal SVG, Minerals SVGs, Minerals PNG rasters, and the `App` enum. |
 
 ## Verification

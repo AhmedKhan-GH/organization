@@ -21,12 +21,21 @@ get_target_property(_sb_font_ui sternbild::tokens STERNBILD_FONT_UI)
 get_target_property(_sb_font_mono sternbild::tokens STERNBILD_FONT_MONO)
 get_target_property(_sb_font_display_otf sternbild::tokens STERNBILD_FONT_DISPLAY_OTF)
 get_target_property(_sb_font_display_woff2 sternbild::tokens STERNBILD_FONT_DISPLAY_WOFF2)
-get_target_property(_sb_font_caliper_otf sternbild::tokens STERNBILD_FONT_CALIPER_OTF)
-get_target_property(_sb_font_caliper_woff2 sternbild::tokens STERNBILD_FONT_CALIPER_WOFF2)
-get_target_property(_sb_font_caliper_copyright sternbild::tokens STERNBILD_FONT_CALIPER_COPYRIGHT)
+get_target_property(_sb_font_alidade_otf sternbild::tokens STERNBILD_FONT_ALIDADE_OTF)
+get_target_property(_sb_font_alidade_woff2 sternbild::tokens STERNBILD_FONT_ALIDADE_WOFF2)
+get_target_property(_sb_font_alidade_copyright sternbild::tokens STERNBILD_FONT_ALIDADE_COPYRIGHT)
 get_target_property(_sb_font_astrolabe_otf sternbild::tokens STERNBILD_FONT_ASTROLABE_OTF)
 get_target_property(_sb_font_astrolabe_woff2 sternbild::tokens STERNBILD_FONT_ASTROLABE_WOFF2)
 get_target_property(_sb_font_astrolabe_copyright sternbild::tokens STERNBILD_FONT_ASTROLABE_COPYRIGHT)
+get_target_property(_sb_font_atlas_otf sternbild::tokens STERNBILD_FONT_ATLAS_OTF)
+get_target_property(_sb_font_atlas_woff2 sternbild::tokens STERNBILD_FONT_ATLAS_WOFF2)
+get_target_property(_sb_font_atlas_copyright sternbild::tokens STERNBILD_FONT_ATLAS_COPYRIGHT)
+get_target_property(_sb_font_caliper_otf sternbild::tokens STERNBILD_FONT_CALIPER_OTF)
+get_target_property(_sb_font_caliper_woff2 sternbild::tokens STERNBILD_FONT_CALIPER_WOFF2)
+get_target_property(_sb_font_caliper_copyright sternbild::tokens STERNBILD_FONT_CALIPER_COPYRIGHT)
+get_target_property(_sb_font_compass_otf sternbild::tokens STERNBILD_FONT_COMPASS_OTF)
+get_target_property(_sb_font_compass_woff2 sternbild::tokens STERNBILD_FONT_COMPASS_WOFF2)
+get_target_property(_sb_font_compass_copyright sternbild::tokens STERNBILD_FONT_COMPASS_COPYRIGHT)
 get_target_property(_sb_seal_svg sternbild::tokens STERNBILD_SEAL_SVG)
 get_target_property(_sb_astrolabe_svg sternbild::tokens STERNBILD_ICON_ASTROLABE_SVG)
 get_target_property(_sb_caliper_svg sternbild::tokens STERNBILD_ICON_CALIPER_SVG)
@@ -42,12 +51,21 @@ set(_sb_test_defs
   "SB_TEST_FONT_MONO=\"${_sb_font_mono}\""
   "SB_TEST_FONT_DISPLAY_OTF=\"${_sb_font_display_otf}\""
   "SB_TEST_FONT_DISPLAY_WOFF2=\"${_sb_font_display_woff2}\""
-  "SB_TEST_FONT_CALIPER_OTF=\"${_sb_font_caliper_otf}\""
-  "SB_TEST_FONT_CALIPER_WOFF2=\"${_sb_font_caliper_woff2}\""
-  "SB_TEST_FONT_CALIPER_COPYRIGHT=\"${_sb_font_caliper_copyright}\""
+  "SB_TEST_FONT_ALIDADE_OTF=\"${_sb_font_alidade_otf}\""
+  "SB_TEST_FONT_ALIDADE_WOFF2=\"${_sb_font_alidade_woff2}\""
+  "SB_TEST_FONT_ALIDADE_COPYRIGHT=\"${_sb_font_alidade_copyright}\""
   "SB_TEST_FONT_ASTROLABE_OTF=\"${_sb_font_astrolabe_otf}\""
   "SB_TEST_FONT_ASTROLABE_WOFF2=\"${_sb_font_astrolabe_woff2}\""
   "SB_TEST_FONT_ASTROLABE_COPYRIGHT=\"${_sb_font_astrolabe_copyright}\""
+  "SB_TEST_FONT_ATLAS_OTF=\"${_sb_font_atlas_otf}\""
+  "SB_TEST_FONT_ATLAS_WOFF2=\"${_sb_font_atlas_woff2}\""
+  "SB_TEST_FONT_ATLAS_COPYRIGHT=\"${_sb_font_atlas_copyright}\""
+  "SB_TEST_FONT_CALIPER_OTF=\"${_sb_font_caliper_otf}\""
+  "SB_TEST_FONT_CALIPER_WOFF2=\"${_sb_font_caliper_woff2}\""
+  "SB_TEST_FONT_CALIPER_COPYRIGHT=\"${_sb_font_caliper_copyright}\""
+  "SB_TEST_FONT_COMPASS_OTF=\"${_sb_font_compass_otf}\""
+  "SB_TEST_FONT_COMPASS_WOFF2=\"${_sb_font_compass_woff2}\""
+  "SB_TEST_FONT_COMPASS_COPYRIGHT=\"${_sb_font_compass_copyright}\""
   "SB_TEST_SEAL_SVG=\"${_sb_seal_svg}\""
   "SB_TEST_ASTROLABE_SVG=\"${_sb_astrolabe_svg}\""
   "SB_TEST_CALIPER_SVG=\"${_sb_caliper_svg}\""
