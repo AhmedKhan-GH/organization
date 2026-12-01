@@ -40,11 +40,12 @@ img { display: block; max-width: 100%; height: auto; }
 /* Newsletter and Join Org are greyed until they open. Join Org is the solid rectangle at the right end. */
 .mast .links .is-disabled { opacity: .45; cursor: not-allowed; user-select: none; }
 .mast .join { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; margin-left: 4px; background: var(--parchment); color: var(--deep); font-size: 12px; letter-spacing: .16em; white-space: nowrap; }
-/* The page has two layouts: the desktop layout, and the phone layout below 1113px. 1113px is the widest width at which
-   the desktop layout first clips: the description of Quasar in the research list gains a fourth line. It was measured
-   in Chrome at a height of 900px with the phone rules switched off, in 10px steps from 1920px down to 320px, then in
-   1px steps; the chart texts clip first at 800px. Every phone rule below uses this one width. */
-@media (max-width: 1113px) {
+/* The page has two layouts: the desktop layout, and the phone layout at 649px and narrower. 649px is the widest width at
+   which the desktop layout, with the chart's names, clips: the name Betelgeuse in the research list runs past the right
+   edge and the page scrolls sideways. It was measured in Chrome at a height of 900px with the phone rules switched
+   off, in 1px steps from 1200px down to 320px. The names, the header, the title row, the mission and the lists clip
+   nowhere above it. Every phone rule below uses this one width. */
+@media (max-width: 649px) {
   .mast .wrap { gap: 16px; padding: 0 16px; }
   .mast .links > :not(.join) { display: none; }   /* phones keep the brand and Join Org */
 }
@@ -56,7 +57,7 @@ img { display: block; max-width: 100%; height: auto; }
 .chart { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); }
 /* The logo is centred on the horizon, so its lower half (107.8 of the drawing's 1000 units) hangs below the sky:
    the sky is sized to leave room for that overhang and the name on the first screen, and keeps it as space below. */
-.sky { position: relative; width: min(100%, calc((100svh - 64px - 178px) * 1.6 / 1.108)); min-width: 0; aspect-ratio: 16 / 10; container-type: inline-size;
+.sky { position: relative; width: min(100%, max(650px, calc((100svh - 64px - 178px) * 1.6 / 1.108))); min-width: 0; aspect-ratio: 16 / 10; container-type: inline-size;
        margin: 0 auto calc(max(760px, min(100%, calc((100svh - 64px - 178px) * 1.6 / 1.108))) * .0674); }
 /* The name under the logo, and the mission under the name; the sky above is sized to leave them room on the first screen. */
 .title-block { position: relative; text-align: center; padding: 10px 18px 54px; }
@@ -108,30 +109,39 @@ img { display: block; max-width: 100%; height: auto; }
 .note.west { right: 68.70%; text-align: right; }
 .note.east { left: 68.70%; }
 
-/* In the phone layout the labels have no room beside their marks, so the drawing shows the marks alone, a little larger, and
-   the lists below name them. The labels stay in the page for screen readers, because the marks carry no alt text. */
-@media (max-width: 1113px) {
+/* The labels come in two forms by the sky's own width. When the drawing is wider than 800px each mark has its full label.
+   At 800px or less the full label clips (the role of Caliper gains a second line; measured in Chrome from window sizes
+   of 1920px by 1100px down to 320px by 400px, then in 1px steps), so the drawing keeps the names alone, at their size.
+   The names never clip down to the narrowest desktop window, 650px. */
+@container (max-width: 800px) {
+  .sky .node .step, .sky .node .url, .sky .node .role { display: none; }
+}
+/* In the phone layout the labels have no room beside their marks, so the drawing shows the marks alone, a little
+   larger, and the lists below name them. The labels stay in the page for screen readers, because the marks carry no
+   alt text. */
+@media (max-width: 649px) {
   .sky .node .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sky .node .step, .sky .node .url, .sky .node .role { display: block; }
   .sky .node { width: 9.75%; }
   .sky .node.r { width: 7.8%; }
   .sky .node.r.lead, .sky .node.core { width: 11.2%; }
 }
-/* A small phone held upright shows the drawing a quarter wider than the screen: the outer marks still sit inside it, and
-   only the horizon and the outer ring run off the sides. */
-@media (max-width: 560px) {
-  .sky { width: 125%; margin-left: -12.5%; }
+/* The phone layout shows the drawing a quarter wider than the screen, up to 750px: the outer marks still sit inside it,
+   and only the horizon and the outer ring run off the sides. The sky stays centred. */
+@media (max-width: 649px) {
+  .sky { width: min(125%, 750px); margin-left: calc(50% - min(62.5%, 375px)); }
 }
 /* On a short screen, such as a phone on its side, the sky keeps a size where the marks read, and the name follows below. */
-@media (max-width: 1113px) and (max-height: 560px) {
+@media (max-width: 649px) and (max-height: 560px) {
   .sky { width: min(100%, 520px); margin-left: auto; }
 }
 /* On a phone the wordmark runs the width of the screen, the mission is fitted under it as on a wide screen, and the
    two domains sit on a line of their own beneath. */
-@media (max-width: 1113px) {
+@media (max-width: 649px) {
   .title-block { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 28px; padding: 6px 24px 44px; }
   .title-row { display: contents; }
   .title-block h1 { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
-  .title-block .title-ink { width: calc(100vw - 48px); height: auto; }
+  .title-block .title-ink { width: min(calc(100vw - 48px), 600px); height: auto; }
   .mission { grid-column: 1 / -1; grid-row: 2; margin-top: 16px; }
   .title-row .flank { grid-row: 3; margin-top: 22px; font-size: 15px; }
 }
@@ -181,8 +191,8 @@ img { display: block; max-width: 100%; height: auto; }
 .projects li:has(a.card:hover) .name { color: var(--bronze-hover); }
 
 /* A phone lists the entries one under the other, each with its mark at the left of its text, as the lead has on a wide screen. */
-@media (max-width: 1113px) {
-  .wrap { padding: 0 20px; }
+@media (max-width: 649px) {
+  .wrap { padding: 0 20px; max-width: 640px; }   /* the phone column: 600px of content */
   .index, .research { padding-top: 76px; }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .projects li, .projects li.lead { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; row-gap: 8px;
