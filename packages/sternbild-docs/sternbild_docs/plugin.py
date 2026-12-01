@@ -54,8 +54,11 @@ ACCENT_PRESETS: dict[str, tuple[str, str]] = {
 
 # Application wordmark display faces: (CSS font-family name, WOFF2 file in assets/brand/fonts/).
 PRODUCT_FONTS: dict[str, tuple[str, str]] = {
-    "caliper": ("Caliper Display", "CaliperDisplay-Regular.woff2"),
+    "atlas": ("Atlas Display", "AtlasDisplay-Regular.woff2"),
+    "alidade": ("Alidade Display", "AlidadeDisplay-Regular.woff2"),
     "astrolabe": ("Astrolabe Display", "AstrolabeDisplay-Regular.woff2"),
+    "compass": ("Compass Display", "CompassDisplay-Regular.woff2"),
+    "caliper": ("Caliper Display", "CaliperDisplay-Regular.woff2"),
 }
 
 _PRESET_BY_HEX: dict[str, str] = {

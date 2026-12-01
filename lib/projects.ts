@@ -1,7 +1,10 @@
 /** Application wordmark display faces, keyed by project key. */
 export const productFonts = {
-  caliper: { family: "Caliper Display", file: "CaliperDisplay-Regular.woff2" },
+  atlas: { family: "Atlas Display", file: "AtlasDisplay-Regular.woff2" },
+  alidade: { family: "Alidade Display", file: "AlidadeDisplay-Regular.woff2" },
   astrolabe: { family: "Astrolabe Display", file: "AstrolabeDisplay-Regular.woff2" },
+  compass: { family: "Compass Display", file: "CompassDisplay-Regular.woff2" },
+  caliper: { family: "Caliper Display", file: "CaliperDisplay-Regular.woff2" },
 } as const;
 
 export type ProductFont = keyof typeof productFonts;
@@ -29,6 +32,7 @@ const all = {
     description: "The central knowledge base for the organization, exhaustively exploring a broad range of curated subjects and resources.",
     href: "https://atlasknowledge.io/",
     link: "https://ahmedkhan-gh.github.io/atlas/",
+    font: "atlas",
   },
   alidade: {
     name: "Alidade",
@@ -37,6 +41,7 @@ const all = {
     description: "Learn any subject, at any depth. Lessons adapt to your understanding in real time.",
     href: "https://alidadelearning.io/",
     link: "https://ahmedkhan-gh.github.io/alidade/",
+    font: "alidade",
   },
   astrolabe: {
     name: "Astrolabe",
@@ -54,6 +59,7 @@ const all = {
     description: "Practice technical skills from the absolute basics. Understand first, then accelerate.",
     href: "https://compasspractice.io/",
     link: "https://ahmedkhan-gh.github.io/compass/",
+    font: "compass",
   },
   caliper: {
     name: "Caliper",

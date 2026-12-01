@@ -1,8 +1,11 @@
 /* The landing page's styles, as they were inline in the static page. Only the two font URLs changed: a stylesheet
    bundled by Next.js is served from _next/, so they name the published path, under the base path in next.config.ts. */
 @font-face { font-family: "Sternbild Display"; src: url("/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Caliper Display"; src: url("/organization/assets/fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Atlas Display"; src: url("/organization/assets/fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alidade Display"; src: url("/organization/assets/fonts/AlidadeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Astrolabe Display"; src: url("/organization/assets/fonts/AstrolabeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Compass Display"; src: url("/organization/assets/fonts/CompassDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caliper Display"; src: url("/organization/assets/fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Plex Condensed"; src: url("/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
 
 /* The Sternbild palette. */
@@ -218,9 +221,15 @@ footer { margin-top: 140px; border-top: 1px solid var(--rule-faint); background:
 .colophon { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--rule-faint); }
 
 /* Application wordmarks: an application with its own display face sets its name at the same capital height as the
-   other names, with its own spacing and OpenType kerning. */
-.name[class*="font-"] { letter-spacing: 0; font-kerning: normal; font-feature-settings: "kern" 1; font-synthesis: none; }
-.name.font-caliper { font-family: "Caliper Display", var(--display); }
+   other names, with its own spacing and OpenType kerning and ligatures. */
+.name[class*="font-"], .projects li.lead .name[class*="font-"] {
+  letter-spacing: 0; font-kerning: normal; font-variant-ligatures: common-ligatures;
+  font-feature-settings: "liga" 1, "kern" 1; font-synthesis: none;
+}
+.name.font-atlas { font-family: "Atlas Display", var(--display); }
+.name.font-alidade { font-family: "Alidade Display", var(--display); }
 .name.font-astrolabe { font-family: "Astrolabe Display", var(--display); }
+.name.font-compass { font-family: "Compass Display", var(--display); }
+.name.font-caliper { font-family: "Caliper Display", var(--display); }
 
 

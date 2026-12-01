@@ -379,44 +379,43 @@ def test_mermaid_script_loads_only_on_diagram_pages(tmp_path: Path):
 
 
 
-def test_product_font_caliper_sets_name_face_and_default_uses_sternbild(tmp_path: Path):
+@pytest.mark.parametrize(
+    ("product_font", "family", "stem", "copyright_file"),
+    [
+        ("atlas", "Atlas Display", "AtlasDisplay-Regular", "COPYRIGHT-atlasdisplay.txt"),
+        ("alidade", "Alidade Display", "AlidadeDisplay-Regular", "COPYRIGHT-alidadedisplay.txt"),
+        ("astrolabe", "Astrolabe Display", "AstrolabeDisplay-Regular", "COPYRIGHT-astrolabedisplay.txt"),
+        ("compass", "Compass Display", "CompassDisplay-Regular", "COPYRIGHT-compassdisplay.txt"),
+        ("caliper", "Caliper Display", "CaliperDisplay-Regular", "COPYRIGHT-caliperdisplay.txt"),
+    ],
+)
+def test_product_font_sets_name_face(
+    tmp_path: Path,
+    product_font: str,
+    family: str,
+    stem: str,
+    copyright_file: str,
+):
     site_dir = _write_sample_site(
         tmp_path,
         plugin_block=(
             "  - sternbild:\n"
             "      roadmap: roadmap/\n"
-            "      product_font: caliper\n"
+            f"      product_font: {product_font}\n"
         ),
     )
     result = _run_mkdocs_strict(tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
     index_html = (site_dir / "index.html").read_text(encoding="utf-8")
-    assert '--sb-name-font: "Caliper Display", var(--display); --sb-name-tracking: 0;' in index_html
-    assert (site_dir / "assets" / "fonts" / "CaliperDisplay-Regular.woff2").is_file()
-    assert (site_dir / "assets" / "fonts" / "COPYRIGHT-caliperdisplay.txt").is_file()
+    assert f'--sb-name-font: "{family}", var(--display); --sb-name-tracking: 0;' in index_html
+    assert (site_dir / "assets" / "fonts" / f"{stem}.woff2").is_file()
+    assert (site_dir / "assets" / "fonts" / f"{stem}.otf").is_file()
+    assert (site_dir / "assets" / "fonts" / copyright_file).is_file()
     css = (site_dir / "assets" / "sternbild.css").read_text(encoding="utf-8")
     assert "--sb-name-font: var(--display);" in css
-    assert 'font-feature-settings: "kern" 1;' in css
-
-
-def test_product_font_astrolabe_sets_name_face(tmp_path: Path):
-    site_dir = _write_sample_site(
-        tmp_path,
-        plugin_block=(
-            "  - sternbild:\n"
-            "      roadmap: roadmap/\n"
-            "      product_font: astrolabe\n"
-        ),
-    )
-    result = _run_mkdocs_strict(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
-    index_html = (site_dir / "index.html").read_text(encoding="utf-8")
-    assert '--sb-name-font: "Astrolabe Display", var(--display); --sb-name-tracking: 0;' in index_html
-    assert (site_dir / "assets" / "fonts" / "AstrolabeDisplay-Regular.woff2").is_file()
-    assert (site_dir / "assets" / "fonts" / "AstrolabeDisplay-Regular.otf").is_file()
-    assert (site_dir / "assets" / "fonts" / "COPYRIGHT-astrolabedisplay.txt").is_file()
-    css = (site_dir / "assets" / "sternbild.css").read_text(encoding="utf-8")
-    assert 'font-family: "Astrolabe Display";' in css
+    assert f'font-family: "{family}";' in css
+    assert "font-variant-ligatures: common-ligatures;" in css
+    assert 'font-feature-settings: "liga" 1, "kern" 1;' in css
 
 
 def test_product_font_is_absent_by_default(tmp_path: Path):

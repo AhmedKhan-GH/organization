@@ -20,9 +20,9 @@
  * Attributes:
  *   name   The product name. The header shows it in capitals.
  *   icon   The URL of the product icon. It is 32 px square and lines up under the Sternbild lockup.
- *   font   An application wordmark face ("caliper" or "astrolabe") shows the name in that product's own display face
- *          with no letter spacing. Any other value, or none, shows the name in Sternbild Display with the house letter
- *          spacing.
+ *   font   An application wordmark face ("atlas", "alidade", "astrolabe", "compass", or "caliper") shows the name in
+ *          that product's own display face with no letter spacing. Any other value, or none, shows the name in
+ *          Sternbild Display with the house letter spacing.
  *   home   The URL that the icon and the name open.
  *
  * Children, in the light DOM, keep their own events and the page's own scripts:
@@ -46,8 +46,11 @@
   var PLEX = "Sternbild Header Plex";
   var DISPLAY = "Sternbild Header Display";
   var PRODUCT_FONTS = {
-    caliper: { family: "Sternbild Header Caliper", file: "CaliperDisplay-Regular.woff2" },
-    astrolabe: { family: "Sternbild Header Astrolabe", file: "AstrolabeDisplay-Regular.woff2" }
+    atlas: { family: "Sternbild Header Atlas", file: "AtlasDisplay-Regular.woff2" },
+    alidade: { family: "Sternbild Header Alidade", file: "AlidadeDisplay-Regular.woff2" },
+    astrolabe: { family: "Sternbild Header Astrolabe", file: "AstrolabeDisplay-Regular.woff2" },
+    compass: { family: "Sternbild Header Compass", file: "CompassDisplay-Regular.woff2" },
+    caliper: { family: "Sternbild Header Caliper", file: "CaliperDisplay-Regular.woff2" }
   };
   var C = {
     ground: "#181715", deep: "#12110f", rule: "#2c2b28", parchment: "#e8e0d0", secondary: "#c1baaa",
@@ -94,8 +97,9 @@
     ".brand img { display: block; width: 32px; height: 32px; flex: none; }",
     ".lockup { position: relative; display: inline-block; padding-top: 2px; }",
     '.name { font: 20px/1 var(--sb-header-font, "' + DISPLAY + '"), "' + PLEX + '", sans-serif;',
-    '  letter-spacing: var(--sb-header-tracking, .22em); font-kerning: normal; font-feature-settings: "kern" 1;',
-    "  font-synthesis: none; text-transform: uppercase; color: " + C.parchment + "; }",
+    '  letter-spacing: var(--sb-header-tracking, .22em); font-kerning: normal; font-variant-ligatures: common-ligatures;',
+    '  font-feature-settings: "liga" 1, "kern" 1; font-synthesis: none; text-transform: uppercase;',
+    "  color: " + C.parchment + "; }",
     ".brand { flex: none; }",
     ".brand:focus-visible { border-radius: 0; }",
     ".nav { display: flex; align-items: center; gap: 28px; font: 17px/1 " + TEXT + "; color: " + C.secondary + ";",

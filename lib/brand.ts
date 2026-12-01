@@ -28,14 +28,14 @@ export const logos: LogoAsset[] = [
   {
     name: "Lockup",
     file: "sternbild-lockup.svg",
-    use: "The logo beside the name in Sternbild Display Bold, for mastheads and footers.",
+    use: "The logo beside the name in Sternbild Display, for mastheads and footers.",
     wide: true,
     downloads: [svg("sternbild-lockup.svg")],
   },
   {
     name: "Wordmark",
     file: "sternbild-wordmark.svg",
-    use: "The name alone in Sternbild Display Bold, set as the title under the logo.",
+    use: "The name alone in Sternbild Display, set as the title under the logo.",
     wide: true,
     downloads: [svg("sternbild-wordmark.svg")],
   },
@@ -63,36 +63,45 @@ export const displayFaces: Typeface[] = [
     style: "Regular",
     face: "as-face-sternbild",
     sample: "STERNBILD",
-    use: "Sets the names of Sternbild, its applications and its projects, always in capitals and always tracked.",
+    use: "Sets the Sternbild lockup and title wordmark, and the names of Sternbild and its research projects, always in capitals and always tracked.",
     downloads: [{ kind: "Font", files: [{ label: "OTF", file: "fonts/SternbildDisplay-Regular.otf" }, { label: "WOFF2", file: "fonts/SternbildDisplay-Regular.woff2" }] }],
     licence: "Sternbild's own typeface, with original outlines drawn in 2026.",
   },
   {
-    family: "Sternbild Display",
-    style: "Bold",
-    face: "as-face-sternbild-bold",
-    sample: "STERNBILD",
-    use: "Sets the Sternbild lockup and the title wordmark.",
-    downloads: [{ kind: "Font", files: [{ label: "OTF", file: "fonts/SternbildDisplay-Bold.otf" }, { label: "WOFF2", file: "fonts/SternbildDisplay-Bold.woff2" }] }],
-    licence: "Sternbild's own typeface, with original outlines drawn in 2026.",
-  },
-  {
-    family: "Caliper Display",
-    style: "Regular, the Meridian design",
-    face: "as-face-caliper",
-    sample: "CALIPER",
-    use: "Caliper's own typeface. It sets the Caliper name, in capitals and with its own spacing.",
+    family: "Atlas Display",
+    style: "Regular, the Concord design",
+    face: "as-face-atlas",
+    sample: "ATLAS",
+    use: "Atlas's own typeface. It sets the Atlas name, in capitals and with its joined wordmark ligature.",
     downloads: [
       {
         kind: "Font",
         files: [
-          { label: "OTF", file: "fonts/CaliperDisplay-Regular.otf" },
-          { label: "WOFF2", file: "fonts/CaliperDisplay-Regular.woff2" },
-          { label: "Copyright", file: "fonts/COPYRIGHT-caliperdisplay.txt" },
+          { label: "OTF", file: "fonts/AtlasDisplay-Regular.otf" },
+          { label: "WOFF2", file: "fonts/AtlasDisplay-Regular.woff2" },
+          { label: "Copyright", file: "fonts/COPYRIGHT-atlasdisplay.txt" },
         ],
       },
     ],
-    licence: "Drawn by Sternbild for Caliper in 2026.",
+    licence: "Drawn by Sternbild for Atlas in 2026.",
+  },
+  {
+    family: "Alidade Display",
+    style: "Regular, the Fiducial design",
+    face: "as-face-alidade",
+    sample: "ALIDADE",
+    use: "Alidade's own typeface. It sets the Alidade name, in capitals and with its own spacing.",
+    downloads: [
+      {
+        kind: "Font",
+        files: [
+          { label: "OTF", file: "fonts/AlidadeDisplay-Regular.otf" },
+          { label: "WOFF2", file: "fonts/AlidadeDisplay-Regular.woff2" },
+          { label: "Copyright", file: "fonts/COPYRIGHT-alidadedisplay.txt" },
+        ],
+      },
+    ],
+    licence: "Drawn by Sternbild for Alidade in 2026.",
   },
   {
     family: "Astrolabe Display",
@@ -111,6 +120,42 @@ export const displayFaces: Typeface[] = [
       },
     ],
     licence: "Drawn by Sternbild for Astrolabe in 2026.",
+  },
+  {
+    family: "Compass Display",
+    style: "Regular, the Cardinal design",
+    face: "as-face-compass",
+    sample: "COMPASS",
+    use: "Compass's own typeface. It sets the Compass name, in capitals and with its own spacing.",
+    downloads: [
+      {
+        kind: "Font",
+        files: [
+          { label: "OTF", file: "fonts/CompassDisplay-Regular.otf" },
+          { label: "WOFF2", file: "fonts/CompassDisplay-Regular.woff2" },
+          { label: "Copyright", file: "fonts/COPYRIGHT-compassdisplay.txt" },
+        ],
+      },
+    ],
+    licence: "Drawn by Sternbild for Compass in 2026.",
+  },
+  {
+    family: "Caliper Display",
+    style: "Regular, the Meridian design",
+    face: "as-face-caliper",
+    sample: "CALIPER",
+    use: "Caliper's own typeface. It sets the Caliper name, in capitals and with its own spacing.",
+    downloads: [
+      {
+        kind: "Font",
+        files: [
+          { label: "OTF", file: "fonts/CaliperDisplay-Regular.otf" },
+          { label: "WOFF2", file: "fonts/CaliperDisplay-Regular.woff2" },
+          { label: "Copyright", file: "fonts/COPYRIGHT-caliperdisplay.txt" },
+        ],
+      },
+    ],
+    licence: "Drawn by Sternbild for Caliper in 2026.",
   },
 ];
 

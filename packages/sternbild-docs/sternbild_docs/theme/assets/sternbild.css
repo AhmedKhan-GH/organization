@@ -1,8 +1,11 @@
 /* Sternbild documentation theme: shared palette, three typefaces, hairline rules, and small radii.
    Sternbild Display applies only to the site wordmark; headings and body text use IBM Plex Sans Condensed. */
 @font-face { font-family: "Sternbild Display"; src: url("fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Caliper Display"; src: url("fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Atlas Display"; src: url("fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alidade Display"; src: url("fonts/AlidadeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Astrolabe Display"; src: url("fonts/AstrolabeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Compass Display"; src: url("fonts/CompassDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caliper Display"; src: url("fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Plex Condensed"; src: url("fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Source Code Pro"; src: url("fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
 
@@ -88,7 +91,7 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 .md-header__button.md-logo { margin: 0; padding: 0; }
 .md-header__button.md-logo img, .md-header__button.md-logo svg { height: 32px; width: 32px; }
 .md-header__title, [dir=ltr] .md-header__title { height: 60px; margin: 0 0 0 10px; font-family: var(--text); font-size: .8rem; line-height: 60px; letter-spacing: .18em; text-transform: uppercase; }
-.md-header__title .md-header__topic:first-child { box-sizing: border-box; height: 60px; padding-top: 2px; font-family: var(--sb-name-font); font-size: 20px; letter-spacing: var(--sb-name-tracking); font-kerning: normal; font-feature-settings: "kern" 1; font-synthesis: none; }
+.md-header__title .md-header__topic:first-child { box-sizing: border-box; height: 60px; padding-top: 2px; font-family: var(--sb-name-font); font-size: 20px; letter-spacing: var(--sb-name-tracking); font-kerning: normal; font-variant-ligatures: common-ligatures; font-feature-settings: "liga" 1, "kern" 1; font-synthesis: none; }
 .md-header__title .md-header__topic + .md-header__topic, .md-header__topic[data-md-component="header-topic"] { font-family: var(--text); }
 @media (max-width: 76.1875em) {
   .md-header__inner { padding: 0 8px 0 16px; }
