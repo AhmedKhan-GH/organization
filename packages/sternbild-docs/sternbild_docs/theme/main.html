@@ -6,8 +6,8 @@
   {% if config.extra.sternbild and config.extra.sternbild.accent %}
     <style>:root { --sb-accent: {{ config.extra.sternbild.accent }}; --sb-accent-hover: {{ config.extra.sternbild.accent_hover }}; }</style>
   {% endif %}
-  {% if config.extra.sternbild and config.extra.sternbild.product_font == "caliper" %}
-    <style>:root { --sb-name-font: "Caliper Display", var(--display); --sb-name-tracking: 0; }</style>
+  {% if config.extra.sternbild and config.extra.sternbild.product_font_family %}
+    <style>:root { --sb-name-font: "{{ config.extra.sternbild.product_font_family }}", var(--display); --sb-name-tracking: 0; }</style>
   {% endif %}
   {% if config.extra.sternbild and config.extra.sternbild.candidates and page.meta and page.meta.candidates_filter %}
     <link rel="stylesheet" href="{{ 'assets/candidates.css' | url }}">

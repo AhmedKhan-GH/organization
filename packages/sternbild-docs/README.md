@@ -44,7 +44,7 @@ plugins:
 | `coverage` | string or boolean | `null` | Adds optional coverage ledger sections to feature pages. Pass `true` for `<roadmap>/coverage` or pass a folder path. |
 | `contents` | boolean | `true` | Replaces `<!-- docs-tree -->` in `docs/contents.md` with a navigation tree. |
 | `repo_url` | string | `null` | Sets the repository base URL for design document and issue links. Falls back to `repo_url` in `mkdocs.yml`. |
-| `product_font` | string | `null` | Names the display face of the product name in the header. The value `caliper` shows the name in Caliper Display with no letter spacing. Without a value, the name uses Sternbild Display with the house letter spacing. |
+| `product_font` | string | `null` | Names the display face of the product name in the header. The values `caliper` and `astrolabe` show the name in Caliper Display or Astrolabe Display with no letter spacing. Without a value, the name uses Sternbild Display with the house letter spacing. |
 
 ## Header Bar
 
@@ -69,7 +69,7 @@ Canonical brand files stay in `sternbild_docs/assets/brand/`. The plugin exposes
 | Source Path in Package | Built Site Path | Contents |
 |---|---|---|
 | `assets/brand/*.svg` | `assets/brand/<filename>` | The logo, the seal, the lockup, the wordmark, the application Minerals marks, the research marks and the placeholder hexagon. |
-| `assets/brand/fonts/*` | `assets/fonts/<filename>` | `SternbildDisplay-Regular.otf`, `SternbildDisplay-Regular.woff2`, `SternbildDisplay-Bold.otf`, `SternbildDisplay-Bold.woff2`, `CaliperDisplay-Regular.otf` and `CaliperDisplay-Regular.woff2` with their copyright notice, `IBMPlexSansCondensed-Regular.ttf`, `SourceCodePro-Regular.ttf`, and OFL license texts. |
+| `assets/brand/fonts/*` | `assets/fonts/<filename>` | `SternbildDisplay-Regular.otf`, `SternbildDisplay-Regular.woff2`, `SternbildDisplay-Bold.otf`, `SternbildDisplay-Bold.woff2`, `CaliperDisplay-Regular.otf` and `CaliperDisplay-Regular.woff2` with their copyright notice, `AstrolabeDisplay-Regular.otf` and `AstrolabeDisplay-Regular.woff2` with their copyright notice, `IBMPlexSansCondensed-Regular.ttf`, `SourceCodePro-Regular.ttf`, and OFL license texts. |
 
 ## Command Line Interface
 

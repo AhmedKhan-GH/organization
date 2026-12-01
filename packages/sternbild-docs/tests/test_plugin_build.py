@@ -393,8 +393,30 @@ def test_product_font_caliper_sets_name_face_and_default_uses_sternbild(tmp_path
     index_html = (site_dir / "index.html").read_text(encoding="utf-8")
     assert '--sb-name-font: "Caliper Display", var(--display); --sb-name-tracking: 0;' in index_html
     assert (site_dir / "assets" / "fonts" / "CaliperDisplay-Regular.woff2").is_file()
+    assert (site_dir / "assets" / "fonts" / "COPYRIGHT-caliperdisplay.txt").is_file()
     css = (site_dir / "assets" / "sternbild.css").read_text(encoding="utf-8")
     assert "--sb-name-font: var(--display);" in css
+    assert 'font-feature-settings: "kern" 1;' in css
+
+
+def test_product_font_astrolabe_sets_name_face(tmp_path: Path):
+    site_dir = _write_sample_site(
+        tmp_path,
+        plugin_block=(
+            "  - sternbild:\n"
+            "      roadmap: roadmap/\n"
+            "      product_font: astrolabe\n"
+        ),
+    )
+    result = _run_mkdocs_strict(tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    index_html = (site_dir / "index.html").read_text(encoding="utf-8")
+    assert '--sb-name-font: "Astrolabe Display", var(--display); --sb-name-tracking: 0;' in index_html
+    assert (site_dir / "assets" / "fonts" / "AstrolabeDisplay-Regular.woff2").is_file()
+    assert (site_dir / "assets" / "fonts" / "AstrolabeDisplay-Regular.otf").is_file()
+    assert (site_dir / "assets" / "fonts" / "COPYRIGHT-astrolabedisplay.txt").is_file()
+    css = (site_dir / "assets" / "sternbild.css").read_text(encoding="utf-8")
+    assert 'font-family: "Astrolabe Display";' in css
 
 
 def test_product_font_is_absent_by_default(tmp_path: Path):
@@ -403,3 +425,18 @@ def test_product_font_is_absent_by_default(tmp_path: Path):
     assert result.returncode == 0, result.stdout + result.stderr
     index_html = (site_dir / "index.html").read_text(encoding="utf-8")
     assert "--sb-name-tracking: 0;" not in index_html
+
+
+def test_product_font_rejects_unknown_value(tmp_path: Path):
+    _write_sample_site(
+        tmp_path,
+        plugin_block=(
+            "  - sternbild:\n"
+            "      roadmap: roadmap/\n"
+            "      product_font: unknown\n"
+        ),
+    )
+    result = _run_mkdocs_strict(tmp_path)
+    assert result.returncode != 0
+    combined = result.stdout + result.stderr
+    assert "product_font" in combined or "Expected one of" in combined

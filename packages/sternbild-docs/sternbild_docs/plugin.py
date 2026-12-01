@@ -52,6 +52,12 @@ ACCENT_PRESETS: dict[str, tuple[str, str]] = {
     "amethyst": ("#b391d2", "#dab6fc"),
 }
 
+# Application wordmark display faces: (CSS font-family name, WOFF2 file in assets/brand/fonts/).
+PRODUCT_FONTS: dict[str, tuple[str, str]] = {
+    "caliper": ("Caliper Display", "CaliperDisplay-Regular.woff2"),
+    "astrolabe": ("Astrolabe Display", "AstrolabeDisplay-Regular.woff2"),
+}
+
 _PRESET_BY_HEX: dict[str, str] = {
     primary.lower(): hover for primary, hover in ACCENT_PRESETS.values()
 }
@@ -107,7 +113,7 @@ class SternbildPluginConfig(base.Config):
     coverage = c.Optional(c.Type((str, bool)))
     contents = c.Type(bool, default=True)
     repo_url = c.Optional(c.Type(str))
-    product_font = c.Optional(c.Choice(("caliper",)))
+    product_font = c.Optional(c.Choice(tuple(PRODUCT_FONTS)))
 
 
 class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
@@ -238,6 +244,7 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
         sb_extra["candidates"] = bool(self._candidates_dir)
         if self.config.product_font:
             sb_extra["product_font"] = self.config.product_font
+            sb_extra["product_font_family"] = PRODUCT_FONTS[self.config.product_font][0]
         if accent_pair is not None:
             sb_extra["accent"] = accent_pair[0]
             sb_extra["accent_hover"] = accent_pair[1]
