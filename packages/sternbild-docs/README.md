@@ -44,10 +44,15 @@ plugins:
 | `coverage` | string or boolean | `null` | Adds optional coverage ledger sections to feature pages. Pass `true` for `<roadmap>/coverage` or pass a folder path. |
 | `contents` | boolean | `true` | Replaces `<!-- docs-tree -->` in `docs/contents.md` with a navigation tree. |
 | `repo_url` | string | `null` | Sets the repository base URL for design document and issue links. Falls back to `repo_url` in `mkdocs.yml`. |
+| `product_font` | string | `null` | Names the display face of the product name in the header. The value `caliper` shows the name in Caliper Display with no letter spacing. Without a value, the name uses Sternbild Display with the house letter spacing. |
 
 ## Header Bar
 
 The theme puts the shared Sternbild header bar above Material's header. The bar is the Web Component `<sternbild-bar variant="product">`, and the organization site serves its script at `https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js`. Thus a change to the bar in the organization repository updates every Sternbild site, and the theme needs no release for it. The link inside the tag is the fallback for a page without JavaScript. The bar scrolls away with the page, and Material's header stays sticky.
+
+## Product Header
+
+Material's header follows the metrics of the shared product header on the Sternbild product sites. It is full width and 60 px tall with a 1 px rule and 32 px side padding. The product mark is 32 px square, and the product name shows in capitals at 20 px. Search and the phone menu keep Material's own behavior. The option `product_font` sets the face of the name, as the `font` attribute does for `<sternbild-product-header>` on the product sites.
 
 ## Page Headings
 

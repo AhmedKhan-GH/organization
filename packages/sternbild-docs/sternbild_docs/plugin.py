@@ -107,6 +107,7 @@ class SternbildPluginConfig(base.Config):
     coverage = c.Optional(c.Type((str, bool)))
     contents = c.Type(bool, default=True)
     repo_url = c.Optional(c.Type(str))
+    product_font = c.Optional(c.Choice(("caliper",)))
 
 
 class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
@@ -235,6 +236,8 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
         extra = config.extra
         sb_extra = dict(extra.get("sternbild") or {})
         sb_extra["candidates"] = bool(self._candidates_dir)
+        if self.config.product_font:
+            sb_extra["product_font"] = self.config.product_font
         if accent_pair is not None:
             sb_extra["accent"] = accent_pair[0]
             sb_extra["accent_hover"] = accent_pair[1]

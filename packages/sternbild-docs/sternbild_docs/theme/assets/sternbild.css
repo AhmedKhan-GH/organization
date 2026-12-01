@@ -1,6 +1,7 @@
 /* Sternbild documentation theme: shared palette, three typefaces, hairline rules, and small radii.
    Sternbild Display applies only to the site wordmark; headings and body text use IBM Plex Sans Condensed. */
 @font-face { font-family: "Sternbild Display"; src: url("fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caliper Display"; src: url("fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Plex Condensed"; src: url("fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Source Code Pro"; src: url("fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
 
@@ -75,13 +76,23 @@
 
 body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 
-/* Header: the mark and the site wordmark on the deep ground, ruled underneath.
-   Sternbild Display applies only to the site wordmark; the current page title uses the text face. */
-.md-header { background: var(--deep); border-bottom: 1px solid var(--rule-faint); box-shadow: none; }
-.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.85rem; width: auto; }
-.md-header__title { font-family: var(--text); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
-.md-header__title .md-header__topic:first-child { font-family: var(--display); }
+/* Header: the metrics of the product header on the Sternbild product sites. It is full width and 60 px tall with a 1 px
+   rule, with 32 px side padding, a 32 px mark and the product name in capitals at 20 px. Sternbild Display applies only
+   to the product name, which uses the product's own face when the plugin option product_font names one. The current
+   page title, which replaces the name when the page scrolls, uses the text face. Search and the phone menu keep
+   Material's own behavior. */
+:root { --sb-name-font: var(--display); --sb-name-tracking: .22em; }
+.md-header { background: var(--ground); border-bottom: 1px solid var(--rule-faint); box-shadow: none; }
+.md-header .md-header__inner.md-grid { box-sizing: border-box; max-width: none; margin: 0; height: 60px; padding: 0 32px; }
+.md-header__button.md-logo { margin: 0; padding: 0; }
+.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 32px; width: 32px; }
+.md-header__title { height: 60px; margin: 0 0 0 10px; font-family: var(--text); font-size: .8rem; line-height: 60px; letter-spacing: .18em; text-transform: uppercase; }
+.md-header__title .md-header__topic:first-child { box-sizing: border-box; height: 60px; padding-top: 2px; font-family: var(--sb-name-font); font-size: 20px; letter-spacing: var(--sb-name-tracking); font-kerning: normal; font-synthesis: none; }
 .md-header__title .md-header__topic + .md-header__topic, .md-header__topic[data-md-component="header-topic"] { font-family: var(--text); }
+@media (max-width: 76.1875em) {
+  .md-header__inner { padding: 0 8px 0 16px; }
+  .md-header__title { margin-left: 8px; }
+}
 .md-tabs { background: var(--deep); border-bottom: 1px solid var(--rule-faint); }
 
 /* Search: a plate with a hairline, small radius. */
@@ -163,7 +174,7 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 /* Page headings under the H1 (partials/sb-toc.html), drawn as a tree with chevrons. It is the markup classes of Material's
    nav-item macro, and every rule here is scoped to .sb-toc, so the header and the sidebar keep Material's own look. A chevron
    opens or closes the H3 headings of an H2 in place, at every width. The right-hand sidebar is gone, so the grid is wider. */
-:root { --sb-header: calc(3.05rem + 1px); } /* header height, for the scroll margin of a heading */
+:root { --sb-header: 61px; } /* header height, for the scroll margin of a heading */
 .md-grid { max-width: 70rem; }
 .md-main__inner:has(.sb-toc) { margin-top: 3rem; } /* pages without the list keep Material's margin, as the roadmap graph does */
 .md-typeset :is(h2, h3, h4), .md-typeset :target { scroll-margin-top: calc(var(--sb-header) + 2rem); }
