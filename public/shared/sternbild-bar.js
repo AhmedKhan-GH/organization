@@ -9,7 +9,7 @@
  *   main     The organization site's header: 64 px tall, with Apps, Research, Assets, Newsletter and Join Org. At
  *            649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
  *   product  The bar above a product site's own header, with Learn More and Join Org. It is 52 px tall with a 1 px
- *            rule. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
+ *            rule, and its 32 px sides line up with the shared product header. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
  *            and the buttons share a second row.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
@@ -63,7 +63,8 @@
   var PRODUCT = [
     ":host { --bar-h: 52px; }",
     "header { background: " + C.deep + "; border-bottom: 1px solid " + C.rule + "; }",
-    ".row { height: var(--bar-h); padding: 0 48px; }",
+    // 32 px matches the shared product header below it, so the lockup sits over the product icon.
+    ".row { height: var(--bar-h); padding: 0 32px; }",
     ".brand { display: inline-flex; }",
     ".brand img { height: 29px; flex: none; }",
     ".cta { margin-left: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 14px;",
