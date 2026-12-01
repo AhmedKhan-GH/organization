@@ -31,8 +31,9 @@ function Entry({ project, size, kicker }: { project: Project; size: string; kick
 
 /** The entry, as a link to the project's own site when it has one; the whole entry is the link. */
 function Linked({ project, size, kicker }: { project: Project; size: string; kicker?: string }) {
-  return project.href ? (
-    <a className="card" href={project.href}>
+  const target = project.link ?? project.href;
+  return target ? (
+    <a className="card" href={target}>
       <Entry project={project} size={size} kicker={kicker} />
     </a>
   ) : (

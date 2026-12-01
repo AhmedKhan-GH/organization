@@ -16,7 +16,7 @@ export function Footer() {
               <span className="col-h">Apps</span>
               {applications.map(key => {
                 const project = projects[key];
-                return <a key={key} href={project.href}>{project.name}</a>;
+                return <a key={key} href={project.link ?? project.href}>{project.name}</a>;
               })}
             </div>
             <div>

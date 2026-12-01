@@ -15,6 +15,8 @@ export type Project = {
   description: string;
   /** The project's own site: the applications' product sites and the research projects' blogs. */
   href?: string;
+  /** Where the project's links go for now: its GitHub Pages site, until its own domain points there. */
+  link?: string;
   /** The project's own display face for its name, for a project that has one. Other names use Sternbild Display. */
   font?: ProductFont;
 };
@@ -26,6 +28,7 @@ const all = {
     mark: "atlas-icon-minerals.svg?v=20261129",
     description: "The central knowledge base for the organization, exhaustively exploring a broad range of curated subjects and resources.",
     href: "https://atlasknowledge.io/",
+    link: "https://ahmedkhan-gh.github.io/atlas/",
   },
   alidade: {
     name: "Alidade",
@@ -33,6 +36,7 @@ const all = {
     mark: "alidade-icon-minerals.svg?v=20261129",
     description: "Learn any subject, at any depth. Lessons adapt to your understanding in real time.",
     href: "https://alidadelearning.io/",
+    link: "https://ahmedkhan-gh.github.io/alidade/",
   },
   astrolabe: {
     name: "Astrolabe",
@@ -40,6 +44,7 @@ const all = {
     mark: "astrolabe-icon-minerals.svg?v=20261129",
     description: "One app for specialized work. Move between your tools, with agents where you choose.",
     href: "https://astrolabeapp.ai/",
+    link: "https://ahmedkhan-gh.github.io/astrolabe/",
     font: "astrolabe",
   },
   compass: {
@@ -48,6 +53,7 @@ const all = {
     mark: "compass-icon-minerals.svg?v=20261129",
     description: "Practice technical skills from the absolute basics. Understand first, then accelerate.",
     href: "https://compasspractice.io/",
+    link: "https://ahmedkhan-gh.github.io/compass/",
   },
   caliper: {
     name: "Caliper",
@@ -55,6 +61,7 @@ const all = {
     mark: "caliper-icon-minerals.svg?v=20261129",
     description: "A native app for interpretability. Observe models directly from the GPU in real time.",
     href: "https://caliperapp.ai/",
+    link: "https://ahmedkhan-gh.github.io/caliper/",
     font: "caliper",
   },
   alioth: {
