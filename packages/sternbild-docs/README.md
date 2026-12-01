@@ -51,8 +51,8 @@ Canonical brand files stay in `sternbild_docs/assets/brand/`. The plugin exposes
 
 | Source Path in Package | Built Site Path | Contents |
 |---|---|---|
-| `assets/brand/*.svg` | `assets/brand/<filename>` | Product Minerals icons and `sternbild-seal.svg`. |
-| `assets/brand/fonts/*` | `assets/fonts/<filename>` | `SternbildDisplay-Regular.otf`, `SternbildDisplay-Regular.woff2`, `CaliperDisplay-Regular.otf` and `CaliperDisplay-Regular.woff2` with their copyright notice, `IBMPlexSansCondensed-Regular.ttf`, `SourceCodePro-Regular.ttf`, and OFL license texts. |
+| `assets/brand/*.svg` | `assets/brand/<filename>` | The logo, the seal, the lockup, the wordmark, the application Minerals marks, the research marks and the placeholder hexagon. |
+| `assets/brand/fonts/*` | `assets/fonts/<filename>` | `SternbildDisplay-Regular.otf`, `SternbildDisplay-Regular.woff2`, `SternbildDisplay-Bold.otf`, `SternbildDisplay-Bold.woff2`, `CaliperDisplay-Regular.otf` and `CaliperDisplay-Regular.woff2` with their copyright notice, `IBMPlexSansCondensed-Regular.ttf`, `SourceCodePro-Regular.ttf`, and OFL license texts. |
 
 ## Command Line Interface
 
