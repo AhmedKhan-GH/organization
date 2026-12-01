@@ -64,6 +64,12 @@ int main() {
   check(starts_with_bytes(copied_fonts / "SourceCodePro-Regular.ttf", "\x00\x01\x00\x00", 4), "copied mono font");
   check(starts_with_bytes(copied_fonts / "SternbildDisplay-Regular.otf", "OTTO", 4), "copied display OTF");
   check(starts_with_bytes(copied_fonts / "SternbildDisplay-Regular.woff2", "wOF2", 4), "copied display WOFF2");
+  check(starts_with_bytes(copied_fonts / "CaliperDisplay-Regular.otf", "OTTO", 4), "copied Caliper Display OTF");
+  check(starts_with_bytes(copied_fonts / "CaliperDisplay-Regular.woff2", "wOF2", 4), "copied Caliper Display WOFF2");
+  check(std::filesystem::is_regular_file(copied_fonts / "COPYRIGHT-caliperdisplay.txt"), "copied Caliper Display copyright");
+  check(starts_with_bytes(copied_fonts / "AstrolabeDisplay-Regular.otf", "OTTO", 4), "copied Astrolabe Display OTF");
+  check(starts_with_bytes(copied_fonts / "AstrolabeDisplay-Regular.woff2", "wOF2", 4), "copied Astrolabe Display WOFF2");
+  check(std::filesystem::is_regular_file(copied_fonts / "COPYRIGHT-astrolabedisplay.txt"), "copied Astrolabe Display copyright");
   check(std::filesystem::is_regular_file(copied_fonts / "OFL-ibmplexsanscondensed.txt"), "copied UI OFL");
   check(std::filesystem::is_regular_file(copied_fonts / "OFL-sourcecodepro.txt"), "copied mono OFL");
   check(std::filesystem::is_regular_file(copied_icons / "sternbild-seal.svg"), "copied seal SVG");

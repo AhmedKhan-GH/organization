@@ -23,6 +23,24 @@ pub mod fonts {
     pub const DISPLAY_WOFF2: &[u8] = include_bytes!(
         "../../sternbild-docs/sternbild_docs/assets/brand/fonts/SternbildDisplay-Regular.woff2"
     );
+    pub const CALIPER_DISPLAY_OTF: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CaliperDisplay-Regular.otf"
+    );
+    pub const CALIPER_DISPLAY_WOFF2: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/CaliperDisplay-Regular.woff2"
+    );
+    pub const CALIPER_DISPLAY_COPYRIGHT: &str = include_str!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-caliperdisplay.txt"
+    );
+    pub const ASTROLABE_DISPLAY_OTF: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/AstrolabeDisplay-Regular.otf"
+    );
+    pub const ASTROLABE_DISPLAY_WOFF2: &[u8] = include_bytes!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/AstrolabeDisplay-Regular.woff2"
+    );
+    pub const ASTROLABE_DISPLAY_COPYRIGHT: &str = include_str!(
+        "../../sternbild-docs/sternbild_docs/assets/brand/fonts/COPYRIGHT-astrolabedisplay.txt"
+    );
 }
 
 /// Canonical Sternbild seal and Minerals application icons.
@@ -199,6 +217,30 @@ pub mod icons {
                 _ => None,
             }
         }
+
+        pub const fn wordmark_otf(self) -> Option<&'static [u8]> {
+            match self {
+                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_OTF),
+                App::Astrolabe => Some(crate::fonts::ASTROLABE_DISPLAY_OTF),
+                _ => None,
+            }
+        }
+
+        pub const fn wordmark_woff2(self) -> Option<&'static [u8]> {
+            match self {
+                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_WOFF2),
+                App::Astrolabe => Some(crate::fonts::ASTROLABE_DISPLAY_WOFF2),
+                _ => None,
+            }
+        }
+
+        pub const fn wordmark_copyright(self) -> Option<&'static str> {
+            match self {
+                App::Caliper => Some(crate::fonts::CALIPER_DISPLAY_COPYRIGHT),
+                App::Astrolabe => Some(crate::fonts::ASTROLABE_DISPLAY_COPYRIGHT),
+                _ => None,
+            }
+        }
     }
 }
 
@@ -308,8 +350,34 @@ mod tests {
         assert!(fonts::MONO_TTF.starts_with(b"\x00\x01\x00\x00"));
         assert!(fonts::DISPLAY_OTF.starts_with(b"OTTO"));
         assert!(fonts::DISPLAY_WOFF2.starts_with(b"wOF2"));
+        assert!(fonts::CALIPER_DISPLAY_OTF.starts_with(b"OTTO"));
+        assert!(fonts::CALIPER_DISPLAY_WOFF2.starts_with(b"wOF2"));
+        assert!(fonts::CALIPER_DISPLAY_COPYRIGHT.contains("Caliper Display"));
+        assert!(fonts::CALIPER_DISPLAY_COPYRIGHT.contains("Copyright 2026 Sternbild."));
+        assert!(fonts::ASTROLABE_DISPLAY_OTF.starts_with(b"OTTO"));
+        assert!(fonts::ASTROLABE_DISPLAY_WOFF2.starts_with(b"wOF2"));
+        assert!(fonts::ASTROLABE_DISPLAY_COPYRIGHT.contains("Astrolabe Display"));
+        assert!(fonts::ASTROLABE_DISPLAY_COPYRIGHT.contains("Copyright 2026 Sternbild."));
         assert!(fonts::UI_LICENSE.contains("SIL OPEN FONT LICENSE"));
         assert!(fonts::MONO_LICENSE.contains("SIL OPEN FONT LICENSE"));
+
+        assert_eq!(icons::App::Caliper.wordmark_otf(), Some(fonts::CALIPER_DISPLAY_OTF));
+        assert_eq!(icons::App::Caliper.wordmark_woff2(), Some(fonts::CALIPER_DISPLAY_WOFF2));
+        assert_eq!(
+            icons::App::Caliper.wordmark_copyright(),
+            Some(fonts::CALIPER_DISPLAY_COPYRIGHT)
+        );
+        assert_eq!(icons::App::Astrolabe.wordmark_otf(), Some(fonts::ASTROLABE_DISPLAY_OTF));
+        assert_eq!(icons::App::Astrolabe.wordmark_woff2(), Some(fonts::ASTROLABE_DISPLAY_WOFF2));
+        assert_eq!(
+            icons::App::Astrolabe.wordmark_copyright(),
+            Some(fonts::ASTROLABE_DISPLAY_COPYRIGHT)
+        );
+        for app in [icons::App::Alidade, icons::App::Atlas, icons::App::Compass] {
+            assert!(app.wordmark_otf().is_none(), "{}", app.name());
+            assert!(app.wordmark_woff2().is_none(), "{}", app.name());
+            assert!(app.wordmark_copyright().is_none(), "{}", app.name());
+        }
     }
 
     #[test]

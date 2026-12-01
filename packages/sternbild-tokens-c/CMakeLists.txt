@@ -25,6 +25,10 @@ if(NOT TARGET sternbild::tokens)
   set(_sb_font_mono_license "${_sb_fonts_dir}/OFL-sourcecodepro.txt")
   set(_sb_font_display_otf "${_sb_fonts_dir}/SternbildDisplay-Regular.otf")
   set(_sb_font_display_woff2 "${_sb_fonts_dir}/SternbildDisplay-Regular.woff2")
+  set(_sb_wordmark_fonts
+    "caliper:CaliperDisplay-Regular:COPYRIGHT-caliperdisplay.txt"
+    "astrolabe:AstrolabeDisplay-Regular:COPYRIGHT-astrolabedisplay.txt"
+  )
   set(_sb_font_files
     "${_sb_font_ui}"
     "${_sb_font_ui_license}"
@@ -33,6 +37,27 @@ if(NOT TARGET sternbild::tokens)
     "${_sb_font_display_otf}"
     "${_sb_font_display_woff2}"
   )
+
+  foreach(_sb_wordmark IN LISTS _sb_wordmark_fonts)
+    string(REPLACE ":" ";" _sb_parts "${_sb_wordmark}")
+    list(GET _sb_parts 0 _sb_wf_app)
+    list(GET _sb_parts 1 _sb_wf_stem)
+    list(GET _sb_parts 2 _sb_wf_copy)
+    string(TOUPPER "${_sb_wf_app}" _sb_wf_upper)
+    set(_sb_wf_otf "${_sb_fonts_dir}/${_sb_wf_stem}.otf")
+    set(_sb_wf_woff2 "${_sb_fonts_dir}/${_sb_wf_stem}.woff2")
+    set(_sb_wf_copyright "${_sb_fonts_dir}/${_sb_wf_copy}")
+    list(APPEND _sb_font_files
+      "${_sb_wf_otf}"
+      "${_sb_wf_woff2}"
+      "${_sb_wf_copyright}"
+    )
+    set_target_properties(sternbild_tokens PROPERTIES
+      "STERNBILD_FONT_${_sb_wf_upper}_OTF" "${_sb_wf_otf}"
+      "STERNBILD_FONT_${_sb_wf_upper}_WOFF2" "${_sb_wf_woff2}"
+      "STERNBILD_FONT_${_sb_wf_upper}_COPYRIGHT" "${_sb_wf_copyright}"
+    )
+  endforeach()
 
   foreach(_sb_file IN LISTS _sb_font_files)
     if(NOT EXISTS "${_sb_file}")
@@ -102,6 +127,16 @@ if(NOT TARGET sternbild::tokens)
   unset(_sb_font_mono_license)
   unset(_sb_font_display_otf)
   unset(_sb_font_display_woff2)
+  unset(_sb_wordmark_fonts)
+  unset(_sb_wordmark)
+  unset(_sb_parts)
+  unset(_sb_wf_app)
+  unset(_sb_wf_stem)
+  unset(_sb_wf_copy)
+  unset(_sb_wf_upper)
+  unset(_sb_wf_otf)
+  unset(_sb_wf_woff2)
+  unset(_sb_wf_copyright)
   unset(_sb_font_files)
   unset(_sb_seal_svg)
   unset(_sb_apps)

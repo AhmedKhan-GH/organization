@@ -27,7 +27,7 @@ static void check_file_magic(const char* path, const unsigned char* magic, size_
   check_cond(memcmp(buf, magic, len) == 0, path);
 }
 
-static void check_svg(const char* path) {
+static void check_text_contains(const char* path, const char* needle) {
   FILE* fp = fopen(path, "rb");
   check_cond(fp != NULL, path);
   char buf[512];
@@ -35,7 +35,11 @@ static void check_svg(const char* path) {
   fclose(fp);
   check_cond(got > 0, path);
   buf[got] = '\0';
-  check_cond(strstr(buf, "<svg") != NULL, path);
+  check_cond(strstr(buf, needle) != NULL, path);
+}
+
+static void check_svg(const char* path) {
+  check_text_contains(path, "<svg");
 }
 
 static void check_png(const char* path, uint32_t expected_size) {
@@ -104,6 +108,12 @@ int main(void) {
   check_file_magic(SB_TEST_FONT_MONO, ttf_magic, 4);
   check_file_magic(SB_TEST_FONT_DISPLAY_OTF, otf_magic, 4);
   check_file_magic(SB_TEST_FONT_DISPLAY_WOFF2, woff2_magic, 4);
+  check_file_magic(SB_TEST_FONT_CALIPER_OTF, otf_magic, 4);
+  check_file_magic(SB_TEST_FONT_CALIPER_WOFF2, woff2_magic, 4);
+  check_text_contains(SB_TEST_FONT_CALIPER_COPYRIGHT, "Caliper Display");
+  check_file_magic(SB_TEST_FONT_ASTROLABE_OTF, otf_magic, 4);
+  check_file_magic(SB_TEST_FONT_ASTROLABE_WOFF2, woff2_magic, 4);
+  check_text_contains(SB_TEST_FONT_ASTROLABE_COPYRIGHT, "Astrolabe Display");
 
   check_svg(SB_TEST_SEAL_SVG);
   check_svg(SB_TEST_ASTROLABE_SVG);
