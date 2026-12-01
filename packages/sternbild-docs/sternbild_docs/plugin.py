@@ -117,6 +117,8 @@ class SternbildPluginConfig(base.Config):
     contents = c.Type(bool, default=True)
     repo_url = c.Optional(c.Type(str))
     product_font = c.Optional(c.Choice(tuple(PRODUCT_FONTS)))
+    # "internal" marks a private site: the shared bar shows an Internal label instead of Learn More and Join Org.
+    audience = c.Choice(("public", "internal"), default="public")
 
 
 class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
@@ -251,6 +253,7 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
         if accent_pair is not None:
             sb_extra["accent"] = accent_pair[0]
             sb_extra["accent_hover"] = accent_pair[1]
+        sb_extra["audience"] = self.config.audience
         extra["sternbild"] = sb_extra
         return config
 

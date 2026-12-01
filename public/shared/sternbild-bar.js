@@ -13,6 +13,10 @@
  *            and the buttons share a second row.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
+ *
+ * Modifiers:
+ *   audience="internal"  For internal sites, such as private company tools. The product bar shows an "Internal" label
+ *                        in place of Learn More and Join Org, because internal readers are not invited to join.
  */
 (function () {
   var ORG = "https://ahmedkhan-gh.github.io/organization";
@@ -74,9 +78,13 @@
     ".cta:hover, .cta:focus-visible { background: rgba(232, 224, 208, .1); }",
     ".join { height: 30px; padding: 0 14px; }",
     ".cta + .join { margin-left: 10px; }",
+    ".tag { margin-left: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 14px;",
+    "  border: 1px solid " + C.rule + "; color: " + C.secondary + ";",
+    '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase;',
+    "  white-space: nowrap; user-select: none; }",
     "@media (max-width: 760px) {",
     "  .row { padding: 0 16px; }",
-    "  .cta, .join { padding: 0 12px; }",
+    "  .cta, .join, .tag { padding: 0 12px; }",
     "  .cta + .join { margin-left: 8px; }",
     "}",
     "@media (max-width: 460px) {",
@@ -112,6 +120,7 @@
     connectedCallback() {
       if (this.shadowRoot) return;
       var product = this.getAttribute("variant") === "product";
+      var internal = this.getAttribute("audience") === "internal";
       var root = this.attachShadow({ mode: "open" });
       var style = el("style");
       style.textContent = COMMON + "\n" + (product ? PRODUCT : MAIN);
@@ -121,7 +130,9 @@
       brand.appendChild(el("img", { src: LOCKUP, alt: "Sternbild", width: "161", height: "29" }));
       row.appendChild(brand);
 
-      if (product) {
+      if (product && internal) {
+        row.appendChild(el("span", { class: "tag" }, "Internal"));
+      } else if (product) {
         row.appendChild(el("a", { class: "cta", href: ORG + "/" }, "Learn More"));
         row.appendChild(disabled("Join Org", "join off"));
       } else {

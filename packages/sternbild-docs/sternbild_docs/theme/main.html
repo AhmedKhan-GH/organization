@@ -18,7 +18,7 @@
     there updates every Sternbild site. The link inside the tag is the fallback for a page without JavaScript. -#}
 {% block header %}
   <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
-  <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
+  <sternbild-bar variant="product"{% if config.extra.sternbild and config.extra.sternbild.audience == "internal" %} audience="internal"{% endif %}><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
   {{ super() }}
 {% endblock %}
 

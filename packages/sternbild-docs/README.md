@@ -48,7 +48,7 @@ plugins:
 
 ## Header Bar
 
-The theme puts the shared Sternbild header bar above Material's header. The bar is the Web Component `<sternbild-bar variant="product">`, and the organization site serves its script at `https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js`. Thus a change to the bar in the organization repository updates every Sternbild site, and the theme needs no release for it. The link inside the tag is the fallback for a page without JavaScript. The bar scrolls away with the page, and Material's header stays sticky.
+The theme puts the shared Sternbild header bar above Material's header. The bar is the Web Component `<sternbild-bar variant="product">`, and the organization site serves its script at `https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js`. Thus a change to the bar in the organization repository updates every Sternbild site, and the theme needs no release for it. The link inside the tag is the fallback for a page without JavaScript. The bar scrolls away with the page, and Material's header stays sticky. For a private site, set the plugin option `audience: internal`. The bar then shows an Internal label in place of Learn More and Join Org, because internal readers are not invited to join the organization.
 
 ## Product Header
 
