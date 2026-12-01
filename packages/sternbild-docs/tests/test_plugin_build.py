@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -158,10 +157,10 @@ def test_resolve_accent_presets_and_hex():
         resolve_accent("not-a-color")
 
 
-def test_default_features_leave_out_tabs_sections_prune_and_toc_tracking():
-    for feature in ("navigation.tabs", "navigation.sections", "navigation.prune", "navigation.tracking", "toc.follow"):
+def test_default_features_leave_out_toc_tracking():
+    for feature in ("navigation.tracking", "toc.follow"):
         assert feature not in DEFAULT_FEATURES
-    assert "navigation.indexes" in DEFAULT_FEATURES
+    assert "navigation.tabs" in DEFAULT_FEATURES
 
 
 def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
@@ -184,11 +183,10 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     assert "--sb-accent: #4a5bac;" in guide_html
     assert "--sb-accent-hover: #6b7fd6;" in guide_html
     assert "assets/brand/astrolabe-icon-minerals.svg" in guide_html
-    # The page headings under the H1 use the navigation tree format at every width: an H2 with H3 headings has a
-    # chevron that starts closed, and an H2 without H3 headings is a plain link. The old pinned bar, its panel and
-    # its script are gone, and the list is not Material's toc component.
-    toc = guide_html.split('<nav class="md-nav sb-tree sb-toc"', 1)[1].split("</nav>\n</nav>", 1)[0]
+    # The page headings under the H1 are a tree with chevrons: an H2 with H3 headings has a chevron that starts
+    # closed, and an H2 without H3 headings is a plain link. The list is not Material's toc component.
     assert guide_html.index('<nav class="md-nav sb-tree sb-toc"') > guide_html.index("</h1>")
+    toc = guide_html.split('<nav class="md-nav sb-tree sb-toc"', 1)[1].split("</nav>\n</nav>", 1)[0]
     assert '<a href="#storage-engine" class="md-nav__link">' in toc
     assert 'id="__toc_1">' in toc and 'for="__toc_1" id="__toc_1_label"' in toc
     assert '<a href="#segment-files" class="md-nav__link">' in toc
@@ -197,41 +195,11 @@ def test_mkdocs_strict_build_with_roadmap_icon_and_accent(tmp_path: Path):
     for old_part in ("sb-toc__bar", "sb-toc-inline", "sb-toc__panel", "assets/toc.js", 'data-md-component="toc"'):
         assert old_part not in guide_html
     assert "fonts.googleapis.com" not in guide_html
-    # Only the product name in the header title uses the display face
-    assert '<span class="sb-wordmark">Sample</span> Project' in guide_html
-    # The default features leave out tabs, sections and prune: the header has no section tabs, and the sidebar is one
-    # tree (partials/sb-tree.html) with no fixed group headings. An inactive section keeps its pages, and its chevron
-    # is a toggle for the section, not a link to its first page.
-    assert "md-tabs" not in guide_html
-    assert "md-nav__item--section" not in guide_html
-    assert "md-nav__item--pruned" not in guide_html
-    assert "md-nav--primary" not in guide_html
-    assert 'data-md-type="tree"' in guide_html
-    sidebar = guide_html.split('data-md-component="sidebar"', 1)[1].split('<div class="md-content"', 1)[0]
-    assert '<nav class="md-nav sb-tree"' in sidebar
-    assert 'href="../roadmap/core/"' in sidebar
-    assert 'for="__nav_3" id="__nav_3_label"' in sidebar
-    # The sections that hold the current page start open, and the others start closed.
-    assert not re.search(r'id="__nav_3"\s+checked', sidebar)
-    core_html = (site_dir / "roadmap" / "core" / "index.html").read_text(encoding="utf-8")
-    assert re.search(r'id="__nav_3"\s+checked', core_html)
 
-    # The contents marker becomes the site navigation, drawn by Material's nav macro like the sidebar. Its toggle
-    # ids start with __tree, apart from the sidebar's __nav ids, and the old custom tree is gone.
+    # Contents tree hook
     contents_html = (site_dir / "contents" / "index.html").read_text(encoding="utf-8")
-    assert '<nav class="md-nav sb-tree"' in contents_html
-    assert "<!-- docs-tree -->" not in contents_html
-    article = contents_html.split("<article", 1)[1].split("</article>", 1)[0]
-    tree = article.split('<nav class="md-nav sb-tree" aria-label="Contents"', 1)[1]
-    assert 'href="../guide/"' in tree and "Operations Guide" in tree
-    # The roadmap section: its title opens the index page, and its chevron opens the section.
-    assert 'href="../roadmap/"' in tree and 'href="../roadmap/core/"' in tree
-    assert 'id="__tree_3"' in tree and 'for="__tree_3" id="__tree_3_label"' in tree
-    assert "__nav_" not in tree
-    assert "docs-tree" not in contents_html and "dt-toggle" not in contents_html
-    assert "Expand All" not in contents_html
-    # The page shows the tree, so the sidebar column is hidden; the drawer still opens below 60em.
-    assert 'data-md-type="tree" hidden' in contents_html
+    assert 'class="docs-tree"' in contents_html
+    assert "Operations Guide" in contents_html
 
     # Roadmap graph page, pillar page, feature page, and JSON files
     rm_index_html = (site_dir / "roadmap" / "index.html").read_text(encoding="utf-8")
@@ -332,13 +300,9 @@ def test_mkdocs_strict_build_with_optional_candidates(tmp_path: Path):
     ).read_text(encoding="utf-8")
     assert "assets/candidates.css" in cand_pillar
     assert "Cold Archive" in cand_pillar
-    # The candidate pillar page is in the sidebar under Candidates, like a roadmap pillar page under Roadmap: the
-    # Candidates title opens the navigator index, and the pillar page is the active link.
+    # The candidate pillar page is in the sidebar under Candidates, like a roadmap pillar page under Roadmap.
     assert 'class="md-nav__link md-nav__link--active"' in cand_pillar
     assert 'href="../"' in cand_pillar
-    guide_html = (site_dir / "guide" / "index.html").read_text(encoding="utf-8")
-    assert 'href="../roadmap/candidates/"' in guide_html
-    assert 'href="../roadmap/candidates/core/"' in guide_html
 
 
 def test_custom_dir_precedence_explicit_logo_contents_off_and_mermaid(tmp_path: Path):
@@ -382,7 +346,7 @@ def test_custom_dir_precedence_explicit_logo_contents_off_and_mermaid(tmp_path: 
     # contents: false leaves the placeholder untouched.
     contents_html = (site_dir / "contents" / "index.html").read_text(encoding="utf-8")
     assert "<!-- docs-tree -->" in contents_html
-    assert "sb-tree" not in contents_html
+    assert 'class="docs-tree"' not in contents_html
 
 
 def test_mermaid_script_loads_only_on_diagram_pages(tmp_path: Path):

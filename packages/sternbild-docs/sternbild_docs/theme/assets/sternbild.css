@@ -76,19 +76,13 @@
 body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 
 /* Header: the mark and the site wordmark on the deep ground, ruled underneath.
-   Sternbild Display applies only to the product name (.sb-wordmark); the rest of the site name, for example
-   "Documentation", and the current page title use the text face. */
+   Sternbild Display applies only to the site wordmark; the current page title uses the text face. */
 .md-header { background: var(--deep); border-bottom: 1px solid var(--rule-faint); box-shadow: none; }
 .md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.85rem; width: auto; }
 .md-header__title { font-family: var(--text); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
-.md-header__title .sb-wordmark { font-family: var(--display); }
+.md-header__title .md-header__topic:first-child { font-family: var(--display); }
 .md-header__title .md-header__topic + .md-header__topic, .md-header__topic[data-md-component="header-topic"] { font-family: var(--text); }
-/* The header has the same parts at every width: the mark, the site title and search. Below 60em the navigation is a
-   drawer, so the menu button that opens it comes first, and search shrinks to its icon. Material hides the mark below
-   76.25em, so it is shown again here. */
-.md-header .md-header__button.md-logo { display: inline-block; }
-.md-header .md-header__button[for="__drawer"] { order: -1; }
-@media screen and (min-width: 60em) { .md-header .md-header__button[for="__drawer"] { display: none; } }
+.md-tabs { background: var(--deep); border-bottom: 1px solid var(--rule-faint); }
 
 /* Search: a plate with a hairline, small radius. */
 .md-search__form { background: var(--plate); border: 1px solid var(--rule); border-radius: 4px; }
@@ -99,8 +93,11 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 .md-search-result__meta { background: var(--plate); color: var(--faint); }
 .md-search-result mark { color: var(--sb-accent-hover); }
 
-/* Navigation: the active page in the accent color. */
+/* Navigation: section titles as eyebrows, the active page in the accent color. */
 .md-nav { font-size: .72rem; }
+.md-nav__title, .md-nav__item--section > .md-nav__link {
+  font-family: var(--text); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--sb-accent);
+}
 .md-nav__link { color: var(--secondary); }
 .md-nav__link:hover, .md-nav__link:focus { color: var(--parchment); }
 .md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--sb-accent-hover); }
@@ -160,13 +157,43 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 .md-typeset :is(.admonition, details) { border-color: var(--rule-faint) !important; border-left-color: var(--sb-accent) !important; }
 .md-typeset :is(.admonition-title, summary)::before { background-color: var(--sb-accent) !important; }
 
-/* Header height: the 1.85rem mark with its padding and margin, and the rule under the header. The drawer opens under the
-   header, and a heading that a link scrolls to stays clear of it. The right-hand sidebar is gone, so the grid is wider. */
-:root { --sb-header: calc(3.05rem + 1px); }
-.md-grid { max-width: 70rem; }
-.md-typeset :is(h2, h3, h4), .md-typeset :target { scroll-margin-top: calc(var(--sb-header) + .6rem); }
+/* The sidebar's sticky title sits on the ground color, so links scrolling under it stay hidden. */
+.md-nav--primary > .md-nav__title { background: var(--ground); box-shadow: 0 .4rem .4rem -.2rem var(--ground); }
 
-/* Page headings under the H1 (partials/sb-toc.html), in the format of the navigation tree below. */
+/* Page headings under the H1 (partials/sb-toc.html), drawn as a tree with chevrons. It is the markup classes of Material's
+   nav-item macro, and every rule here is scoped to .sb-toc, so the header and the sidebar keep Material's own look. A chevron
+   opens or closes the H3 headings of an H2 in place, at every width. The right-hand sidebar is gone, so the grid is wider. */
+:root { --sb-header: calc(3.05rem + 1px); } /* header height, for the scroll margin of a heading */
+.md-grid { max-width: 70rem; }
+.md-main__inner:has(.sb-toc) { margin-top: 3rem; } /* pages without the list keep Material's margin, as the roadmap graph does */
+.md-typeset :is(h2, h3, h4), .md-typeset :target { scroll-margin-top: calc(var(--sb-header) + 2rem); }
+
+.sb-toc .md-nav__title, .sb-toc .md-nav__link[for="__toc"] { display: none; }
+.sb-toc .md-nav { margin-bottom: -.4rem; }
+.sb-toc .md-nav__list { padding: 0 0 .4rem .6rem; }
+.sb-toc .md-nav__item > .md-nav__link { margin-right: .4rem; }
+.sb-toc .md-nav__toggle ~ .md-nav {
+  display: grid; grid-template-rows: minmax(.4rem, 0fr); visibility: collapse; opacity: 0; transform: none;
+  transition: grid-template-rows .25s cubic-bezier(.86, 0, .07, 1), opacity .25s, visibility 0s .25s;
+}
+.sb-toc .md-nav__toggle ~ .md-nav > .md-nav__list { overflow: hidden; }
+.sb-toc .md-nav__toggle:checked ~ .md-nav {
+  grid-template-rows: minmax(.4rem, 1fr); visibility: visible; opacity: 1;
+  transition: grid-template-rows .25s cubic-bezier(.86, 0, .07, 1), opacity .15s .1s, visibility;
+}
+.sb-toc .md-nav__icon { width: .9rem; height: .9rem; border-radius: 100%; transition: background-color .25s; }
+.sb-toc .md-nav__icon:hover { background-color: var(--md-accent-fg-color--transparent); }
+.sb-toc .md-nav__icon::after {
+  display: inline-block; width: 100%; height: 100%; vertical-align: -.1rem; content: ""; background-color: currentcolor;
+  mask: var(--md-nav-icon--next) center / contain no-repeat; transition: transform .25s;
+}
+.sb-toc .md-nav__toggle:checked ~ .md-nav__link .md-nav__icon::after { transform: rotate(90deg); }
+.md-typeset .sb-toc { max-width: 18rem; margin: 0 0 1.6rem; }
+.md-typeset .sb-toc .md-nav__list, .md-typeset .sb-toc .md-nav__item { margin: 0; list-style: none; }
+.md-typeset .sb-toc .md-nav__item { padding: 0; }
+.md-typeset .sb-toc > .md-nav__list { padding-left: 0; }
+.md-typeset .sb-toc .md-nav__link { color: var(--secondary); }
+.md-typeset .sb-toc .md-nav__link:is(:hover, :focus) { color: var(--parchment); }
 @media print { .md-typeset .sb-toc { display: none; } }
 
 /* Mermaid diagrams, drawn from the palette so authors write no colors. Material defines these variables on ":root > *",
@@ -203,56 +230,34 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 /* Subgraph and divider fills come from Material's general gray, which is too bright on the dark ground. */
 .md-typeset .mermaid { --md-default-fg-color--lightest: var(--rule-faint); }
 
-/* Navigation tree: the whole site as one tree (partials/sb-tree.html), in the sidebar, in the drawer and on the contents
-   page. It is the markup of Material's nav-item macro, without the md-nav--primary class. A chevron opens or closes its
-   section in place, and a section title opens the section index page. Material opens branches in place only from
-   76.25em, so the same rules apply here at every width. */
-.sb-tree .md-nav__title, .sb-tree .md-nav__link[for="__toc"] { display: none; }
-.sb-tree .md-nav { margin-bottom: -.4rem; }
-.sb-tree .md-nav__list { padding: 0 0 .4rem .6rem; }
-.sb-tree .md-nav__item > .md-nav__link { margin-right: .4rem; }
-.sb-tree .md-nav__toggle ~ .md-nav {
-  display: grid; grid-template-rows: minmax(.4rem, 0fr); visibility: collapse; opacity: 0; transform: none;
-  transition: grid-template-rows .25s cubic-bezier(.86, 0, .07, 1), opacity .25s, visibility 0s .25s;
+/* Contents: the full docs tree that the header logo opens (sternbild_docs.contents). Each tab and section
+   is a toggle that opens and closes its branch; connector lines show the nesting. */
+.md-typeset .docs-tree { margin-top: .4rem; }
+.md-typeset .docs-tree .dt-actions { display: flex; gap: .5rem; margin: 0 0 1.2rem; }
+.md-typeset .docs-tree .dt-btn {
+  font: inherit; font-size: .72rem; letter-spacing: .04em; padding: .35rem .8rem; cursor: pointer;
+  color: var(--parchment); background: var(--plate); border: 1px solid var(--rule); border-radius: 4px;
 }
-.sb-tree .md-nav__toggle ~ .md-nav > .md-nav__list { overflow: hidden; }
-.sb-tree .md-nav__toggle:checked ~ .md-nav {
-  grid-template-rows: minmax(.4rem, 1fr); visibility: visible; opacity: 1;
-  transition: grid-template-rows .25s cubic-bezier(.86, 0, .07, 1), opacity .15s .1s, visibility;
+.md-typeset .docs-tree .dt-btn:hover { background: var(--plate-hover); border-color: var(--sb-accent); }
+.md-typeset .docs-tree ul, .md-typeset .docs-tree li { list-style: none; margin: 0; padding: 0; }
+.md-typeset .docs-tree li { position: relative; }
+.md-typeset .docs-tree li li { margin-left: 1.1rem; }
+.md-typeset .docs-tree ul ul { margin-left: .45rem; border-left: 1px solid var(--rule); }
+.md-typeset .docs-tree ul ul > li::before {
+  content: ""; position: absolute; left: -1.1rem; top: .85rem; width: .8rem; border-top: 1px solid var(--rule);
 }
-.sb-tree .md-nav__icon { width: .9rem; height: .9rem; border-radius: 100%; transition: background-color .25s; }
-.sb-tree .md-nav__icon:hover { background-color: var(--md-accent-fg-color--transparent); }
-.sb-tree .md-nav__icon::after {
-  display: inline-block; width: 100%; height: 100%; vertical-align: -.1rem; content: ""; background-color: currentcolor;
-  mask: var(--md-nav-icon--next) center / contain no-repeat; transition: transform .25s;
+.md-typeset .docs-tree .dt-section > ul { display: none; }
+.md-typeset .docs-tree .dt-section.is-open > ul { display: block; }
+.md-typeset .docs-tree .dt-toggle {
+  font: inherit; font-size: .8rem; letter-spacing: .02em; color: var(--parchment); background: none; border: 0;
+  padding: .2rem .3rem .2rem 0; cursor: pointer; text-align: left;
 }
-.sb-tree .md-nav__toggle:checked ~ .md-nav__link .md-nav__icon::after { transform: rotate(90deg); }
-
-/* One breakpoint, 60em. From 60em the tree is a fixed column on the left, as Material draws it from 76.25em. Below 60em
-   the same tree is a drawer under the header, which the menu button opens and closes. */
-@media screen and (min-width: 60em) {
-  .md-sidebar--primary {
-    position: sticky; top: 2.4rem; left: auto; z-index: auto; height: 0; background: none;
-    transform: none; box-shadow: none; transition: none;
-  }
-  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary { transform: none; box-shadow: none; }
-  .md-sidebar--primary[hidden] { display: none; }
-  .md-sidebar--primary .md-sidebar__scrollwrap { position: static; margin: 0 .2rem; overflow-y: auto; }
-  .md-overlay { display: none; }
+.md-typeset .docs-tree .dt-toggle::before {
+  content: "\25B8"; display: inline-block; width: 1rem; color: var(--sb-accent); transition: transform .12s;
 }
-@media screen and (max-width: 59.984375em) {
-  .md-sidebar--primary { top: var(--sb-header); height: calc(100% - var(--sb-header)); padding-top: .6rem; }
-  .md-sidebar--primary .md-sidebar__scrollwrap { overflow-y: auto; }
-  .md-overlay { top: var(--sb-header); }
-}
-
-/* The tree on the contents page: the list and link styles of the page text do not apply. */
-.md-typeset .sb-tree { max-width: 18rem; margin: 0 0 1.6rem; }
-.md-typeset .sb-tree .md-nav__list, .md-typeset .sb-tree .md-nav__item { margin: 0; list-style: none; }
-.md-typeset .sb-tree .md-nav__item { padding: 0; }
-.md-typeset .sb-tree > .md-nav__list { padding-left: 0; }
-.md-typeset .sb-tree .md-nav__link { color: var(--secondary); }
-.md-typeset .sb-tree .md-nav__link:is(:hover, :focus) { color: var(--parchment); }
+.md-typeset .docs-tree .dt-section.is-open > .dt-toggle::before { transform: rotate(90deg); }
+.md-typeset .docs-tree .dt-root > .dt-section > .dt-toggle { font-size: .86rem; text-transform: uppercase; letter-spacing: .08em; padding-top: .45rem; }
+.md-typeset .docs-tree .dt-page a { display: inline-block; padding: .15rem 0 .15rem .15rem; font-size: .8rem; }
 
 /* API reference: styles for mkdocstrings and generated C API tables. An object heading names an identifier, so it keeps
    its case in the code face. Section titles are eyebrows over their tables, and class members sit on a hairline. */

@@ -72,7 +72,6 @@ def test_wheel_contains_all_package_data(tmp_path: Path):
         "sternbild_docs/theme/roadmap.html",
         "sternbild_docs/theme/partials/toc.html",
         "sternbild_docs/theme/partials/sb-toc.html",
-        "sternbild_docs/theme/partials/sb-tree.html",
         "sternbild_docs/theme/assets/sternbild.css",
         "sternbild_docs/theme/assets/vendor/mermaid-11.17.2/mermaid.min.js",
         "sternbild_docs/theme/assets/vendor/mermaid-11.17.2/LICENSE",

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import html
 import re
 from pathlib import Path
 
@@ -11,7 +10,7 @@ from mkdocs.exceptions import ConfigurationError, PluginError
 from mkdocs.plugins import BasePlugin
 from mkdocs.structure.files import File, InclusionLevel
 
-from sternbild_docs import roadmap
+from sternbild_docs import contents, roadmap
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 THEME_DIR = PACKAGE_DIR / "theme"
@@ -28,14 +27,13 @@ DEFAULT_PALETTE = {
     "accent": "custom",
 }
 
-# The navigation is one tree for the whole site (theme/partials/sb-tree.html), the same at every width. Thus the defaults
-# leave out navigation.tabs (section tabs in the header), navigation.sections (fixed group headings on wide screens) and
-# navigation.prune (closed sections drawn as links to their first page). A chevron opens or closes its section, and a
-# section title opens the section index page (navigation.indexes). The page headings use the same tree format
-# (theme/partials/sb-toc.html) instead of Material's toc component, so navigation.tracking and toc.follow, which work
-# only through that component, are left out too.
+# navigation.tracking and toc.follow are left out. They work only through Material's table of contents component, and the page
+# headings (theme/partials/sb-toc.html) are a tree that is not that component.
 DEFAULT_FEATURES = [
+    "navigation.tabs",
+    "navigation.sections",
     "navigation.indexes",
+    "navigation.prune",
     "content.code.copy",
     "search.suggest",
 ]
@@ -109,7 +107,6 @@ class SternbildPluginConfig(base.Config):
     coverage = c.Optional(c.Type((str, bool)))
     contents = c.Type(bool, default=True)
     repo_url = c.Optional(c.Type(str))
-    wordmark = c.Optional(c.Type(str))
 
 
 class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
@@ -117,6 +114,7 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
 
     def __init__(self) -> None:
         super().__init__()
+        self._contents_tree: str = ""
         self._project_root: Path = Path.cwd()
         self._roadmap_dir: Path | None = None
         self._candidates_dir: Path | None = None
@@ -176,6 +174,7 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
             watch_list.append(target)
 
     def on_config(self, config):
+        self._contents_tree = ""
         self._custom_icon = None
 
         config_file = getattr(config, "config_file_path", None)
@@ -236,8 +235,6 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
         extra = config.extra
         sb_extra = dict(extra.get("sternbild") or {})
         sb_extra["candidates"] = bool(self._candidates_dir)
-        # main.html replaces the <!-- docs-tree --> marker with the site navigation when this is on.
-        sb_extra["contents"] = bool(self.config.contents)
         if accent_pair is not None:
             sb_extra["accent"] = accent_pair[0]
             sb_extra["accent_hover"] = accent_pair[1]
@@ -360,22 +357,19 @@ class SternbildPlugin(BasePlugin[SternbildPluginConfig]):
                 )
         return files
 
-    def on_post_page(self, output, page, config):
-        """Wrap the product name in the header title, so only the wordmark uses the display face."""
-        site_name = config.site_name or ""
-        mark = (self.config.wordmark or site_name.split(" ", 1)[0]).strip()
-        if not mark:
-            return output
-        for name in dict.fromkeys((site_name, html.escape(site_name, quote=False))):
-            if mark not in name:
-                continue
-            marked = name.replace(mark, '<span class="sb-wordmark">%s</span>' % mark, 1)
-            pattern = re.compile(
-                r'(<div class="md-header__topic">\s*<span class="md-ellipsis">\s*)'
-                + re.escape(name)
-                + r"(\s*</span>)"
+    def on_nav(self, nav, config, files):
+        if self.config.contents:
+            self._contents_tree = contents.build_tree_html(
+                nav,
+                use_directory_urls=bool(config.use_directory_urls),
             )
-            output, count = pattern.subn(lambda m: m.group(1) + marked + m.group(2), output, count=1)
-            if count:
-                break
-        return output
+        return nav
+
+    def on_page_markdown(self, markdown, page, config, files):
+        if self.config.contents:
+            return contents.render_contents_markdown(
+                markdown,
+                page,
+                self._contents_tree,
+            )
+        return markdown
