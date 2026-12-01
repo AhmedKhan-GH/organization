@@ -74,8 +74,8 @@ img { display: block; max-width: 100%; height: auto; }
 .node.west .text { right: calc(100% + 1.5cqw); text-align: right; align-items: flex-end; }
 .node.east .text { left: calc(100% + 1.5cqw); }
 /* The two research marks on the second ring carry four lines (kicker, name, blog address, role) just above the Astrolabe and
-   Caliper labels, so their text grows upward from the mark's foot instead of centring on it. */
-.node.rise .text { top: auto; bottom: 0; transform: none; }
+   Caliper labels, so their text grows upward from the mark's middle instead of centring on it. */
+.node.rise .text { top: auto; bottom: 50%; transform: none; }
 .node .step { display: block; font: clamp(9px, .72cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
 .node .name { font: 1.7cqw/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
 .node .url { font: clamp(10px, .82cqw, 13px)/1 var(--text); letter-spacing: .08em; color: var(--bronze); }
