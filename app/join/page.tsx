@@ -34,7 +34,6 @@ export default function Join() {
             Sternbild is a community of people dedicated to sharing ideas about artificial intelligence: how it works,
             how to build with it and how it should serve people.
           </p>
-          <p className="ac-join-note">Members also receive a discount on GPU hour credits.</p>
           <div className="ac-join-actions">
             <span className="ac-btn primary" role="link" aria-disabled="true" title="Opens soon">Apply</span>
             <span className="ac-btn quiet" role="link" aria-disabled="true" title="Opens soon">Newsletter</span>

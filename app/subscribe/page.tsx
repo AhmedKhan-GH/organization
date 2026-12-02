@@ -144,8 +144,7 @@ export default function Subscribe() {
                 own machine. You buy credits separately from a plan.
               </p>
               <p>
-                <a href={page("/join/")}>Members</a> of the Sternbild organization receive a discount on GPU hour
-                credits.
+                Subscribers receive a discount on GPU hour credits.
               </p>
               <span className="ac-tag">Planned</span>
             </li>
