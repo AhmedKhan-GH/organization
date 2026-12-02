@@ -6,7 +6,7 @@
  *   <sternbild-footer data-product="caliper" data-home="./"
  *       data-license="Apache 2.0"
  *       data-license-href="https://github.com/AhmedKhan-GH/caliper/blob/main/LICENSE">
- *     <a href="./">Caliper</a> · © 2026 Sternbild Organization
+ *     <a href="./">Caliper</a> · Copyright © 2026 Sternbild Organization, Inc.
  *   </sternbild-footer>
  *
  * Attributes (data-<name> takes precedence over bare <name>):
@@ -24,7 +24,12 @@
   var ORG = "https://ahmedkhan-gh.github.io/organization";
   var PLEX = "Sternbild Footer Plex";
   var DISPLAY = "Sternbild Footer Display";
-  var COPYRIGHT = "© 2026 Sternbild Organization";
+  var FIRST_YEAR = 2026;
+  function copyrightNotice() {
+    var year = new Date().getFullYear();
+    var years = year > FIRST_YEAR ? FIRST_YEAR + "\u2013" + year : String(FIRST_YEAR);
+    return "Copyright \u00a9 " + years + " Sternbild Organization, Inc.";
+  }
   var PRODUCTS = {
     atlas: {
       name: "Atlas",
@@ -194,7 +199,7 @@
       if (hasLicense) {
         nav.appendChild(el("a", { href: licenseHref }, license));
       }
-      nav.appendChild(el("span", { class: "foot-copy" }, COPYRIGHT));
+      nav.appendChild(el("span", { class: "foot-copy" }, copyrightNotice()));
       inner.appendChild(nav);
 
       foot.textContent = "";

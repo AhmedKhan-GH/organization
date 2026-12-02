@@ -1,4 +1,5 @@
 import { AssetImage } from "@/components/AssetImage";
+import { CopyrightNotice } from "@/components/CopyrightNotice";
 import { applications, entryId, projects, research } from "@/lib/projects";
 import { page } from "@/lib/site";
 
@@ -30,7 +31,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="colophon">© 2026 Sternbild Organization</div>
+        <div className="colophon"><CopyrightNotice /></div>
       </div>
     </footer>
   );
