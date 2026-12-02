@@ -6,10 +6,10 @@
  *   <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
  *
  * The bar has two variants:
- *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge, with Apps, Research, Assets, Newsletter and Join Org. At
+ *   main     The organization site's header: 64 px tall, with the 29 px lockup 32 px from the left edge and the right side inset 32 px too, with Apps, Research, Assets, Newsletter and Join Org. At
  *            649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
  *   product  The bar above a product site's own header, with Learn More and Join Org. It is 52 px tall with a 1 px
- *            rule. Its lockup sits 16 px inside the product icon below (48 px against 32 px), and its right edge lines up
+ *            rule. Both sides are inset 32 px, so its lockup and right edge line up
  *            with the product header's. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
  *            and the buttons share a second row.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
@@ -53,15 +53,15 @@
     ":host { --bar-h: 64px; }",
     "header { background: rgba(18, 17, 15, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);",
     "  border-bottom: 1px solid " + C.rule + "; }",
-    // The lockup sits 16 px inside the page edge, like a parent brand above its product (see PRODUCT).
-    ".row { gap: 30px; height: var(--bar-h); padding: 0 32px 0 48px; }",
+    // Both sides are inset 32 px, the same as the product header below.
+    ".row { gap: 30px; height: var(--bar-h); padding: 0 32px; }",
     ".brand img { height: 29px; }",
     "nav { display: flex; align-items: center; gap: 28px; margin-left: auto; color: " + C.secondary + ";",
     '  font: 13px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .18em; text-transform: uppercase; }',
     'nav a:hover, nav a[aria-current="page"] { color: ' + C.parchment + "; }",
     ".join { height: 30px; padding: 0 14px; margin-left: 4px; }",
     "@media (max-width: 649px) {",
-    "  .row { gap: 16px; padding: 0 16px 0 32px; }",
+    "  .row { gap: 16px; padding: 0 16px; }",
     "  nav > :not(.join) { display: none; }",
     "}",
   ].join("\n");
@@ -69,9 +69,8 @@
   var PRODUCT = [
     ":host { --bar-h: 52px; }",
     "header { background: " + C.deep + "; border-bottom: 1px solid " + C.rule + "; }",
-    // The product header below has 32 px sides. The lockup sits 16 px further in (48 px), so the parent brand reads as
-    // slightly inside the product, and the right edges line up at 32 px. At 900 px and narrower both step down by 16 px.
-    ".row { height: var(--bar-h); padding: 0 32px 0 48px; }",
+    // The product header below has 32 px sides, so both sides here are 32 px too. At 900 px and narrower both are 16 px.
+    ".row { height: var(--bar-h); padding: 0 32px; }",
     ".brand { display: inline-flex; }",
     ".brand img { height: 29px; flex: none; }",
     ".cta { margin-left: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 14px;",
@@ -86,14 +85,14 @@
     '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase;',
     "  white-space: nowrap; user-select: none; }",
     "@media (max-width: 900px) {",
-    "  .row { padding: 0 16px 0 32px; }",
+    "  .row { padding: 0 16px; }",
     "}",
     "@media (max-width: 760px) {",
     "  .cta, .join, .tag { padding: 0 12px; }",
     "  .cta + .join { margin-left: 8px; }",
     "}",
     "@media (max-width: 460px) {",
-    "  .row { height: auto; flex-wrap: wrap; padding: 6px 16px 12px 32px; }",
+    "  .row { height: auto; flex-wrap: wrap; padding: 6px 16px 12px; }",
     "  .brand { flex-basis: 100%; height: 44px; }",
     "  .join, .cta { flex: 1; justify-content: center; margin-top: 4px; }",
     "  .cta { margin-left: 0; }",
