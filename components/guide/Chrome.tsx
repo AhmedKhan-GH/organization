@@ -43,7 +43,7 @@ export function GuideFooter() {
         <a className="house" href={page("/")}>
           <AssetImage file="sternbild-lockup.svg" alt="Sternbild" />
         </a>
-        <p>{`Style guide, version ${version}`}</p>
+        <p>{`Style guide, version ${version} · © 2026 Sternbild Organization`}</p>
       </div>
     </footer>
   );
