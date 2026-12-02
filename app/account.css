@@ -67,11 +67,11 @@
 /* The membership page: the seal over the wordmark on the night ground, a short description and the two links, centred
    in the first screen below the bar. */
 .ac-join { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 64px);
-           padding: 88px 24px 96px; text-align: center; background: radial-gradient(60% 55% at 50% 36%, #1a1916 0%, var(--deep) 100%); }
-/* The glow fades into the night ground, so the footer follows the section directly, with no band between them. */
+           padding: 88px 24px 96px; text-align: center; background: var(--deep); }
+/* The section sits on the plain night ground, so the footer follows it directly, with no band between them. */
 #site:has(.ac-join) footer { margin-top: 0; }
-.ac-join-seal { width: clamp(150px, 15vw, 216px); height: auto; filter: drop-shadow(0 0 34px rgba(255, 246, 232, .12)); }
-.ac-join-word { width: min(500px, calc(100vw - 64px)); height: auto; margin-top: 52px; }
+/* The seal alone, very large and without a glow, carries the page. */
+.ac-join-seal { width: clamp(280px, 34vw, 520px); height: auto; }
 .ac-join-title { margin: 56px 0 0; font: 13px/1 var(--text); font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
 .ac-join-text { max-width: 34em; margin: 22px 0 0; text-wrap: balance; font-size: 20px; line-height: 1.6; color: var(--parchment); }
 .ac-join-note { max-width: 34em; margin: 14px 0 0; text-wrap: balance; font-size: 16px; line-height: 1.55; color: var(--secondary); }
@@ -113,8 +113,7 @@
   .ac-table td::before { content: attr(data-label); font: 13px/1.3 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
   .ac-table td:last-child { padding-right: 0; }
   .ac-join { padding: 64px 24px 72px; }
-  .ac-join-seal { width: 132px; }
-  .ac-join-word { width: min(300px, calc(100vw - 96px)); margin-top: 40px; }
+  .ac-join-seal { width: min(280px, calc(100vw - 96px)); }
   .ac-join-title { margin-top: 44px; }
   .ac-join-text { font-size: 18px; }
   .ac-join-actions { margin-top: 36px; gap: 12px; }

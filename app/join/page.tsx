@@ -27,8 +27,7 @@ export default function Join() {
       <Masthead />
       <main id="top">
         <section className="ac-join" aria-labelledby="ac-join-title">
-          <AssetImage className="ac-join-seal" file="sternbild-seal.svg" alt="" width="1000" height="1000" />
-          <AssetImage className="ac-join-word" file="sternbild-wordmark.svg" alt="Sternbild" width="6230" height="716" />
+          <AssetImage className="ac-join-seal" file="sternbild-seal.svg" alt="Sternbild" width="1000" height="1000" />
           <h1 className="ac-join-title" id="ac-join-title">Membership</h1>
           <p className="ac-join-text">
             Sternbild is a community of people dedicated to sharing ideas about artificial intelligence: how it works,
