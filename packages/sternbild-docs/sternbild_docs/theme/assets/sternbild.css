@@ -175,7 +175,9 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 .md-typeset .admonition-title::before, .md-typeset summary::before { background-color: var(--sb-accent); }
 
 /* Footer and page-to-page links. */
-.md-footer, .md-footer-meta { background: var(--deep); border-top: 1px solid var(--rule-faint); }
+.md-footer { background: transparent; border-top: 0; }
+.md-footer__inner { background: var(--deep); border-top: 1px solid var(--rule-faint); }
+.md-footer-meta { display: none; }
 .md-footer__title { font-family: var(--text); }
 .md-footer__direction { font-family: var(--text); letter-spacing: .2em; text-transform: uppercase; font-size: .55rem; color: var(--faint); }
 

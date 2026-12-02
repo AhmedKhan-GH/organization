@@ -197,4 +197,81 @@
   }
 
   if (!customElements.get("sternbild-bar")) customElements.define("sternbild-bar", SternbildBar);
+
+  // On Material for MkDocs sites (which already load this script and sternbild-docs.css), replace Material's footer
+  // metadata strip with the shared <sternbild-footer> element.
+  var DOCS_PRODUCT_RE = /(atlas|alidade|astrolabe|compass|caliper)-icon-minerals/i;
+  var DOCS_PRODUCTS = { atlas: 1, alidade: 1, astrolabe: 1, compass: 1, caliper: 1 };
+
+  function mountDocsFooter() {
+    var mdFooter = document.querySelector("footer.md-footer");
+    if (!mdFooter || mdFooter.querySelector("sternbild-footer")) return;
+
+    if (!customElements.get("sternbild-footer") && !document.querySelector("script[data-sternbild-footer]")) {
+      if (document.head) {
+        document.head.appendChild(
+          el("script", { src: ORG + "/shared/sternbild-footer.js", "data-sternbild-footer": "" })
+        );
+      }
+    }
+
+    var logoLink = document.querySelector(".md-header__button.md-logo");
+    var logoImg = document.querySelector(".md-header__button.md-logo img");
+    var topic = document.querySelector(".md-header__topic");
+    var topicText = topic ? (topic.textContent || "").trim() : "";
+
+    var product = "";
+    var logoSrc = logoImg ? (logoImg.getAttribute("src") || logoImg.src || "") : "";
+    var match = logoSrc.match(DOCS_PRODUCT_RE);
+    var iconLinks = document.querySelectorAll('link[rel="icon"]');
+    for (var i = 0; !match && i < iconLinks.length; i++) {
+      var iconHref = iconLinks[i].getAttribute("href") || iconLinks[i].href || "";
+      match = iconHref.match(DOCS_PRODUCT_RE);
+    }
+    if (match) {
+      product = match[1].toLowerCase();
+    } else if (topicText) {
+      var candidate = topicText.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(DOCS_PRODUCTS, candidate)) product = candidate;
+    }
+
+    var titleLink = document.querySelector(".md-header__topic a.sb-title-link");
+    var titleHref = titleLink ? (titleLink.getAttribute("href") || "").trim() : "";
+    var logoHref = logoLink ? (logoLink.getAttribute("href") || "").trim() : "";
+    var home;
+    if (titleHref) {
+      home = titleHref;
+    } else if (product && new RegExp("^/" + product + "/docs(?:/|$)", "i").test(location.pathname)) {
+      home = location.origin + "/" + product + "/";
+    } else if (logoHref) {
+      home = logoHref;
+    } else {
+      home = "./";
+    }
+
+    var foot = document.createElement("sternbild-footer");
+    foot.setAttribute("data-home", home);
+    if (product) {
+      foot.setAttribute("data-product", product);
+    } else {
+      foot.setAttribute("data-name", topicText);
+      var customIcon = logoSrc.trim();
+      if (customIcon) foot.setAttribute("data-icon", customIcon);
+    }
+    if (product === "caliper") {
+      foot.setAttribute("data-license", "Apache 2.0");
+      foot.setAttribute("data-license-href", "https://github.com/AhmedKhan-GH/caliper/blob/main/LICENSE");
+      foot.style.setProperty("--sb-footer-rule", "rgba(86, 198, 189, 0.20)");
+    }
+
+    var meta = mdFooter.querySelector(".md-footer-meta");
+    if (meta) meta.remove();
+    mdFooter.appendChild(foot);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountDocsFooter, { once: true });
+  } else {
+    mountDocsFooter();
+  }
 })();

@@ -30,7 +30,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="colophon">© 2026 Ahmed Khan</div>
+        <div className="colophon">© 2026 Sternbild Organization</div>
       </div>
     </footer>
   );
