@@ -429,7 +429,7 @@ mod tests {
             assert!(otf.starts_with(b"OTTO"), "{}", app.name());
             assert!(woff2.starts_with(b"wOF2"), "{}", app.name());
             assert!(copyright.contains(family), "{}", app.name());
-            assert!(copyright.contains("Copyright 2026 Sternbild."), "{}", app.name());
+            assert!(copyright.contains("Copyright © 2026 Sternbild Organization, Inc."), "{}", app.name());
             assert_eq!(app.wordmark_otf(), Some(otf), "{}", app.name());
             assert_eq!(app.wordmark_woff2(), Some(woff2), "{}", app.name());
             assert_eq!(app.wordmark_copyright(), Some(copyright), "{}", app.name());

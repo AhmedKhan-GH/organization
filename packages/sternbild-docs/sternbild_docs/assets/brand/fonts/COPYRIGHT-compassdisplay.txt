@@ -1,5 +1,5 @@
 Compass Display
-Copyright 2026 Sternbild.
+Copyright © 2026 Sternbild Organization, Inc.
 
 Compass Display is the typeface of Compass, drawn by Sternbild for its own products.
 No third-party license applies to it.

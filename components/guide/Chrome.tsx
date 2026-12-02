@@ -1,4 +1,5 @@
 import { AssetImage } from "@/components/AssetImage";
+import { CopyrightNotice } from "@/components/CopyrightNotice";
 import { designFile } from "@/lib/guide";
 import { page } from "@/lib/site";
 import { version } from "@/lib/tokens";
@@ -43,7 +44,7 @@ export function GuideFooter() {
         <a className="house" href={page("/")}>
           <AssetImage file="sternbild-lockup.svg" alt="Sternbild" />
         </a>
-        <p>{`Style guide, version ${version} · © 2026 Sternbild Organization`}</p>
+        <p>{`Style guide, version ${version} · `}<CopyrightNotice /></p>
       </div>
     </footer>
   );
