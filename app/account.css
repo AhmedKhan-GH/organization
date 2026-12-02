@@ -76,7 +76,8 @@
 .ac-btn.primary { background: var(--parchment); color: var(--deep); border: 1px solid var(--parchment); }
 .ac-btn.quiet { background: transparent; color: var(--secondary); border: 1px solid #3a3833; }
 .ac-btn[aria-disabled="true"] { cursor: not-allowed; }
-.ac-btn.primary[aria-disabled="true"] { opacity: .82; }
+/* Not open yet: greyed out, so it reads as unavailable rather than as the main action. */
+.ac-btn.primary[aria-disabled="true"] { background: #4a4740; border-color: #4a4740; color: #a59e91; opacity: 1; }
 .ac-btn.quiet[aria-disabled="true"] { opacity: .6; }
 
 @media (max-width: 1000px) {
