@@ -51,21 +51,37 @@
 .ac-usage { margin-top: 24px; padding-top: 18px; width: 100%; border-top: 1px solid var(--rule-faint); font: 22px/1 var(--text); letter-spacing: .06em; color: var(--parchment); }
 .ac-plan p { margin-top: 8px; font-size: 15px; }
 
-/* Compute and storage, and the membership lists: two or three cards in a row. */
+/* Compute and storage: two cards in a row. */
 .ac-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ac-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ac-num { font: 13px/1 var(--text); letter-spacing: .26em; color: var(--bronze); margin-bottom: 16px; }
+.ac-card p a { color: var(--bronze); border-bottom: 1px solid rgba(179, 139, 89, .4); transition: color .15s, border-color .15s; }
+.ac-card p a:hover, .ac-card p a:focus-visible { color: var(--bronze-hover); border-color: var(--bronze-hover); }
 
-/* The mission: the line from the opening of the organization site, then the work behind it. */
-.ac-mission { max-width: 34ch; margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.35; color: var(--parchment); }
-.ac-mission-body { max-width: 66ch; margin: 24px 0 0; font-size: 17px; line-height: 1.65; color: var(--secondary); }
-.ac-mission-body + .ac-mission-body { margin-top: 14px; }
-.ac-mission-body a { color: var(--bronze); border-bottom: 1px solid rgba(179, 139, 89, .4); }
-.ac-mission-body a:hover, .ac-mission-body a:focus-visible { color: var(--bronze-hover); border-color: var(--bronze-hover); }
+/* The membership page: the seal over the wordmark on the night ground, a short description and the two links, centred
+   in the first screen below the bar. */
+.ac-join { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 64px);
+           padding: 88px 24px 96px; text-align: center; background: radial-gradient(60% 55% at 50% 36%, #1a1916 0%, var(--deep) 100%); }
+/* The glow fades into the night ground, so the footer follows the section directly, with no band between them. */
+#site:has(.ac-join) footer { margin-top: 0; }
+.ac-join-seal { width: clamp(150px, 15vw, 216px); height: auto; filter: drop-shadow(0 0 34px rgba(255, 246, 232, .12)); }
+.ac-join-word { width: min(500px, calc(100vw - 64px)); height: auto; margin-top: 52px; }
+.ac-join-title { margin: 56px 0 0; font: 13px/1 var(--text); font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
+.ac-join-text { max-width: 34em; margin: 22px 0 0; text-wrap: balance; font-size: 20px; line-height: 1.6; color: var(--parchment); }
+.ac-join-note { max-width: 34em; margin: 14px 0 0; text-wrap: balance; font-size: 16px; line-height: 1.55; color: var(--secondary); }
+.ac-join-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; }
+.ac-join-soon { margin: 18px 0 0; font-size: 14px; color: var(--faint); }
+/* The buttons follow the bar's: the emphasized one filled parchment, the quiet one a fine border. Both open soon, so
+   they are dimmed as the bar dims its Newsletter, and the line under them says so. */
+.ac-btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 156px; padding: 0 28px;
+          font: 13px/1 var(--text); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; user-select: none; }
+.ac-btn.primary { background: var(--parchment); color: var(--deep); border: 1px solid var(--parchment); }
+.ac-btn.quiet { background: transparent; color: var(--secondary); border: 1px solid #3a3833; }
+.ac-btn[aria-disabled="true"] { cursor: not-allowed; }
+.ac-btn.primary[aria-disabled="true"] { opacity: .82; }
+.ac-btn.quiet[aria-disabled="true"] { opacity: .6; }
 
 @media (max-width: 1000px) {
   .ac-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ac-apps, .ac-three { grid-template-columns: minmax(0, 1fr); }
+  .ac-apps { grid-template-columns: minmax(0, 1fr); }
 }
 /* The phone layout, at the site's one phone width. */
 @media (max-width: 703px) {
@@ -83,4 +99,11 @@
   .ac-plan { padding: 20px 16px 22px; }
   .ac-price { font-size: 34px; }
   .ac-usage { font-size: 19px; }
+  .ac-join { padding: 64px 24px 72px; }
+  .ac-join-seal { width: 132px; }
+  .ac-join-word { width: min(300px, calc(100vw - 96px)); margin-top: 40px; }
+  .ac-join-title { margin-top: 44px; }
+  .ac-join-text { font-size: 18px; }
+  .ac-join-actions { margin-top: 36px; gap: 12px; }
+  .ac-btn { min-width: 136px; padding: 0 22px; }
 }

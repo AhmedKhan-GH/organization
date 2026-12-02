@@ -143,6 +143,10 @@ export default function Subscribe() {
                 Credits buy hours of hosted GPU time in Caliper Compute, for models and runs that need more than your
                 own machine. You buy credits separately from a plan.
               </p>
+              <p>
+                <a href={page("/join/")}>Members</a> of the Sternbild organization receive a discount on GPU hour
+                credits.
+              </p>
               <span className="ac-tag">Planned</span>
             </li>
             <li className="ac-card">

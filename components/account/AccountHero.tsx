@@ -2,9 +2,8 @@ import { AssetImage } from "@/components/AssetImage";
 import { web } from "@/lib/site";
 
 /**
- * The opening of an account page: the logo, the title, the introduction and the page's status. The subscription and
- * membership pages are placeholders until their live pages exist (see docs/asset-references.md), so each one states
- * plainly that it is not open yet.
+ * The opening of the subscription page: the logo, the title, the introduction and the page's status. The page is a
+ * placeholder until its live page exists (see docs/asset-references.md), so it states plainly that it is not open yet.
  */
 export function AccountHero({ title, status, children }: { title: string; status: string; children: React.ReactNode }) {
   return (
