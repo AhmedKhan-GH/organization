@@ -42,17 +42,25 @@
 .ac-list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 1px; background: var(--bronze); }
 .ac-list strong { font-weight: 400; color: var(--parchment); }
 
-/* The plans: four cards side by side, each with its price and its usage. */
-.ac-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ac-plan { align-items: flex-start; }
-.ac-plan h3 { font-size: 13px; letter-spacing: .26em; color: var(--bronze); }
-.ac-price { margin-top: 22px; font: 44px/1 var(--text); letter-spacing: .02em; color: var(--parchment); }
-.ac-per { margin-top: 8px; font-size: 14px; color: var(--faint); }
-.ac-usage { margin-top: 24px; padding-top: 18px; width: 100%; border-top: 1px solid var(--rule-faint); font: 22px/1 var(--text); letter-spacing: .06em; color: var(--parchment); }
-.ac-plan p { margin-top: 8px; font-size: 15px; }
+/* What credits pay for: three cards in a row. */
+.ac-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-/* Compute and storage: two cards in a row. */
-.ac-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The plans: one table, a ruled row per plan, with the numbers aligned for comparison. A phone turns each row into a
+   card with its labels beside the numbers. */
+.ac-proposed { display: inline-block; margin: 0 6px 0 4px; padding: 5px 8px; border: 1px solid rgba(179, 139, 89, .45);
+               font: 11px/1 var(--text); font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--bronze); vertical-align: 2px; }
+.ac-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.ac-table th, .ac-table td { padding: 22px 16px; border-bottom: 1px solid var(--rule-faint); text-align: right; font-weight: 400; }
+.ac-table thead th { padding: 16px 16px 14px; font: 12px/1.3 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.ac-table th:first-child { text-align: left; padding-left: 8px; }
+.ac-table tbody th { font: 15px/1 var(--text); letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
+.ac-table td { font-size: 20px; color: var(--parchment); }
+.ac-table td:last-child { padding-right: 8px; }
+.ac-table tbody tr:last-child { background: linear-gradient(90deg, rgba(179, 139, 89, .07), rgba(179, 139, 89, 0) 70%); }
+
+/* Fair use: plain rules in one column. */
+.ac-rules { max-width: 72ch; margin: 0; gap: 16px; }
+.ac-rules li { font-size: 16.5px; }
 .ac-card p a { color: var(--bronze); border-bottom: 1px solid rgba(179, 139, 89, .4); transition: color .15s, border-color .15s; }
 .ac-card p a:hover, .ac-card p a:focus-visible { color: var(--bronze-hover); border-color: var(--bronze-hover); }
 
@@ -81,8 +89,7 @@
 .ac-btn.quiet[aria-disabled="true"] { opacity: .6; }
 
 @media (max-width: 1000px) {
-  .ac-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ac-apps { grid-template-columns: minmax(0, 1fr); }
+  .ac-apps, .ac-three { grid-template-columns: minmax(0, 1fr); }
 }
 /* The phone layout, at the site's one phone width. */
 @media (max-width: 703px) {
@@ -91,15 +98,20 @@
   .ac-intro p { font-size: 17px; }
   .ac-status { flex-direction: column; align-items: flex-start; gap: 8px; }
   .ac-section { padding-top: 72px; }
-  .ac-pair { grid-template-columns: minmax(0, 1fr); }
   .ac-card { padding: 22px 20px 24px; }
   .ac-app-head { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; }
   .ac-app-head img { width: 56px; height: 56px; }
   .ac-app .name { font-size: 21px; }
-  .ac-plans { gap: 12px; }
-  .ac-plan { padding: 20px 16px 22px; }
-  .ac-price { font-size: 34px; }
-  .ac-usage { font-size: 19px; }
+  .ac-table, .ac-table tbody, .ac-table tr, .ac-table th, .ac-table td { display: block; }
+  .ac-table { border-top: 0; }
+  .ac-table thead { display: none; }
+  .ac-table tbody { display: flex; flex-direction: column; gap: 12px; }
+  .ac-table tr { padding: 20px 20px 16px; border: 1px solid var(--rule-faint); background: var(--ground); }
+  .ac-table tbody tr:last-child { background: linear-gradient(90deg, rgba(179, 139, 89, .09), var(--ground) 80%); }
+  .ac-table tbody th, .ac-table tbody th:first-child { padding: 0 0 12px; border: 0; }
+  .ac-table td { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 0; border-top: 1px solid var(--rule-faint); font-size: 18px; }
+  .ac-table td::before { content: attr(data-label); font: 13px/1.3 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .ac-table td:last-child { padding-right: 0; }
   .ac-join { padding: 64px 24px 72px; }
   .ac-join-seal { width: 132px; }
   .ac-join-word { width: min(300px, calc(100vw - 96px)); margin-top: 40px; }

@@ -10,7 +10,7 @@ import "../landing.css";
 import "../account.css";
 
 const title = "The Sternbild Subscription";
-const description = "One subscription for the agentic features of the Sternbild apps, with four plans. Subscriptions open soon.";
+const description = "One subscription gives Sternbild Credits for GPU hours, cloud storage and agentic features, with four plans. Subscriptions open soon.";
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +22,8 @@ export const metadata: Metadata = {
 /*
  * A placeholder for the plans page at sternbild.ai/pricing. The Sternbild bar links Subscribe here until that page
  * exists (see docs/asset-references.md). The agentic features below follow each app's own documentation: Caliper's
- * docs/agents/ and roadmap, and Astrolabe's README and docs. Update them when those change.
+ * docs/agents/ and roadmap, and Astrolabe's README and docs. Update them when those change. The plan numbers are a
+ * proposal that the founder has not approved yet, so the page marks them as proposed.
  */
 
 type App = { project: Project; summary: string; today: React.ReactNode[]; planned: React.ReactNode[] };
@@ -48,7 +49,7 @@ const apps: App[] = [
     project: projects.astrolabe,
     summary: "Astrolabe is a native macOS app that manages knowledge and assets across specialized apps, and adds agents only where they speed up the work.",
     today: [
-      <><strong>Agents workspace</strong>, one view of the quota windows and credit balances of your AI providers. Its checks spend no model tokens.</>,
+      <><strong>Agents workspace</strong>, one view of the quota windows and credit balances of your AI providers. Its checks do not call any model.</>,
       <><strong>Local models and tools.</strong> Astrolabe shows the memory use of local Ollama models and finds the agent tools installed on your Mac.</>,
       <><strong>Keychain storage</strong> for your API keys.</>,
     ],
@@ -61,11 +62,32 @@ const apps: App[] = [
   },
 ];
 
+/* Credits per dollar rise with each plan, so several smaller plans never add up to one larger plan. */
 const plans = [
-  { name: "Plus", price: "$10", usage: "1x", note: "The base token allowance." },
-  { name: "Pro", price: "$20", usage: "2x", note: "Two times the Plus allowance." },
-  { name: "Max", price: "$100", usage: "10x", note: "Ten times the Plus allowance." },
-  { name: "Ultra", price: "$200", usage: "20x", note: "Twenty times the Plus allowance." },
+  { name: "Plus", price: "$10", credits: "1,000", rate: "100", bonus: "None" },
+  { name: "Pro", price: "$20", credits: "2,200", rate: "110", bonus: "10%" },
+  { name: "Max", price: "$100", credits: "12,500", rate: "125", bonus: "25%" },
+  { name: "Ultra", price: "$200", credits: "28,000", rate: "140", bonus: "40%" },
+];
+
+const uses = [
+  {
+    name: "GPU Hours",
+    text: "Hosted GPU time in Caliper Compute, for models and runs that need more than your own machine. Later, credits also pay for other people's GPU nodes through Caliper Router.",
+  },
+  { name: "Cloud Storage", text: "Storage for your data in Caliper Cloud, with a choice of storage options." },
+  {
+    name: "Agentic Features",
+    text: "The agentic features of the Sternbild apps when they run on Sternbild's models or agents. With your own key (BYOK) or your own agent (BYOA), they use no credits for model usage.",
+  },
+];
+
+const fairUse = [
+  "Credits per dollar rise with each plan, so several smaller plans always give fewer credits than one larger plan at the same total price. For example, two Max plans give 25,000 credits, and one Ultra plan gives 28,000.",
+  "Credits belong to one account and cannot be moved between accounts.",
+  "Limits on concurrent GPU sessions and queue priority rise with the plan.",
+  "One person may hold one paid personal plan. Running several accounts through proxies or automation to combine their credits or limits breaks the terms, and linked accounts are counted together.",
+  "Teams use one organization account with a shared balance.",
 ];
 
 function AppCard({ app }: { app: App }) {
@@ -93,8 +115,8 @@ export default function Subscribe() {
       <main id="top">
         <AccountHero title={title} status="Subscriptions are not open yet, and this page has no checkout.">
           <p>
-            One subscription covers the agentic features of the Sternbild apps, today Caliper and Astrolabe. Each plan
-            sets a monthly token allowance for those features. GPU hours and cloud storage are priced separately.
+            A subscription gives you Sternbild Credits every month. Credits pay for what Sternbild runs for you: GPU
+            hours, cloud storage and agentic features on Sternbild&apos;s models or agents.
           </p>
           <p>
             A subscription is a purchase of services. To belong to the organization itself, see{" "}
@@ -102,60 +124,68 @@ export default function Subscribe() {
           </p>
         </AccountHero>
 
-        <IndexSection className="ac-section" id="apps" label="Apps">
+        <IndexSection className="ac-section" id="credits" label="Sternbild Credits">
           <p className="ac-lead">
-            The subscription covers the agent features of each app below. Until subscriptions open, Caliper AI and the
-            side chat work with a model provider or an agent that you set up yourself.
+            One credit balance pays for each of these services. Their prices in credits are not set yet.
           </p>
-          <ul className="ac-grid ac-apps">
-            {apps.map(app => <AppCard key={app.project.name} app={app} />)}
+          <ul className="ac-grid ac-three">
+            {uses.map(use => (
+              <li key={use.name} className="ac-card">
+                <h3>{use.name}</h3>
+                <p>{use.text}</p>
+                <span className="ac-tag">Planned</span>
+              </li>
+            ))}
           </ul>
         </IndexSection>
 
         <IndexSection className="ac-section" id="plans" label="Plans">
           <p className="ac-lead">
-            Each plan gives a monthly token allowance for the agentic features. Usage shows each allowance as a multiple
-            of the Plus plan&apos;s allowance.
+            Higher plans give more credits per dollar. <strong className="ac-proposed">Proposed</strong> These numbers
+            are a proposal and can change before subscriptions open.
           </p>
-          <ul className="ac-grid ac-plans">
-            {plans.map(plan => (
-              <li key={plan.name} className="ac-card ac-plan">
-                <h3>{plan.name}</h3>
-                <span className="ac-price">{plan.price}</span>
-                <span className="ac-per">per month</span>
-                <span className="ac-usage">{plan.usage} usage</span>
-                <p>{plan.note}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="ac-foot">Prices are in US dollars. The plans do not include GPU hours or cloud storage.</p>
+          <table className="ac-table">
+            <thead>
+              <tr>
+                <th scope="col">Plan</th>
+                <th scope="col">Price per Month</th>
+                <th scope="col">Credits per Month</th>
+                <th scope="col">Credits per Dollar</th>
+                <th scope="col">Bonus over Plus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plans.map(plan => (
+                <tr key={plan.name}>
+                  <th scope="row">{plan.name}</th>
+                  <td data-label="Price per Month">{plan.price}</td>
+                  <td data-label="Credits per Month">{plan.credits}</td>
+                  <td data-label="Credits per Dollar">{plan.rate}</td>
+                  <td data-label="Bonus over Plus">{plan.bonus}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="ac-foot">
+            Prices are in US dollars. Extra credits can be bought at your plan&apos;s rate. Higher plans get more credits
+            per dollar, and this bonus is the subscriber discount on GPU hours.
+          </p>
         </IndexSection>
 
-        <IndexSection className="ac-section" id="compute-and-storage" label="Compute and Storage">
+        <IndexSection className="ac-section" id="fair-use" label="Fair Use">
+          <ul className="ac-list ac-rules">
+            {fairUse.map((rule, i) => <li key={i}>{rule}</li>)}
+          </ul>
+        </IndexSection>
+
+        <IndexSection className="ac-section" id="apps" label="Apps">
           <p className="ac-lead">
-            GPU hours and cloud storage are separate from the plans, and each has its own price. Today, Caliper runs on
-            your own Mac or NVIDIA machine.
+            Credits pay for the agentic features below when they run on Sternbild&apos;s models or agents. With your own
+            key or your own agent, they use no credits for model usage, and that is how Caliper AI and the side chat
+            work today.
           </p>
-          <ul className="ac-grid ac-pair">
-            <li className="ac-card">
-              <h3>GPU Hour Credits</h3>
-              <p>
-                Credits buy hours of hosted GPU time in Caliper Compute, for models and runs that need more than your
-                own machine. You buy credits separately from a plan.
-              </p>
-              <p>
-                Subscribers receive a discount on GPU hour credits.
-              </p>
-              <span className="ac-tag">Planned</span>
-            </li>
-            <li className="ac-card">
-              <h3>Cloud Storage</h3>
-              <p>
-                Caliper Cloud stores your data in the cloud, with a choice of storage options. You buy storage
-                separately from a plan.
-              </p>
-              <span className="ac-tag">Planned</span>
-            </li>
+          <ul className="ac-grid ac-apps">
+            {apps.map(app => <AppCard key={app.project.name} app={app} />)}
           </ul>
         </IndexSection>
       </main>
