@@ -1,23 +1,12 @@
-"use client";
+import Script from "next/script";
+import { page } from "@/lib/site";
 
-import { useSyncExternalStore } from "react";
-
-const FIRST_YEAR = 2026;
-const SERVER_SNAPSHOT = `Copyright © ${FIRST_YEAR} Sternbild Organization, Inc.`;
-
-const subscribe = () => () => {};
-
-function getServerSnapshot() {
-  return SERVER_SNAPSHOT;
-}
-
-function getClientSnapshot() {
-  const year = new Date().getFullYear();
-  const years = year > FIRST_YEAR ? `${FIRST_YEAR}\u2013${year}` : String(FIRST_YEAR);
-  return `Copyright © ${years} Sternbild Organization, Inc.`;
-}
-
-/** Sternbild copyright notice with a live year range starting in 2026. */
+/** Renders the shared copyright notice from public/shared/sternbild-footer.js so the notice lives in one file only. */
 export function CopyrightNotice() {
-  return useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
+  return (
+    <>
+      <Script src={page("/shared/sternbild-footer.js")} strategy="afterInteractive" />
+      <sternbild-copyright />
+    </>
+  );
 }

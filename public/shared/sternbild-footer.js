@@ -6,7 +6,7 @@
  *   <sternbild-footer data-product="caliper" data-home="./"
  *       data-license="Apache 2.0"
  *       data-license-href="https://github.com/AhmedKhan-GH/caliper/blob/main/LICENSE">
- *     <a href="./">Caliper</a> · Copyright © 2026 Sternbild Organization, Inc.
+ *     <a href="./">Caliper</a>
  *   </sternbild-footer>
  *
  * Attributes (data-<name> takes precedence over bare <name>):
@@ -25,11 +25,9 @@
   var PLEX = "Sternbild Footer Plex";
   var DISPLAY = "Sternbild Footer Display";
   var FIRST_YEAR = 2026;
-  function copyrightNotice() {
-    var year = new Date().getFullYear();
-    var years = year > FIRST_YEAR ? FIRST_YEAR + "\u2013" + year : String(FIRST_YEAR);
-    return "Copyright \u00a9 " + years + " Sternbild Organization, Inc.";
-  }
+  var year = new Date().getFullYear();
+  var years = year > FIRST_YEAR ? FIRST_YEAR + "\u2013" + year : String(FIRST_YEAR);
+  var COPYRIGHT = "Copyright \u00a9 " + years + " Sternbild Organization, Inc.";
   var PRODUCTS = {
     atlas: {
       name: "Atlas",
@@ -199,7 +197,7 @@
       if (hasLicense) {
         nav.appendChild(el("a", { href: licenseHref }, license));
       }
-      nav.appendChild(el("span", { class: "foot-copy" }, copyrightNotice()));
+      nav.appendChild(el("span", { class: "foot-copy" }, COPYRIGHT));
       inner.appendChild(nav);
 
       foot.textContent = "";
@@ -207,5 +205,12 @@
     }
   }
 
+  class SternbildCopyright extends HTMLElement {
+    connectedCallback() {
+      this.textContent = COPYRIGHT;
+    }
+  }
+
   if (!customElements.get("sternbild-footer")) customElements.define("sternbild-footer", SternbildFooter);
+  if (!customElements.get("sternbild-copyright")) customElements.define("sternbild-copyright", SternbildCopyright);
 })();
