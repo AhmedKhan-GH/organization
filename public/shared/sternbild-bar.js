@@ -14,8 +14,8 @@
  *            and the buttons share a second row.
  * The lockup links to the organization site, so the bar needs no separate link to it. Subscribe is for customers and
  * leads to the plans on sternbild.ai, Sign In to the one Sternbild account there, and Join to
- * membership on sternbild.org. Product sites emphasize Subscribe, because their visitors come for a
- * product; the organization site emphasizes Join Org, because its visitors come for the organization.
+ * membership on sternbild.org. Every site emphasizes Join Org: Sternbild is an organization for people first,
+ * and joining it and spreading its message comes before buying its services.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
  *
@@ -167,8 +167,8 @@
         row.appendChild(el("span", { class: "tag" }, "Internal"));
       } else if (product) {
         row.appendChild(el("a", { class: "signin", href: SIGN_IN }, "Sign In"));
-        row.appendChild(el("a", { class: "cta btn primary", href: SUBSCRIBE }, "Subscribe"));
-        row.appendChild(el("a", { class: "join btn secondary", href: JOIN }, "Join Org"));
+        row.appendChild(el("a", { class: "cta btn secondary", href: SUBSCRIBE }, "Subscribe"));
+        row.appendChild(el("a", { class: "join btn primary", href: JOIN }, "Join Org"));
       } else {
         var nav = el("nav", { "aria-label": "Sternbild" });
         LINKS.forEach(function (item) {
