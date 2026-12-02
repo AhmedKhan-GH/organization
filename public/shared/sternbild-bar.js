@@ -6,15 +6,16 @@
  *   <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
  *
  * The bar has two variants:
- *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Assets, Newsletter, Sign In, Subscribe and Join.
- *            At 649 px and narrower it shows only the lockup and Join. The organization site uses it with "sticky".
- *   product  The bar above a product site's own header, with Sign In, Subscribe and Join. It is 52 px tall with a 1 px
+ *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Assets, Newsletter, Sign In, Subscribe and Join Org.
+ *            At 649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
+ *   product  The bar above a product site's own header, with Sign In, Subscribe and Join Org. It is 52 px tall with a 1 px
  *            rule. Both sides are inset 48 px, 16 px inside the product header's 32 px sides, so the parent brand
  *            reads as slightly inside its product on the left and the right. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
  *            and the buttons share a second row.
  * The lockup links to the organization site, so the bar needs no separate link to it. Subscribe is for customers and
  * leads to the plans on sternbild.ai, Sign In to the one Sternbild account there, and Join to
- * membership on sternbild.org.
+ * membership on sternbild.org. Product sites emphasize Subscribe, because their visitors come for a
+ * product; the organization site emphasizes Join Org, because its visitors come for the organization.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
  *
@@ -57,8 +58,13 @@
     ".signin { color: " + C.secondary + "; font: 12px/1 \"" + FONT + "\", -apple-system, \"Helvetica Neue\", sans-serif; letter-spacing: .16em;",
     "  text-transform: uppercase; white-space: nowrap; }",
     ".signin:hover, .signin:focus-visible { color: " + C.parchment + "; }",
-    ".cta:hover, .cta:focus-visible { background: rgba(232, 224, 208, .1); }",
-    ".join:hover, .join:focus-visible { background: #f6f0e4; }",
+    ".btn { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; white-space: nowrap;",
+    '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase; }',
+    // The emphasized button is filled parchment; the other is a dark solid with a fine border. Neither is transparent.
+    ".btn.primary { background: " + C.parchment + "; color: " + C.deep + "; border: 1px solid " + C.parchment + "; }",
+    ".btn.primary:hover, .btn.primary:focus-visible { background: #f6f0e4; border-color: #f6f0e4; }",
+    ".btn.secondary { background: #1f1e1b; color: " + C.parchment + "; border: 1px solid #3a3833; }",
+    ".btn.secondary:hover, .btn.secondary:focus-visible { background: #2a2925; }",
     ".join { display: inline-flex; align-items: center; background: " + C.parchment + "; color: " + C.deep + ";",
     '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }',
   ].join("\n");
@@ -161,8 +167,8 @@
         row.appendChild(el("span", { class: "tag" }, "Internal"));
       } else if (product) {
         row.appendChild(el("a", { class: "signin", href: SIGN_IN }, "Sign In"));
-        row.appendChild(el("a", { class: "cta", href: SUBSCRIBE }, "Subscribe"));
-        row.appendChild(el("a", { class: "join", href: JOIN }, "Join"));
+        row.appendChild(el("a", { class: "cta btn primary", href: SUBSCRIBE }, "Subscribe"));
+        row.appendChild(el("a", { class: "join btn secondary", href: JOIN }, "Join Org"));
       } else {
         var nav = el("nav", { "aria-label": "Sternbild" });
         LINKS.forEach(function (item) {
@@ -172,8 +178,8 @@
         });
         nav.appendChild(disabled("Newsletter", "off"));
         nav.appendChild(el("a", { class: "signin", href: SIGN_IN }, "Sign In"));
-        nav.appendChild(el("a", { class: "cta", href: SUBSCRIBE }, "Subscribe"));
-        nav.appendChild(el("a", { class: "join", href: JOIN }, "Join"));
+        nav.appendChild(el("a", { class: "cta btn secondary", href: SUBSCRIBE }, "Subscribe"));
+        nav.appendChild(el("a", { class: "join btn primary", href: JOIN }, "Join Org"));
         row.appendChild(nav);
       }
 
