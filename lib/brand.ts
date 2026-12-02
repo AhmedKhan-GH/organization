@@ -46,6 +46,13 @@ export const logos: LogoAsset[] = [
     wide: true,
     downloads: [svg("atlas-wordmark.svg")],
   },
+  {
+    name: "Alidade Wordmark",
+    file: "alidade-wordmark.svg",
+    use: "The Alidade name in Alidade Display, with its Overlap ligature, for Alidade pages and headers.",
+    wide: true,
+    downloads: [svg("alidade-wordmark.svg")],
+  },
 ];
 
 /** A mark's file without the query that refreshes caches, such as "atlas-icon-minerals.svg". */
