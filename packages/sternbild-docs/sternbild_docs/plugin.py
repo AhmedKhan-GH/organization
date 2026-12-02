@@ -117,7 +117,7 @@ class SternbildPluginConfig(base.Config):
     contents = c.Type(bool, default=True)
     repo_url = c.Optional(c.Type(str))
     product_font = c.Optional(c.Choice(tuple(PRODUCT_FONTS)))
-    # "internal" marks a private site: the shared bar shows an Internal label instead of Learn More and Join Org.
+    # "internal" marks a private site: the shared bar shows an Internal label instead of Subscribe and Join.
     audience = c.Choice(("public", "internal"), default="public")
 
 
