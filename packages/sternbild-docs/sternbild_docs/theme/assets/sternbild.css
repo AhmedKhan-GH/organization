@@ -95,6 +95,10 @@ body { background: var(--ground); -webkit-font-smoothing: antialiased; }
 .md-header__title, [dir=ltr] .md-header__title { height: 60px; margin: 0 0 0 10px; font-family: var(--text); font-size: .8rem; line-height: 60px; letter-spacing: .18em; text-transform: uppercase; }
 .md-header__title .md-header__topic:first-child { box-sizing: border-box; height: 60px; padding-top: 2px; font-family: var(--sb-name-font); font-size: 20px; letter-spacing: var(--sb-name-tracking); font-kerning: normal; font-variant-ligatures: common-ligatures; font-feature-settings: "liga" 1, "kern" 1; font-synthesis: none; }
 .md-header__title .md-header__topic + .md-header__topic, .md-header__topic[data-md-component="header-topic"] { font-family: var(--text); }
+/* Keep the product name in the header. Material swaps it for the page title once the page's first heading scrolls
+   out of view; the Sternbild docs always show the product name, as the product sites do. */
+[dir] .md-header__title--active .md-header__topic:first-child { opacity: 1; transform: none; pointer-events: auto; z-index: 0; transition: none; }
+[dir] .md-header__title .md-header__topic + .md-header__topic { display: none; }
 /* Material hides the header logo below 1220 px. The product sites keep their icon at every width, so the docs do too,
    and the side padding steps from 32 px to 16 px at 900 px, together with the shared bar and product header. */
 @media (max-width: 76.1875em) {
