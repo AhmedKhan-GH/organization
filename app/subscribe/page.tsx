@@ -114,8 +114,8 @@ export default function Subscribe() {
 
         <IndexSection className="ac-section" id="plans" label="Plans">
           <p className="ac-lead">
-            The four plans differ only in their token allowance. Usage shows each allowance as a multiple of the Plus
-            plan&apos;s allowance.
+            Each plan gives a monthly token allowance for the agentic features. Usage shows each allowance as a multiple
+            of the Plus plan&apos;s allowance.
           </p>
           <ul className="ac-grid ac-plans">
             {plans.map(plan => (
