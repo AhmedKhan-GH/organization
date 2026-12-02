@@ -109,7 +109,7 @@ const all = {
     name: "Eclipse",
     href: "https://projecteclipse.blog/",
     role: "Cybersecurity Research",
-    mark: "eclipse-icon.svg?v=20261129",
+    mark: "eclipse-icon.svg?v=20261202",
     description: "Machine learning applied to cybersecurity.",
   },
   quasar: {
