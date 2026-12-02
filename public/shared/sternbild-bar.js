@@ -13,8 +13,8 @@
  *            reads as slightly inside its product on the left and the right. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
  *            and the buttons share a second row.
  * The lockup links to the organization site, so the bar needs no separate link to it. Subscribe is for customers and
- * leads to the plans on sternbild.ai, Sign In to the one Sternbild account there, and Join to
- * membership on sternbild.org. Every site emphasizes Join Org: Sternbild is an organization for people first,
+ * leads to the plans (for now a placeholder page on the organization site), Sign In to the one Sternbild account on
+ * sternbild.ai, and Join to membership (for now a placeholder page on the organization site). Every site emphasizes Join Org: Sternbild is an organization for people first,
  * and joining it and spreading its message comes before buying its services.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
@@ -26,10 +26,12 @@
 (function () {
   var ORG = "https://ahmedkhan-gh.github.io/organization";
   // Account endpoints: sternbild.org is the organization people join, sternbild.ai the services they buy,
-  // with one Sternbild account behind both.
+  // with one Sternbild account behind both. Subscribe and Join go to placeholder pages on this site until the live
+  // pages at sternbild.ai/pricing and sternbild.org/join exist. Then SUBSCRIBE and JOIN change back to those addresses
+  // (see docs/asset-references.md).
   var SIGN_IN = "https://sternbild.ai/login";
-  var SUBSCRIBE = "https://sternbild.ai/pricing";
-  var JOIN = "https://sternbild.org/join";
+  var SUBSCRIBE = ORG + "/subscribe/";
+  var JOIN = ORG + "/join/";
   var FONT = "Sternbild Bar Plex";
   var LOCKUP = ORG + "/assets/sternbild-lockup.svg";
   var C = { deep: "#12110f", rule: "#2c2b28", parchment: "#e8e0d0", secondary: "#c1baaa", bronze: "#b38b59" };

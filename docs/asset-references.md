@@ -73,6 +73,16 @@ This site loads `sternbild-lockup.svg` and `sternbild-wordmark.svg` through `Ass
 | organization | main, live on GitHub Pages | `components/guide/Chrome.tsx` | 13 | `sternbild-lockup.svg` |
 | organization | main, live on GitHub Pages | `components/guide/Chrome.tsx` | 59 | `sternbild-lockup.svg` |
 
+## Account Pages
+
+The Sternbild bar links Subscribe and Join Org to placeholder pages on this site until the live pages exist. Sign In already names its live address. The addresses are the constants `SUBSCRIBE`, `JOIN` and `SIGN_IN` in `public/shared/sternbild-bar.js`. When the live pages exist, change `SUBSCRIBE` and `JOIN` to their live addresses, and then remove the placeholder pages from `app/`.
+
+| Button | Constant | Placeholder Page | Live Page |
+|---|---|---|---|
+| Subscribe | `SUBSCRIBE` | `/organization/subscribe/` (`app/subscribe/`) | `https://sternbild.ai/pricing` |
+| Join Org | `JOIN` | `/organization/join/` (`app/join/`) | `https://sternbild.org/join` |
+| Sign In | `SIGN_IN` | None | `https://sternbild.ai/login` |
+
 ## Local Copies
 
 Some files remain local because a build step or local page reads them from disk:
