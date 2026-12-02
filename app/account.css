@@ -1,0 +1,121 @@
+/* The account pages: the subscription and membership placeholders. They load after landing.css, which gives them the
+   palette, the masthead, the sections and the footer. Their own classes start with "ac-", so they never meet the
+   landing page's. */
+
+/* The opening: the logo, the title and the status on the night ground, as on the Assets page. */
+.ac-hero { display: flex; flex-direction: column; align-items: center; padding: 96px 24px 76px; text-align: center;
+           background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); border-bottom: 1px solid var(--rule-faint); }
+.ac-hero-logo { width: clamp(96px, 10vw, 136px); height: auto; filter: drop-shadow(0 0 30px rgba(255, 246, 232, .14)); }
+.ac-title { margin: 40px 0 0; font: 28px/1.3 var(--text); font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--parchment); }
+.ac-intro { max-width: 44em; margin: 20px auto 0; }
+.ac-intro p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--secondary); }
+.ac-intro p + p { margin-top: 12px; }
+.ac-intro a, .ac-lead a { color: var(--bronze); border-bottom: 1px solid rgba(179, 139, 89, .4); transition: color .15s, border-color .15s; }
+.ac-intro a:hover, .ac-intro a:focus-visible, .ac-lead a:hover, .ac-lead a:focus-visible { color: var(--bronze-hover); border-color: var(--bronze-hover); }
+.ac-status { display: inline-flex; align-items: center; gap: 14px; margin: 32px 0 0; padding: 12px 18px; text-align: left;
+             border: 1px solid rgba(179, 139, 89, .45); background: rgba(179, 139, 89, .06); font-size: 15px; line-height: 1.5; color: var(--secondary); }
+.ac-chip { flex: none; font: 12px/1 var(--text); letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
+
+/* The sections below the opening. */
+.ac-section { padding: 96px 0 0; background: var(--deep); }
+.ac-lead { max-width: 62ch; margin: -6px 0 28px; font-size: 16px; line-height: 1.55; color: var(--secondary); }
+.ac-foot { max-width: 72ch; margin: 22px 0 0; font-size: 15px; line-height: 1.55; color: var(--faint); }
+
+/* Cards: a plate with a ruled border, as on the Assets page. */
+.ac-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.ac-card { display: flex; flex-direction: column; min-width: 0; padding: 28px 28px 30px; border: 1px solid var(--rule-faint); background: var(--ground); }
+.ac-card h3 { margin: 0; font: 15px/1.3 var(--text); font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--parchment); }
+.ac-card p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--secondary); }
+.ac-tag { align-self: flex-start; margin-top: 18px; padding: 6px 10px; border: 1px solid var(--rule); font: 11px/1 var(--text); letter-spacing: .22em; text-transform: uppercase; color: var(--faint); }
+
+/* The apps: each with its mark and wordmark, then what its agents do today and what is planned. */
+.ac-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ac-app-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 20px; align-items: center; }
+.ac-app-head img { width: 72px; height: 72px; grid-row: 1 / span 2; }
+.ac-app .name { font-size: 24px; line-height: 1; text-transform: uppercase; color: var(--parchment); }
+.ac-app .role { margin-top: 8px; color: var(--faint); font-size: 15px; line-height: 1.35; }
+.ac-app > p { margin-top: 20px; }
+.ac-app h4 { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--rule-faint); font: 12px/1 var(--text); font-weight: 400;
+             letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
+.ac-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ac-list li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.55; color: var(--secondary); }
+.ac-list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 1px; background: var(--bronze); }
+.ac-list strong { font-weight: 400; color: var(--parchment); }
+
+/* What credits pay for: three cards in a row. */
+.ac-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* The plans: one table, a ruled row per plan, with the numbers aligned for comparison. A phone turns each row into a
+   card with its labels beside the numbers. */
+.ac-proposed { display: inline-block; margin: 0 6px 0 4px; padding: 5px 8px; border: 1px solid rgba(179, 139, 89, .45);
+               font: 11px/1 var(--text); font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--bronze); vertical-align: 2px; }
+.ac-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.ac-table th, .ac-table td { padding: 22px 16px; border-bottom: 1px solid var(--rule-faint); text-align: right; font-weight: 400; }
+.ac-table thead th { padding: 16px 16px 14px; font: 12px/1.3 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.ac-table th:first-child { text-align: left; padding-left: 8px; }
+.ac-table tbody th { font: 15px/1 var(--text); letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
+.ac-table td { font-size: 20px; color: var(--parchment); }
+.ac-table td:last-child { padding-right: 8px; }
+.ac-table tbody tr:last-child { background: linear-gradient(90deg, rgba(179, 139, 89, .07), rgba(179, 139, 89, 0) 70%); }
+
+/* Fair use: plain rules in one column. */
+.ac-rules { max-width: 72ch; margin: 0; gap: 16px; }
+.ac-rules li { font-size: 16.5px; }
+.ac-card p a { color: var(--bronze); border-bottom: 1px solid rgba(179, 139, 89, .4); transition: color .15s, border-color .15s; }
+.ac-card p a:hover, .ac-card p a:focus-visible { color: var(--bronze-hover); border-color: var(--bronze-hover); }
+
+/* The membership page: the seal over the wordmark on the night ground, a short description and the two links, centred
+   in the first screen below the bar. */
+.ac-join { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 64px);
+           padding: 88px 24px 96px; text-align: center; background: var(--deep); }
+/* The section sits on the plain night ground, so the footer follows it directly, with no band between them. */
+#site:has(.ac-join) footer { margin-top: 0; }
+/* The seal alone, very large and without a glow, carries the page. */
+.ac-join-seal { width: clamp(280px, 34vw, 520px); height: auto; }
+.ac-join-title { margin: 56px 0 0; font: 13px/1 var(--text); font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: var(--bronze); }
+.ac-join-text { max-width: 34em; margin: 22px 0 0; text-wrap: balance; font-size: 20px; line-height: 1.6; color: var(--parchment); }
+.ac-join-note { max-width: 34em; margin: 14px 0 0; text-wrap: balance; font-size: 16px; line-height: 1.55; color: var(--secondary); }
+.ac-join-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; }
+.ac-join-soon { margin: 18px 0 0; font-size: 14px; color: var(--faint); }
+/* The buttons follow the bar's: the emphasized one filled parchment, the quiet one a fine border. Both open soon, so
+   they are dimmed as the bar dims its Newsletter, and the line under them says so. */
+.ac-btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 156px; padding: 0 28px;
+          font: 13px/1 var(--text); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; user-select: none; }
+.ac-btn.primary { background: var(--parchment); color: var(--deep); border: 1px solid var(--parchment); }
+.ac-btn.quiet { background: transparent; color: var(--secondary); border: 1px solid #3a3833; }
+.ac-btn[aria-disabled="true"] { cursor: not-allowed; }
+/* Not open yet: greyed out, so it reads as unavailable rather than as the main action. */
+.ac-btn.primary[aria-disabled="true"] { background: #4a4740; border-color: #4a4740; color: #a59e91; opacity: 1; }
+.ac-btn.quiet[aria-disabled="true"] { opacity: .6; }
+
+@media (max-width: 1000px) {
+  .ac-apps, .ac-three { grid-template-columns: minmax(0, 1fr); }
+}
+/* The phone layout, at the site's one phone width. */
+@media (max-width: 703px) {
+  .ac-hero { padding: 64px 20px 56px; }
+  .ac-title { margin-top: 32px; font-size: 22px; letter-spacing: .16em; }
+  .ac-intro p { font-size: 17px; }
+  .ac-status { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .ac-section { padding-top: 72px; }
+  .ac-card { padding: 22px 20px 24px; }
+  .ac-app-head { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; }
+  .ac-app-head img { width: 56px; height: 56px; }
+  .ac-app .name { font-size: 21px; }
+  .ac-table, .ac-table tbody, .ac-table tr, .ac-table th, .ac-table td { display: block; }
+  .ac-table { border-top: 0; }
+  .ac-table thead { display: none; }
+  .ac-table tbody { display: flex; flex-direction: column; gap: 12px; }
+  .ac-table tr { padding: 20px 20px 16px; border: 1px solid var(--rule-faint); background: var(--ground); }
+  .ac-table tbody tr:last-child { background: linear-gradient(90deg, rgba(179, 139, 89, .09), var(--ground) 80%); }
+  .ac-table tbody th, .ac-table tbody th:first-child { padding: 0 0 12px; border: 0; }
+  .ac-table td { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 0; border-top: 1px solid var(--rule-faint); font-size: 18px; }
+  .ac-table td::before { content: attr(data-label); font: 13px/1.3 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .ac-table td:last-child { padding-right: 0; }
+  .ac-join { padding: 64px 24px 72px; }
+  .ac-join-seal { width: min(280px, calc(100vw - 96px)); }
+  .ac-join-title { margin-top: 44px; }
+  .ac-join-text { font-size: 18px; }
+  .ac-join-actions { margin-top: 36px; gap: 12px; }
+  .ac-btn { min-width: 136px; padding: 0 22px; }
+}

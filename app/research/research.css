@@ -1,0 +1,40 @@
+/* The Research page. It loads after landing.css, which gives it the palette, the masthead, the project-name style and
+   the footer. Its own classes start with "rs-", so they never meet the landing page's. */
+
+/* The opening: the title and a short introduction on the night ground. */
+.rs-head { display: flex; flex-direction: column; align-items: center; padding: 104px 24px 72px; text-align: center;
+           background: radial-gradient(70% 100% at 50% 0%, #1a1916 0%, var(--deep) 100%); }
+.rs-title { margin: 0; font: 28px/1.3 var(--text); font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--parchment); }
+.rs-intro { max-width: 40em; margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: var(--secondary); text-wrap: balance; }
+
+/* The projects: four marks in the first row and three centred in the second, each with its text under it. */
+.rs-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.rs-entry { flex: 0 0 calc((100% - 60px) / 4); display: flex; flex-direction: column; align-items: center; min-width: 0;
+            padding: 40px 24px 36px; text-align: center; border: 1px solid var(--rule-faint); background: var(--ground); }
+.rs-mark { width: 112px; height: 112px; }
+.rs-text { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 26px; }
+.rs-entry .name { margin: 0; font: 19px/1 var(--display); font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--parchment); }
+.rs-role { font-size: 15px; line-height: 1.35; color: var(--faint); }
+.rs-desc { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--secondary); }
+/* The blog address is plain text until the blog is published, dimmed as the bar dims its Newsletter. It sits at the
+   foot of its card, so the addresses in a row line up. */
+.rs-url { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-size: 14px; letter-spacing: .06em; }
+.rs-url [aria-disabled="true"] { color: var(--bronze); opacity: .6; cursor: not-allowed; }
+.rs-soon { font: 11px/1 var(--text); letter-spacing: .22em; text-transform: uppercase; color: var(--faint); }
+
+@media (max-width: 1000px) {
+  .rs-entry { flex-basis: calc((100% - 20px) / 2); }
+}
+/* The phone layout, at the site's one phone width: one entry per row, with the mark at the left of its text, as the
+   landing page lists its projects. */
+@media (max-width: 703px) {
+  .rs-head { padding: 72px 20px 52px; }
+  .rs-title { font-size: 22px; letter-spacing: .16em; }
+  .rs-intro { font-size: 17px; }
+  .rs-grid { gap: 12px; }
+  .rs-entry { flex-basis: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-items: start;
+              padding: 24px 20px; text-align: left; }
+  .rs-mark { width: 64px; height: 64px; }
+  .rs-text { align-items: flex-start; gap: 8px; margin-top: 4px; }
+  .rs-url { align-items: flex-start; margin-top: 0; padding-top: 2px; }
+}

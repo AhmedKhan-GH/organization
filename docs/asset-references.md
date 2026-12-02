@@ -73,6 +73,20 @@ This site loads `sternbild-lockup.svg` and `sternbild-wordmark.svg` through `Ass
 | organization | main, live on GitHub Pages | `components/guide/Chrome.tsx` | 13 | `sternbild-lockup.svg` |
 | organization | main, live on GitHub Pages | `components/guide/Chrome.tsx` | 59 | `sternbild-lockup.svg` |
 
+## Account Pages
+
+The Sternbild bar links Subscribe and Join Org to placeholder pages on this site until the live pages exist. Sign In already names its live address. The addresses are the constants `SUBSCRIBE`, `JOIN` and `SIGN_IN` in `public/shared/sternbild-bar.js`. When the live pages exist, change `SUBSCRIBE` and `JOIN` to their live addresses, and then remove the placeholder pages from `app/`.
+
+| Button | Constant | Placeholder Page | Live Page |
+|---|---|---|---|
+| Subscribe | `SUBSCRIBE` | `/organization/subscribe/` (`app/subscribe/`) | `https://sternbild.ai/pricing` |
+| Join Org | `JOIN` | `/organization/join/` (`app/join/`) | `https://sternbild.org/join` |
+| Sign In | `SIGN_IN` | None | `https://sternbild.ai/login` |
+
+## Research and Careers Pages
+
+The bar links Research to `ORG + "/research/"` and Careers to `ORG + "/careers/"`. Both move with `ORG` when the site moves to `sternbild.org`. On 2 December 2026 every research blog domain showed a parked page. Thus the Research page shows each blog address as plain text marked "Opens soon", and each research project's `link` in `lib/projects.ts` sends the landing page and the footer to its entry on the Research page. When a blog serves its site, make its address a link in `app/research/page.tsx`, and remove that project's `link`.
+
 ## Local Copies
 
 Some files remain local because a build step or local page reads them from disk:

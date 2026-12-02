@@ -6,15 +6,16 @@
  *   <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
  *
  * The bar has two variants:
- *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Assets, Newsletter, Sign In, Subscribe and Join Org.
- *            At 649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
+ *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Careers, Assets, Newsletter, Sign In, Subscribe and Join Org.
+ *            At 899 px and narrower it hides the text links and keeps Sign In, Subscribe and Join Org, because the full
+ *            row needs about 850 px. At 649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
  *   product  The bar above a product site's own header, with Sign In, Subscribe and Join Org. It is 52 px tall with a 1 px
  *            rule. Both sides are inset 48 px, 16 px inside the product header's 32 px sides, so the parent brand
  *            reads as slightly inside its product on the left and the right. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
  *            and the buttons share a second row.
  * The lockup links to the organization site, so the bar needs no separate link to it. Subscribe is for customers and
- * leads to the plans on sternbild.ai, Sign In to the one Sternbild account there, and Join to
- * membership on sternbild.org. Every site emphasizes Join Org: Sternbild is an organization for people first,
+ * leads to the plans (for now a placeholder page on the organization site), Sign In to the one Sternbild account on
+ * sternbild.ai, and Join to membership (for now a placeholder page on the organization site). Every site emphasizes Join Org: Sternbild is an organization for people first,
  * and joining it and spreading its message comes before buying its services.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
@@ -26,10 +27,12 @@
 (function () {
   var ORG = "https://ahmedkhan-gh.github.io/organization";
   // Account endpoints: sternbild.org is the organization people join, sternbild.ai the services they buy,
-  // with one Sternbild account behind both.
+  // with one Sternbild account behind both. Subscribe and Join go to placeholder pages on this site until the live
+  // pages at sternbild.ai/pricing and sternbild.org/join exist. Then SUBSCRIBE and JOIN change back to those addresses
+  // (see docs/asset-references.md).
   var SIGN_IN = "https://sternbild.ai/login";
-  var SUBSCRIBE = "https://sternbild.ai/pricing";
-  var JOIN = "https://sternbild.org/join";
+  var SUBSCRIBE = ORG + "/subscribe/";
+  var JOIN = ORG + "/join/";
   var FONT = "Sternbild Bar Plex";
   var LOCKUP = ORG + "/assets/sternbild-lockup.svg";
   var C = { deep: "#12110f", rule: "#2c2b28", parchment: "#e8e0d0", secondary: "#c1baaa", bronze: "#b38b59" };
@@ -85,6 +88,9 @@
     ".join { height: 30px; padding: 0 14px; margin-left: 4px; }",
     // The two buttons sit 10 px apart, closer than the 28 px between the links.
     ".cta + .join { margin-left: -18px; }",
+    "@media (max-width: 899px) {",
+    "  nav > :not(.signin):not(.cta):not(.join) { display: none; }",
+    "}",
     "@media (max-width: 649px) {",
     "  .row { gap: 16px; padding: 0 32px; }",
     "  nav > :not(.join) { display: none; }",
@@ -130,7 +136,8 @@
 
   var LINKS = [
     { text: "Apps", href: ORG + "/#apps" },
-    { text: "Research", href: ORG + "/#research" },
+    { text: "Research", href: ORG + "/research/" },
+    { text: "Careers", href: ORG + "/careers/" },
     { text: "Assets", href: ORG + "/assets/" },
   ];
 
