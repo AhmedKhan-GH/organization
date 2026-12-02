@@ -6,14 +6,15 @@
  *   <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
  *
  * The bar has two variants:
- *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Assets, Newsletter, Subscribe and Join. At
- *            649 px and narrower it shows only the lockup and Join. The organization site uses it with "sticky".
- *   product  The bar above a product site's own header, with Subscribe and Join. It is 52 px tall with a 1 px
+ *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Assets, Newsletter, Sign In, Subscribe and Join.
+ *            At 649 px and narrower it shows only the lockup and Join. The organization site uses it with "sticky".
+ *   product  The bar above a product site's own header, with Sign In, Subscribe and Join. It is 52 px tall with a 1 px
  *            rule. Both sides are inset 48 px, 16 px inside the product header's 32 px sides, so the parent brand
  *            reads as slightly inside its product on the left and the right. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
  *            and the buttons share a second row.
  * The lockup links to the organization site, so the bar needs no separate link to it. Subscribe is for customers and
- * will lead to the commercial site; Join is for members of the organization. Both open soon.
+ * leads to the plans on sternbild.ai, Sign In to the one Sternbild account there, and Join to
+ * membership on sternbild.org.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
  *
@@ -23,6 +24,11 @@
  */
 (function () {
   var ORG = "https://ahmedkhan-gh.github.io/organization";
+  // Account endpoints: sternbild.org is the organization people join, sternbild.ai the services they buy,
+  // with one Sternbild account behind both.
+  var SIGN_IN = "https://sternbild.ai/login";
+  var SUBSCRIBE = "https://sternbild.ai/pricing";
+  var JOIN = "https://sternbild.org/join";
   var FONT = "Sternbild Bar Plex";
   var LOCKUP = ORG + "/assets/sternbild-lockup.svg";
   var C = { deep: "#12110f", rule: "#2c2b28", parchment: "#e8e0d0", secondary: "#c1baaa", bronze: "#b38b59" };
@@ -48,6 +54,11 @@
     ".brand:hover { opacity: .78; }",
     ".brand img { display: block; max-width: 100%; width: auto; }",
     ".off { opacity: .45; cursor: not-allowed; user-select: none; }",
+    ".signin { color: " + C.secondary + "; font: 12px/1 \"" + FONT + "\", -apple-system, \"Helvetica Neue\", sans-serif; letter-spacing: .16em;",
+    "  text-transform: uppercase; white-space: nowrap; }",
+    ".signin:hover, .signin:focus-visible { color: " + C.parchment + "; }",
+    ".cta:hover, .cta:focus-visible { background: rgba(232, 224, 208, .1); }",
+    ".join:hover, .join:focus-visible { background: #f6f0e4; }",
     ".join { display: inline-flex; align-items: center; background: " + C.parchment + "; color: " + C.deep + ";",
     '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }',
   ].join("\n");
@@ -89,6 +100,8 @@
     ".cta:hover, .cta:focus-visible { background: rgba(232, 224, 208, .1); }",
     ".join { height: 30px; padding: 0 14px; }",
     ".cta + .join { margin-left: 10px; }",
+    ".signin { margin-left: auto; margin-right: 22px; }",
+    ".signin + .cta { margin-left: 0; }",
     ".tag { margin-left: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 14px;",
     "  border: 1px solid " + C.rule + "; color: " + C.secondary + ";",
     '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase;',
@@ -104,6 +117,7 @@
     "  .row { height: auto; flex-wrap: wrap; padding: 6px 32px 12px; }",
     "  .brand { flex-basis: 100%; height: 44px; }",
     "  .join, .cta { flex: 1; justify-content: center; margin-top: 4px; }",
+    "  .signin { flex-basis: 100%; order: 3; margin: 10px 0 0; text-align: center; }",
     "  .cta { margin-left: 0; }",
     "}",
   ].join("\n");
@@ -146,8 +160,9 @@
       if (product && internal) {
         row.appendChild(el("span", { class: "tag" }, "Internal"));
       } else if (product) {
-        row.appendChild(disabled("Subscribe", "cta off"));
-        row.appendChild(disabled("Join", "join off"));
+        row.appendChild(el("a", { class: "signin", href: SIGN_IN }, "Sign In"));
+        row.appendChild(el("a", { class: "cta", href: SUBSCRIBE }, "Subscribe"));
+        row.appendChild(el("a", { class: "join", href: JOIN }, "Join"));
       } else {
         var nav = el("nav", { "aria-label": "Sternbild" });
         LINKS.forEach(function (item) {
@@ -156,8 +171,9 @@
           nav.appendChild(a);
         });
         nav.appendChild(disabled("Newsletter", "off"));
-        nav.appendChild(disabled("Subscribe", "cta off"));
-        nav.appendChild(disabled("Join", "join off"));
+        nav.appendChild(el("a", { class: "signin", href: SIGN_IN }, "Sign In"));
+        nav.appendChild(el("a", { class: "cta", href: SUBSCRIBE }, "Subscribe"));
+        nav.appendChild(el("a", { class: "join", href: JOIN }, "Join"));
         row.appendChild(nav);
       }
 
