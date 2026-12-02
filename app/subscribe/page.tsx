@@ -73,9 +73,12 @@ const plans = [
 const uses = [
   {
     name: "GPU Hours",
-    text: "Hosted GPU time in Caliper Compute, for models and runs that need more than your own machine. Later, credits also pay for other people's GPU nodes through Caliper Router.",
+    text: "Hosted GPU time in Caliper Compute, for models and runs that need more than your own machine, at a fixed number of credits per GPU hour. Later, credits also pay for other people's GPU nodes through Caliper Router.",
   },
-  { name: "Cloud Storage", text: "Storage for your data in Caliper Cloud, with a choice of storage options." },
+  {
+    name: "Cloud Storage",
+    text: "Storage for your data in Caliper Cloud, at a fixed number of credits per month for the space you keep. Each month the credits for your current storage are set aside first, so your data stays safe.",
+  },
   {
     name: "Agentic Features",
     text: "The agentic features of the Sternbild apps when they run on Sternbild's models or agents. With your own key (BYOK) or your own agent (BYOA), they use no credits for model usage.",
@@ -167,8 +170,9 @@ export default function Subscribe() {
             </tbody>
           </table>
           <p className="ac-foot">
-            Prices are in US dollars. Extra credits can be bought at your plan&apos;s rate. Higher plans get more credits
-            per dollar, and this bonus is the subscriber discount on GPU hours.
+            Prices are in US dollars. Higher plans get more credits per dollar, and this bonus is the subscriber discount
+            on GPU hours. If you run out of credits for compute or agentic features, you can upgrade your plan or top up
+            with extra credits at your plan&apos;s rate.
           </p>
         </IndexSection>
 
