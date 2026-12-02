@@ -17,6 +17,8 @@ export function IndexSection({ id, className, label, children }: { id: string; c
 }
 
 function Entry({ project, size, kicker }: { project: Project; size: string; kicker?: string }) {
+  // The arrow marks a link that leaves this site. A research project links to its entry on the Research page for now.
+  const external = (project.link ?? project.href)?.startsWith("http");
   return (
     <>
       <AssetImage file={web(project.mark)} width={size} height={size} />
@@ -24,7 +26,7 @@ function Entry({ project, size, kicker }: { project: Project; size: string; kick
       <span className={nameClass(project)}>{project.name}</span>
       <span className="role">{project.role}</span>
       <span className="desc">{project.description}</span>
-      {project.href ? <span className="url">{new URL(project.href).host} ↗</span> : null}
+      {project.href ? <span className="url">{new URL(project.href).host}{external ? " ↗" : ""}</span> : null}
     </>
   );
 }

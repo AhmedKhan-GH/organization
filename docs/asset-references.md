@@ -83,6 +83,10 @@ The Sternbild bar links Subscribe and Join Org to placeholder pages on this site
 | Join Org | `JOIN` | `/organization/join/` (`app/join/`) | `https://sternbild.org/join` |
 | Sign In | `SIGN_IN` | None | `https://sternbild.ai/login` |
 
+## Research and Careers Pages
+
+The bar links Research to `ORG + "/research/"` and Careers to `ORG + "/careers/"`. Both move with `ORG` when the site moves to `sternbild.org`. On 2 December 2026 every research blog domain showed a parked page. Thus the Research page shows each blog address as plain text marked "Opens soon", and each research project's `link` in `lib/projects.ts` sends the landing page and the footer to its entry on the Research page. When a blog serves its site, make its address a link in `app/research/page.tsx`, and remove that project's `link`.
+
 ## Local Copies
 
 Some files remain local because a build step or local page reads them from disk:

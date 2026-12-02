@@ -1,3 +1,5 @@
+import { page } from "@/lib/site";
+
 /** Application wordmark display faces, keyed by project key. */
 export const productFonts = {
   atlas: { family: "Atlas Display", file: "AtlasDisplay-Regular.woff2" },
@@ -18,7 +20,10 @@ export type Project = {
   description: string;
   /** The project's own site: the applications' product sites and the research projects' blogs. */
   href?: string;
-  /** Where the project's links go for now: its GitHub Pages site, until its own domain points there. */
+  /**
+   * Where the project's links go for now, until its own domain serves its site: an application's GitHub Pages site, or
+   * a research project's entry on the Research page (see docs/asset-references.md).
+   */
   link?: string;
   /** The project's own display face for its name, for a project that has one. Other names use Sternbild Display. */
   font?: ProductFont;
@@ -72,6 +77,7 @@ const all = {
   },
   alioth: {
     name: "Alioth",
+    link: page("/research/#alioth"),
     href: "https://projectalioth.blog/",
     role: "Artificial Intelligence Research",
     mark: "alioth-icon.svg?v=20261201",
@@ -79,6 +85,7 @@ const all = {
   },
   polaris: {
     name: "Polaris",
+    link: page("/research/#polaris"),
     href: "https://projectpolaris.blog/",
     role: "Logistics Research",
     mark: "polaris-icon.svg?v=20261114",
@@ -86,6 +93,7 @@ const all = {
   },
   nebula: {
     name: "Nebula",
+    link: page("/research/#nebula"),
     href: "https://projectnebula.blog/",
     role: "Semiconductor Research",
     mark: "nebula-icon.svg?v=20261114",
@@ -93,6 +101,7 @@ const all = {
   },
   orion: {
     name: "Orion",
+    link: page("/research/#orion"),
     href: "https://projectorion.blog/",
     role: "Robotics Research",
     mark: "orion-icon.svg?v=20261107",
@@ -100,6 +109,7 @@ const all = {
   },
   betelgeuse: {
     name: "Betelgeuse",
+    link: page("/research/#betelgeuse"),
     href: "https://projectbetelgeuse.blog/",
     role: "Biotech Research",
     mark: "betelgeuse-icon.svg?v=20261129",
@@ -107,6 +117,7 @@ const all = {
   },
   eclipse: {
     name: "Eclipse",
+    link: page("/research/#eclipse"),
     href: "https://projecteclipse.blog/",
     role: "Cybersecurity Research",
     mark: "eclipse-icon.svg?v=20261202",
@@ -114,6 +125,7 @@ const all = {
   },
   quasar: {
     name: "Quasar",
+    link: page("/research/#quasar"),
     href: "https://projectquasar.blog/",
     role: "Quantitative Research",
     mark: "quasar-icon.svg?v=20261107t",
