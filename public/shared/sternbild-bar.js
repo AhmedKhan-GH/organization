@@ -6,18 +6,20 @@
  *   <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
  *
  * The bar has two variants:
- *   main     The organization site's header: 64 px tall, with the 29 px lockup 32 px from the left edge and the right side inset 32 px too, with Apps, Research, Assets, Newsletter and Join Org. At
- *            649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
- *   product  The bar above a product site's own header, with Learn More and Join Org. It is 52 px tall with a 1 px
+ *   main     The organization site's header: 64 px tall, with the 29 px lockup 32 px from the left edge and the right side inset 32 px too, with Apps, Research, Assets, Newsletter, Subscribe and Join. At
+ *            649 px and narrower it shows only the lockup and Join. The organization site uses it with "sticky".
+ *   product  The bar above a product site's own header, with Subscribe and Join. It is 52 px tall with a 1 px
  *            rule. Both sides are inset 32 px, so its lockup and right edge line up
  *            with the product header's. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
  *            and the buttons share a second row.
+ * The lockup links to the organization site, so the bar needs no separate link to it. Subscribe is for customers and
+ * will lead to the commercial site; Join is for members of the organization. Both open soon.
  * The link inside the tag is the fallback for a page without JavaScript. The attribute "sticky" keeps the bar at the
  * top of the window.
  *
  * Modifiers:
  *   audience="internal"  For internal sites, such as private company tools. The product bar shows an "Internal" label
- *                        in place of Learn More and Join Org, because internal readers are not invited to join.
+ *                        in place of Subscribe and Join, because internal readers are not invited to join.
  */
 (function () {
   var ORG = "https://ahmedkhan-gh.github.io/organization";
@@ -42,7 +44,8 @@
     "a { color: inherit; text-decoration: none; }",
     "a:focus-visible { outline: 1px solid " + C.bronze + "; outline-offset: 3px; }",
     ".row { display: flex; align-items: center; }",
-    ".brand { display: flex; align-items: center; }",
+    ".brand { display: flex; align-items: center; transition: opacity .15s; }",
+    ".brand:hover { opacity: .78; }",
     ".brand img { display: block; max-width: 100%; width: auto; }",
     ".off { opacity: .45; cursor: not-allowed; user-select: none; }",
     ".join { display: inline-flex; align-items: center; background: " + C.parchment + "; color: " + C.deep + ";",
@@ -59,7 +62,12 @@
     "nav { display: flex; align-items: center; gap: 28px; margin-left: auto; color: " + C.secondary + ";",
     '  font: 13px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .18em; text-transform: uppercase; }',
     'nav a:hover, nav a[aria-current="page"] { color: ' + C.parchment + "; }",
+    ".cta { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; margin-left: 4px;",
+    "  border: 1px solid " + C.parchment + "; color: " + C.parchment + ";",
+    '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; white-space: nowrap; }',
     ".join { height: 30px; padding: 0 14px; margin-left: 4px; }",
+    // The two buttons sit 10 px apart, closer than the 28 px between the links.
+    ".cta + .join { margin-left: -18px; }",
     "@media (max-width: 649px) {",
     "  .row { gap: 16px; padding: 0 16px; }",
     "  nav > :not(.join) { display: none; }",
@@ -137,8 +145,8 @@
       if (product && internal) {
         row.appendChild(el("span", { class: "tag" }, "Internal"));
       } else if (product) {
-        row.appendChild(el("a", { class: "cta", href: ORG + "/" }, "Learn More"));
-        row.appendChild(disabled("Join Org", "join off"));
+        row.appendChild(disabled("Subscribe", "cta off"));
+        row.appendChild(disabled("Join", "join off"));
       } else {
         var nav = el("nav", { "aria-label": "Sternbild" });
         LINKS.forEach(function (item) {
@@ -147,7 +155,8 @@
           nav.appendChild(a);
         });
         nav.appendChild(disabled("Newsletter", "off"));
-        nav.appendChild(disabled("Join Org", "join off"));
+        nav.appendChild(disabled("Subscribe", "cta off"));
+        nav.appendChild(disabled("Join", "join off"));
         row.appendChild(nav);
       }
 
