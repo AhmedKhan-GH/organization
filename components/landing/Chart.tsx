@@ -110,10 +110,11 @@ export function Chart() {
           </defs>
           {/* The horizon (dimming a little to either side), and three rings about the point, each a little fainter
               outwards: through the apps you learn in, the apps you work in, and the research projects. On the upright,
-              Atlas sits on the first ring, Sundial on the second and Alioth on the third. */}
+              Atlas sits on the first ring, Sundial on the second and Alioth on the third. The first ring's radius of 320
+              leaves room for Atlas's label under its mark, clear of the seal. */}
           <g className="construction">
             <line x1="-400" y1="940" x2="2000" y2="940" stroke="url(#horizon)" />
-            <path d="M 530 940 A 270 270 0 0 1 1070 940" strokeOpacity="1" />
+            <path d="M 480 940 A 320 320 0 0 1 1120 940" strokeOpacity="1" />
             <path d="M 250 940 A 550 550 0 0 1 1350 940" strokeOpacity=".86" />
             <path d="M -30 940 A 830 830 0 0 1 1630 940" strokeOpacity=".72" />
           </g>
@@ -137,16 +138,16 @@ export function Chart() {
 
         {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
             you write, on the second; and Alioth, the frontier of intelligence, on the third. */}
-        <ChartNode project={projects.atlas} step="App" className="east core lift" x="50.000%" y="67.000%" />
+        <ChartNode project={projects.atlas} step="App" className="south core" x="50.000%" y="62.000%" />
         <ChartNode project={projects.sundial} step="App" className="south core" x="50.000%" y="39.000%" />
 
         <div className="group">
-          <ChartNode project={projects.alidade} step="App" className="west learn" x="37.072%" y="76.646%" />
+          <ChartNode project={projects.alidade} step="App" className="west learn" x="35.188%" y="72.497%" />
           <ChartNode project={projects.astrolabe} step="App" className="west work" x="26.635%" y="53.659%" />
         </div>
 
         <div className="group">
-          <ChartNode project={projects.compass} step="App" className="east learn" x="62.928%" y="76.646%" />
+          <ChartNode project={projects.compass} step="App" className="east learn" x="64.812%" y="72.497%" />
           <ChartNode project={projects.caliper} step="App" className="east work" x="73.365%" y="53.659%" />
         </div>
       </div>
