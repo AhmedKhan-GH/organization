@@ -61,7 +61,7 @@ const fitMission = `
 /** The first screen: the drawing of the applications and research projects about the logo, then the name. */
 export function Chart() {
   return (
-    <section className="chart" aria-label="Alidade then Astrolabe, Compass then Caliper, and the research projects">
+    <section className="chart" aria-label="Atlas then Sundial then Alioth, Alidade then Astrolabe, Compass then Caliper, and the research projects">
       <div className="sky">
         {beams.map((beam, i) => (
           <svg key={i} className="beam" viewBox="0 0 1600 1000" aria-hidden="true" style={{ "--beam-cycle": beam.cycle, "--beam-phase": beam.phase } as CSSProperties}>
@@ -110,7 +110,7 @@ export function Chart() {
           </defs>
           {/* The horizon (dimming a little to either side), and three rings about the point, each a little fainter
               outwards: through the apps you learn in, the apps you work in, and the research projects. On the upright,
-              Alioth sits on the third ring and Atlas on the second. */}
+              Atlas sits on the first ring, Sundial on the second and Alioth on the third. */}
           <g className="construction">
             <line x1="-400" y1="940" x2="2000" y2="940" stroke="url(#horizon)" />
             <path d="M 530 940 A 270 270 0 0 1 1070 940" strokeOpacity="1" />
@@ -135,8 +135,10 @@ export function Chart() {
         {/* Eclipse mirrors Betelgeuse: the second ring, on the 18-degree ray to the left, inside Astrolabe's 36-degree ray. */}
         <ChartNode project={projects.eclipse} className="r west rise" x="37.357%" y="42.855%" />
 
-        {/* Atlas, the organization's central knowledge base, on the upright on the second ring. */}
-        <ChartNode project={projects.atlas} step="App" className="south core" x="50.000%" y="39.000%" />
+        {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
+            you write, on the second; and Alioth, the frontier of intelligence, on the third. */}
+        <ChartNode project={projects.atlas} step="App" className="east core lift" x="50.000%" y="67.000%" />
+        <ChartNode project={projects.sundial} step="App" className="south core" x="50.000%" y="39.000%" />
 
         <div className="group">
           <ChartNode project={projects.alidade} step="App" className="west learn" x="37.072%" y="76.646%" />
