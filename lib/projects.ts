@@ -7,6 +7,7 @@ export const productFonts = {
   astrolabe: { family: "Astrolabe Display", file: "AstrolabeDisplay-Regular.woff2" },
   compass: { family: "Compass Display", file: "CompassDisplay-Regular.woff2" },
   caliper: { family: "Caliper Display", file: "CaliperDisplay-Regular.woff2" },
+  sundial: { family: "Sundial Display", file: "SundialDisplay-Regular.woff2" },
 } as const;
 
 export type ProductFont = keyof typeof productFonts;
@@ -74,6 +75,14 @@ const all = {
     href: "https://caliperapp.ai/",
     link: "https://ahmedkhan-gh.github.io/caliper/",
     font: "caliper",
+  },
+  sundial: {
+    name: "Sundial",
+    role: "Digital Literature Studio",
+    mark: "sundial-icon-minerals.svg?v=20261203",
+    description: "A quiet studio for drafting beautiful prose, with no AI between you and the page.",
+    link: "https://ahmedkhan-gh.github.io/sundial/",
+    font: "sundial",
   },
   alioth: {
     name: "Alioth",

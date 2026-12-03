@@ -30,7 +30,7 @@ export default function Home() {
         <main id="top">
           <Chart />
           <IndexSection className="index" id="apps" label="Apps">
-            <ProjectList lead={projects.atlas} rest={applications.map(key => projects[key])} kicker="App" />
+            <ProjectList lead={[projects.atlas, projects.sundial]} rest={applications.map(key => projects[key])} kicker="App" />
           </IndexSection>
           <IndexSection className="research" id="research" label="Research">
             <ProjectList lead={projects[research[0]]} rest={research.slice(1).map(key => projects[key])} kicker="Project" />
