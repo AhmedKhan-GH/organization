@@ -138,8 +138,8 @@ export function Chart() {
 
         {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
             you write, on the second; and Alioth, the frontier of intelligence, on the third. */}
-        <ChartNode project={projects.atlas} step="App" className="south core" x="50.000%" y="62.000%" />
-        <ChartNode project={projects.sundial} step="App" className="south core" x="50.000%" y="39.000%" />
+        <ChartNode project={projects.atlas} step="App" className="south" x="50.000%" y="62.000%" />
+        <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="39.000%" />
 
         <div className="group">
           <ChartNode project={projects.alidade} step="App" className="west learn" x="35.188%" y="72.497%" />

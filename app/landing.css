@@ -187,10 +187,10 @@ img { display: block; max-width: 100%; height: auto; }
 .projects li.lead .name { font-size: 28px; letter-spacing: .24em; }
 .projects li.lead .role { font-size: 16px; }
 .projects li.lead .desc { font-size: 18px; max-width: 56ch; }
-/* Two leads, Atlas and Sundial, share the lead row, each across half of it. */
-.projects.paired li.lead { grid-column: span 2; align-content: center; }
-.projects.paired li.lead + li.lead { border-left: 1px solid var(--rule-faint); padding-left: 24px; }
-.projects.paired li.lead .desc { max-width: 40ch; }
+/* The six apps sit in two rows of three, as the drawing's first and second rings hold them. */
+.index .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.index .projects li:nth-child(3n + 1) { border-left: 0; padding-left: 8px; }
+.index .projects li:nth-child(n + 4) { border-top: 1px solid var(--rule-faint); }
 .projects a.card { display: contents; color: inherit; text-decoration: none; }
 .projects li:has(a.card:hover) .name { color: var(--bronze-hover); }
 
@@ -204,8 +204,8 @@ img { display: block; max-width: 100%; height: auto; }
   .projects li + li:not(.lead), .projects li.lead + li, .research .projects li:nth-child(3n + 2) { border-left: 0; padding-left: 4px; }
   .projects li + li { border-top: 1px solid var(--rule-faint); }
   .projects li.lead { grid-template-columns: 72px minmax(0, 1fr); padding: 32px 12px; border-bottom: 0; }
-  .projects.paired li.lead { grid-column: auto; }
-  .projects.paired li.lead + li.lead { border-left: 0; padding-left: 12px; }
+  .index .projects { grid-template-columns: minmax(0, 1fr); }
+  .index .projects li:nth-child(3n + 1) { padding-left: 4px; }
   .projects img, .projects li.lead img { width: 56px; height: 56px; margin: 0; grid-row: 1 / span 5; }
   .projects li.lead img { width: 72px; height: 72px; }
   .projects .kicker, .projects .name, .projects .role, .projects .desc, .projects .url { grid-column: 2; }
