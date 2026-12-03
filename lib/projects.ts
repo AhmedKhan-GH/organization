@@ -151,8 +151,9 @@ export const nameClass = (project: Project) => (project.font ? `name font-${proj
 /** The id of the project's entry in the page's lists, which the drawing's marks link to. */
 export const entryId = (project: Project) => project.name.toLowerCase();
 
-/** The applications, in the order the site lists them. */
-export const applications: ProjectKey[] = ["alidade", "astrolabe", "compass", "caliper"];
+/** The applications, in the order the site lists them: the first ring (Alidade, Atlas, Compass), then the second
+ * (Astrolabe, Sundial, Caliper), as the drawing places them. */
+export const applications: ProjectKey[] = ["alidade", "atlas", "compass", "astrolabe", "sundial", "caliper"];
 
 /** The research projects, in the order the site lists them. */
 export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "betelgeuse", "eclipse", "quasar"];
