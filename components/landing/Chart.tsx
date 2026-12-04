@@ -108,16 +108,14 @@ export function Chart() {
               <path className="flow-head" d="M0 0.5 L12 6 L0 11.5 Z" />
             </marker>
           </defs>
-          {/* The horizon (dimming a little to either side), and four rings about the point, each a little fainter
-              outwards: through the apps you learn in, the apps you work in, and the research projects across rings 2, 3
-              and 4. On the upright, Atlas sits on the first ring, Sundial on the second and Alioth on the third. The
-              first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the seal. */}
+          {/* The horizon (dimming a little to either side), and two rings about the point for the apps only: the apps
+              you learn in, then the apps you work in. On the upright, Atlas sits on the first ring and Sundial on the
+              second. The first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the seal.
+              Research projects sit outside both rings, on the beam arms. */}
           <g className="construction">
             <line x1="-400" y1="1060" x2="2720" y2="1060" stroke="url(#horizon)" />
             <path d="M 840 1060 A 320 320 0 0 1 1480 1060" strokeOpacity="1" />
             <path d="M 610 1060 A 550 550 0 0 1 1710 1060" strokeOpacity=".86" />
-            <path d="M 330 1060 A 830 830 0 0 1 1990 1060" strokeOpacity=".72" />
-            <path d="M 120 1060 A 1040 1040 0 0 1 2200 1060" strokeOpacity=".58" />
           </g>
           {/* The logo centred on the horizon: its rays' meeting point, (512, 851.1) in the logo file's 1024 units, is
               the beams' origin, so its crown spikes and stars lie along the five beams. At .328 it sits below the two
@@ -127,35 +125,31 @@ export function Chart() {
           <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="992.2" y="892.25" width="335.5" height="335.5" />
         </svg>
 
-        {/* Ring 3: Alioth on the upright, Quasar/Nebula on the 18-degree rays, Polaris/Orion on the 36-degree rays, and
-            Cygnus/Enceladus at 68 degrees either side of the upright, clear of Astrolabe/Caliper above and Parallax/Comet below. */}
+        {/* Research projects sit on invisible arms that continue the seal's beams from (1160, 1171.15): three on each of the
+            18- and 36-degree beams and three on a further arm at 54 degrees, mirrored west and east and all outside the
+            two app rings. Alioth stands alone on the upright. */}
         <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="20.536%" />
-        <ChartNode project={projects.quasar} className="r west" x="37.546%" y="25.171%" />
-        <ChartNode project={projects.nebula} className="r east" x="62.454%" y="25.171%" />
-        <ChartNode project={projects.polaris} className="r west" x="26.758%" y="38.304%" />
-        <ChartNode project={projects.orion} className="r east" x="73.242%" y="38.304%" />
-        <ChartNode project={projects.cygnus} className="r west" x="16.829%" y="66.882%" />
-        <ChartNode project={projects.enceladus} className="r east" x="83.171%" y="66.882%" />
-
-        {/* Ring 4: Omega/Aurora on the 18-degree rays, Pulsar/Phoenix on the 36-degree rays, Solstice/Equinox at 57 degrees,
-            and Mira/Eridanus at 80 degrees with labels beneath their marks, clear of Cygnus/Enceladus above and the horizon below. */}
-        <ChartNode project={projects.omega} className="r west" x="34.747%" y="7.326%" />
-        <ChartNode project={projects.aurora} className="r east" x="65.253%" y="7.326%" />
-        <ChartNode project={projects.pulsar} className="r west" x="21.425%" y="23.097%" />
-        <ChartNode project={projects.phoenix} className="r east" x="78.575%" y="23.097%" />
-        <ChartNode project={projects.solstice} className="r west" x="12.404%" y="44.069%" />
-        <ChartNode project={projects.equinox} className="r east" x="87.596%" y="44.069%" />
-        <ChartNode project={projects.mira} className="r south" x="5.853%" y="78.518%" />
-        <ChartNode project={projects.eridanus} className="r south" x="94.147%" y="78.518%" />
-
-        {/* Ring 2 research: Perseus on the 18-degree ray to the right, Eclipse mirroring it on the left, and Parallax/Comet at 80 degrees. */}
-        <ChartNode project={projects.perseus} className="r east rise" x="58.720%" y="48.978%" />
-        <ChartNode project={projects.eclipse} className="r west rise" x="41.280%" y="48.978%" />
-        <ChartNode project={projects.parallax} className="r west" x="26.653%" y="86.115%" />
-        <ChartNode project={projects.comet} className="r east" x="73.347%" y="86.115%" />
+        <ChartNode project={projects.eclipse} className="r west" x="40.410%" y="43.428%" />
+        <ChartNode project={projects.perseus} className="r east" x="59.590%" y="43.428%" />
+        <ChartNode project={projects.quasar} className="r west" x="38.012%" y="28.143%" />
+        <ChartNode project={projects.nebula} className="r east" x="61.988%" y="28.143%" />
+        <ChartNode project={projects.omega} className="r west" x="35.748%" y="13.707%" />
+        <ChartNode project={projects.aurora} className="r east" x="64.252%" y="13.707%" />
+        <ChartNode project={projects.polaris} className="r west" x="26.058%" y="36.306%" />
+        <ChartNode project={projects.orion} className="r east" x="73.942%" y="36.306%" />
+        <ChartNode project={projects.pulsar} className="r west" x="21.117%" y="22.221%" />
+        <ChartNode project={projects.phoenix} className="r east" x="78.883%" y="22.221%" />
+        <ChartNode project={projects.mira} className="r west" x="16.684%" y="9.580%" />
+        <ChartNode project={projects.eridanus} className="r east" x="83.316%" y="9.580%" />
+        <ChartNode project={projects.cygnus} className="r west" x="26.287%" y="68.880%" />
+        <ChartNode project={projects.enceladus} className="r east" x="73.713%" y="68.880%" />
+        <ChartNode project={projects.solstice} className="r west" x="19.488%" y="58.646%" />
+        <ChartNode project={projects.equinox} className="r east" x="80.512%" y="58.646%" />
+        <ChartNode project={projects.parallax} className="r west" x="12.688%" y="48.412%" />
+        <ChartNode project={projects.comet} className="r east" x="87.312%" y="48.412%" />
 
         {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
-            you write, on the second; and Alioth, the frontier of intelligence, on the third. */}
+            you write, on the second; and Alioth, the frontier of intelligence, beyond them. */}
         <ChartNode project={projects.atlas} step="App" className="south" x="50.000%" y="66.071%" />
         <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="45.536%" />
 
