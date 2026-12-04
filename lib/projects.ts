@@ -33,7 +33,7 @@ export type Project = {
 const all = {
   atlas: {
     name: "Atlas",
-    role: "Open Knowledge Ecosystem",
+    role: "Open Knowledge Library",
     mark: "atlas-icon-minerals.svg?v=20261129",
     description: "The central knowledge base for the organization, exhaustively exploring a broad range of curated subjects and resources.",
     href: "https://atlasknowledge.io/",
