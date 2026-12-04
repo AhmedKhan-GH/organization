@@ -131,9 +131,9 @@ export function Chart() {
         <ChartNode project={projects.quasar} className="r west" x="31.942%" y="16.191%" />
         <ChartNode project={projects.orion} className="r east" x="83.700%" y="30.900%" />
         <ChartNode project={projects.nebula} className="r east" x="68.058%" y="16.191%" />
-        {/* Betelgeuse on the second ring, on the 18-degree ray to the right, inside Caliper's 36-degree ray. */}
-        <ChartNode project={projects.betelgeuse} className="r east rise" x="62.643%" y="42.855%" />
-        {/* Eclipse mirrors Betelgeuse: the second ring, on the 18-degree ray to the left, inside Astrolabe's 36-degree ray. */}
+        {/* Sirius on the second ring, on the 18-degree ray to the right, inside Caliper's 36-degree ray. */}
+        <ChartNode project={projects.sirius} className="r east rise" x="62.643%" y="42.855%" />
+        {/* Eclipse mirrors Sirius: the second ring, on the 18-degree ray to the left, inside Astrolabe's 36-degree ray. */}
         <ChartNode project={projects.eclipse} className="r west rise" x="37.357%" y="42.855%" />
         {/* Parallax and Comet on the second ring at 80 degrees either side of the upright, clear of Alidade and Compass and inside the third ring. */}
         <ChartNode project={projects.parallax} className="r west" x="16.147%" y="84.449%" />

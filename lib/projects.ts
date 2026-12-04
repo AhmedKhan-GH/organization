@@ -104,9 +104,9 @@ const all = {
     name: "Nebula",
     link: page("/research/#nebula"),
     href: "https://projectnebula.blog/",
-    role: "Semiconductor Research",
+    role: "Biotech Research",
     mark: "nebula-icon.svg?v=20261114",
-    description: "From first hardware programs to a full GPU for graphics and machine learning.",
+    description: "Machine learning applied to biotechnology.",
   },
   orion: {
     name: "Orion",
@@ -116,13 +116,12 @@ const all = {
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics.",
   },
-  betelgeuse: {
-    name: "Betelgeuse",
-    link: page("/research/#betelgeuse"),
-    href: "https://projectbetelgeuse.blog/",
-    role: "Biotech Research",
-    mark: "betelgeuse-icon.svg?v=20261129",
-    description: "Machine learning applied to biotechnology.",
+  sirius: {
+    name: "Sirius",
+    link: page("/research/#sirius"),
+    role: "Semiconductor Research",
+    mark: "placeholder-hexagon.svg",
+    description: "From first hardware programs to a full GPU for graphics and machine learning.",
   },
   eclipse: {
     name: "Eclipse",
@@ -170,4 +169,4 @@ export const entryId = (project: Project) => project.name.toLowerCase();
 export const applications: ProjectKey[] = ["alidade", "atlas", "compass", "astrolabe", "sundial", "caliper"];
 
 /** The research projects, in the order the site lists them. */
-export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "betelgeuse", "eclipse", "quasar", "parallax", "comet"];
+export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "sirius", "eclipse", "quasar", "parallax", "comet"];

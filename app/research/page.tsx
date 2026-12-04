@@ -8,7 +8,7 @@ import "../landing.css";
 import "./research.css";
 
 const title = "Sternbild Research";
-const description = "Sternbild's nine research projects, from the foundations of intelligence to operations, semiconductors, robotics, biotechnology, cybersecurity, quantitative finance, literature and cognitive science.";
+const description = "Sternbild's nine research projects, from the foundations of intelligence to operations, biotechnology, robotics, semiconductors, cybersecurity, quantitative finance, literature and cognitive science.";
 
 export const metadata: Metadata = {
   title,
@@ -52,7 +52,7 @@ export default function Research() {
           <h1 className="rs-title" id="rs-title">Sternbild Research</h1>
           <p className="rs-intro">
             Sternbild has nine research projects. Alioth works on the foundations of intelligence, and the
-            other eight cover operations, semiconductors, robotics, biotechnology, cybersecurity, quantitative finance,
+            other eight cover operations, biotechnology, robotics, semiconductors, cybersecurity, quantitative finance,
             literature and cognitive science. Blogs for the projects open soon.
           </p>
         </section>
