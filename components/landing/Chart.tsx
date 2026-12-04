@@ -126,8 +126,8 @@ export function Chart() {
         </svg>
 
         {/* Research projects sit on invisible arms that continue the seal's beams from (1160, 1171.15): three each on the
-            18- and 36-degree beams, two on a further arm at 54 degrees and one at 72 degrees, mirrored west and east, and all
-            outside the two app rings. Alioth stands alone on the upright. */}
+            18- and 36-degree beams, two on a further arm at 54 degrees, and one far out on a 72-degree arm, mirrored west
+            and east and all outside the two app rings. Alioth stands alone on the upright. */}
         <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="20.536%" />
         <ChartNode project={projects.eclipse} className="r west" x="39.744%" y="39.182%" />
         <ChartNode project={projects.perseus} className="r east" x="60.256%" y="39.182%" />
@@ -143,13 +143,13 @@ export function Chart() {
         <ChartNode project={projects.eridanus} className="r east" x="84.963%" y="4.885%" />
         <ChartNode project={projects.cygnus} className="r west" x="26.287%" y="68.880%" />
         <ChartNode project={projects.enceladus} className="r east" x="73.713%" y="68.880%" />
-        <ChartNode project={projects.solstice} className="r south" x="13.734%" y="49.987%" />
-        <ChartNode project={projects.equinox} className="r south" x="86.266%" y="49.987%" />
-        <ChartNode project={projects.parallax} className="r west" x="20.075%" y="84.426%" />
-        <ChartNode project={projects.comet} className="r east" x="79.925%" y="84.426%" />
+        <ChartNode project={projects.solstice} className="r west" x="13.734%" y="49.987%" />
+        <ChartNode project={projects.equinox} className="r east" x="86.266%" y="49.987%" />
+        <ChartNode project={projects.parallax} className="r west" x="11.876%" y="78.908%" />
+        <ChartNode project={projects.comet} className="r east" x="88.124%" y="78.908%" />
 
         {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
-            you write, on the second; and Alioth, the frontier of intelligence, on the third. */}
+            you write, on the second; and Alioth, the frontier of intelligence, beyond them. */}
         <ChartNode project={projects.atlas} step="App" className="south" x="50.000%" y="66.071%" />
         <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="45.536%" />
 
