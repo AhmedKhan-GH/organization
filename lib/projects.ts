@@ -188,6 +188,13 @@ const all = {
     mark: "placeholder-hexagon.svg",
     description: "Materials and chemistry, from single molecules to the matter technology is built from.",
   },
+  eridanus: {
+    name: "Eridanus",
+    link: page("/research/#eridanus"),
+    role: "Energy Research",
+    mark: "placeholder-hexagon.svg",
+    description: "Renewables, fusion, storage and grids, and the power behind compute.",
+  },
   solstice: {
     name: "Solstice",
     link: page("/research/#solstice"),
@@ -247,6 +254,7 @@ export const research: ProjectKey[] = [
   "pulsar",
   "phoenix",
   "mira",
+  "eridanus",
   "solstice",
   "equinox",
   "cygnus",

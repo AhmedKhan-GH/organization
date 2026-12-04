@@ -83,7 +83,7 @@ export function Chart() {
               <stop offset="1" stopColor="#6a655a" stopOpacity=".55" />
             </linearGradient>
             {/* The beams' light: softened edges, and a faint wider glow of the same light around them. */}
-            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-240" width="2440" height="1440" colorInterpolationFilters="sRGB">
+            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-180" width="2440" height="1380" colorInterpolationFilters="sRGB">
               <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft" />
               <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="wide" />
               <feComponentTransfer in="wide" result="glow">
@@ -110,9 +110,8 @@ export function Chart() {
           </defs>
           {/* The horizon (dimming a little to either side), and four rings about the point, each a little fainter
               outwards: through the apps you learn in, the apps you work in, and the research projects across rings 2, 3
-              and 4. On the upright, Atlas sits on the first ring, Sundial on the second, Alioth on the third and Mira
-              on the fourth. The first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the
-              seal. */}
+              and 4. On the upright, Atlas sits on the first ring, Sundial on the second and Alioth on the third. The
+              first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the seal. */}
           <g className="construction">
             <line x1="-400" y1="1060" x2="2720" y2="1060" stroke="url(#horizon)" />
             <path d="M 840 1060 A 320 320 0 0 1 1480 1060" strokeOpacity="1" />
@@ -138,14 +137,16 @@ export function Chart() {
         <ChartNode project={projects.cygnus} className="r west" x="16.829%" y="66.882%" />
         <ChartNode project={projects.enceladus} className="r east" x="83.171%" y="66.882%" />
 
-        {/* Ring 4: Mira on the upright, Omega/Aurora on the 18-degree rays, Pulsar/Phoenix on the 36-degree rays, and Solstice/Equinox at 57 degrees. */}
-        <ChartNode project={projects.mira} className="r south" x="50.000%" y="1.786%" />
+        {/* Ring 4: Omega/Aurora on the 18-degree rays, Pulsar/Phoenix on the 36-degree rays, Solstice/Equinox at 57 degrees,
+            and Mira/Eridanus at 80 degrees with labels beneath their marks, clear of Cygnus/Enceladus above and the horizon below. */}
         <ChartNode project={projects.omega} className="r west" x="34.747%" y="7.326%" />
         <ChartNode project={projects.aurora} className="r east" x="65.253%" y="7.326%" />
         <ChartNode project={projects.pulsar} className="r west" x="21.425%" y="23.097%" />
         <ChartNode project={projects.phoenix} className="r east" x="78.575%" y="23.097%" />
         <ChartNode project={projects.solstice} className="r west" x="12.404%" y="44.069%" />
         <ChartNode project={projects.equinox} className="r east" x="87.596%" y="44.069%" />
+        <ChartNode project={projects.mira} className="r south" x="5.853%" y="78.518%" />
+        <ChartNode project={projects.eridanus} className="r south" x="94.147%" y="78.518%" />
 
         {/* Ring 2 research: Perseus on the 18-degree ray to the right, Eclipse mirroring it on the left, and Parallax/Comet at 80 degrees. */}
         <ChartNode project={projects.perseus} className="r east rise" x="58.720%" y="48.978%" />
