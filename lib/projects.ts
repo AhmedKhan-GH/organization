@@ -140,6 +140,20 @@ const all = {
     mark: "quasar-icon.svg?v=20261107t",
     description: "The mathematics of physics applied to trading, from random walks to how orders move prices.",
   },
+  parallax: {
+    name: "Parallax",
+    link: page("/research/#parallax"),
+    role: "Literary Research",
+    mark: "parallax-icon.svg?v=20261204",
+    description: "The great books of fiction, poetry, philosophy and history, read as one conversation, and research into clear thought and writing.",
+  },
+  comet: {
+    name: "Comet",
+    link: page("/research/#comet"),
+    role: "Cognitive Research",
+    mark: "comet-icon.svg?v=20261204",
+    description: "The science of how people learn, remember and reason, applied to how Sternbild's learning apps teach.",
+  },
 } satisfies Record<string, Project>;
 
 export type ProjectKey = keyof typeof all;
@@ -156,4 +170,4 @@ export const entryId = (project: Project) => project.name.toLowerCase();
 export const applications: ProjectKey[] = ["alidade", "atlas", "compass", "astrolabe", "sundial", "caliper"];
 
 /** The research projects, in the order the site lists them. */
-export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "betelgeuse", "eclipse", "quasar"];
+export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "betelgeuse", "eclipse", "quasar", "parallax", "comet"];

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="115.198" y="60" width="793.604" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dx="0" dy="14" result="shadow"/><feFlood flood-color="#000000" flood-opacity="0.3"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-1" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36332d"/>
+      <stop offset="0.5" stop-color="#211f1b"/>
+      <stop offset="1" stop-color="#141311"/>
+    </linearGradient>
+    <filter id="filter-2" filterUnits="userSpaceOnUse" x="80" y="60" width="864" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#050403" flood-opacity="0.35"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-parchment" x1="512" y1="497" x2="512" y2="557" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f0e4"/>
+      <stop offset="0.5" stop-color="#e8e0d0"/>
+      <stop offset="1" stop-color="#cfc3aa"/>
+    </linearGradient>
+    <linearGradient id="fade-1" x1="635.847" y1="527.250" x2="172.330" y2="551.542" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d8b27a" stop-opacity="1"/>
+      <stop offset="0.27" stop-color="#d8b27a" stop-opacity="0.72"/>
+      <stop offset="0.6" stop-color="#b38b59" stop-opacity="0.16"/>
+      <stop offset="0.86" stop-color="#8d6a3e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8d6a3e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade-2" x1="635.847" y1="527.250" x2="197.138" y2="284.070" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#e8e0d0" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fade-3" cx="635.847" cy="527.250" r="83.600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.85"/>
+      <stop offset="0.34" stop-color="#e8e0d0" stop-opacity="0.468"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <title>Comet</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g filter="url(#filter-1)">
+      <path id="Tile" d="M512 100 L868.802 306 L868.802 718 L512 924 L155.198 718 L155.198 306 Z" fill="url(#linear-gradient-1)"/>
+    </g>
+    <path id="Border" d="M512 113.004 L857.541 312.502 L857.541 711.498 L512 910.996 L166.459 711.498 L166.459 312.502 Z" fill="none" stroke="#e8e0d0" stroke-width="22.523"/>
+    <g filter="url(#filter-2)">
+      <g id="Comet">
+        <path id="Dust_tail" data-name="Dust tail" d="M642.235 491.025C662.241 494.553 675.6 513.631 672.073 533.638C668.545 553.644 649.466 567.003 629.46 563.475C547.645 594.087 475.956 625.559 410.143 654.916C345.792 683.702 286.985 710.459 229.307 734.705L223.967 731.621L177.721 570.344V357.702C250.424 349.856 324.354 354.287 395.267 371.065C485.294 392.238 570.369 433.298 642.235 491.025Z" fill="url(#fade-1)"/>
+        <path id="Ion_tail" data-name="Ion tail" d="M638.482 522.497C641.107 523.953 642.055 527.26 640.6 529.885C639.145 532.51 635.838 533.458 633.213 532.003L414.78 408.749L216.281 296.743L219.942 294.629L418.205 402.571Z" fill="url(#fade-2)"/>
+        <path id="Coma_glow" data-name="Coma glow" d="M719.447 527.25C719.447 573.421 682.018 610.85 635.847 610.85C589.676 610.85 552.247 573.421 552.247 527.25C552.247 481.079 589.676 443.65 635.847 443.65C682.018 443.65 719.447 481.079 719.447 527.25Z" fill="url(#fade-3)"/>
+        <path id="Coma" data-name="Coma" d="M665.943 527.25C665.943 543.872 652.469 557.346 635.847 557.346C619.226 557.346 605.751 543.872 605.751 527.25C605.751 510.629 619.226 497.154 635.847 497.154C652.469 497.154 665.943 510.629 665.943 527.25Z" fill="url(#linear-gradient-parchment)"/>
+      </g>
+    </g>
+  </g>
+</svg>

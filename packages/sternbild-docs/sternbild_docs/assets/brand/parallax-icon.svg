@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="115.198" y="60" width="793.604" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dx="0" dy="14" result="shadow"/><feFlood flood-color="#000000" flood-opacity="0.3"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-1" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36332d"/>
+      <stop offset="0.5" stop-color="#211f1b"/>
+      <stop offset="1" stop-color="#141311"/>
+    </linearGradient>
+    <filter id="filter-2" filterUnits="userSpaceOnUse" x="80" y="60" width="864" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#050403" flood-opacity="0.35"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-2" x1="512" y1="249" x2="512" y2="743" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f0e4"/>
+      <stop offset="0.5" stop-color="#e8e0d0"/>
+      <stop offset="1" stop-color="#cfc3aa"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="512" y1="461" x2="512" y2="587" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d8b27a"/>
+      <stop offset="0.55" stop-color="#b38b59"/>
+      <stop offset="1" stop-color="#8d6a3e"/>
+    </linearGradient>
+  </defs>
+  <title>Parallax</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g filter="url(#filter-1)">
+      <path id="Tile" d="M512 100 L868.802 306 L868.802 718 L512 924 L155.198 718 L155.198 306 Z" fill="url(#linear-gradient-1)"/>
+    </g>
+    <path id="Border" d="M512 113.004 L857.541 312.502 L857.541 711.498 L512 910.996 L166.459 711.498 L166.459 312.502 Z" fill="none" stroke="#e8e0d0" stroke-width="22.523"/>
+    <g filter="url(#filter-2)">
+      <g id="Parallax">
+        <path id="Sight_line__beyond" data-name="Sight line, beyond" d="M537.491 407.36C570.856 367.662 604.22 327.963 637.585 288.264L634.959 285.955C599.844 324.114 564.729 362.273 529.615 400.433Z" fill="url(#linear-gradient-2)" opacity="0.75"/>
+        <path id="Sight_line__beyond-2" data-name="Sight line, beyond" d="M494.385 400.433C459.271 362.273 424.156 324.114 389.041 285.955L386.415 288.264C419.78 327.963 453.144 367.662 486.509 407.36Z" fill="url(#linear-gradient-2)" opacity="0.75"/>
+        <path id="Orbit__near_half" data-name="Orbit, near half" d="M714.103 713.867C673.846 731.331 598.414 743.086 512 743.086C425.586 743.086 350.154 731.331 309.897 713.867Q311.411 712.62 312.848 711.183Q315.973 708.058 318.204 704.562C354.416 718.444 427.606 727.935 512 727.935C596.394 727.935 669.584 718.444 705.796 704.562Q708.027 708.058 711.152 711.183Q712.589 712.62 714.103 713.867Z" fill="url(#linear-gradient-2)"/>
+        <path id="Earth" data-name="Earth" d="M310.951 684.811C310.951 698.329 299.993 709.287 286.475 709.287C272.958 709.287 262 698.329 262 684.811C262 671.294 272.958 660.336 286.475 660.336C299.993 660.336 310.951 671.294 310.951 684.811Z" fill="url(#linear-gradient-2)"/>
+        <path id="Earth-2" data-name="Earth" d="M762 684.811C762 698.329 751.042 709.287 737.524 709.287C724.007 709.287 713.049 698.329 713.049 684.811C713.049 671.294 724.007 660.336 737.524 660.336C751.042 660.336 762 671.294 762 684.811Z" fill="url(#linear-gradient-2)"/>
+        <path id="Sight_line" data-name="Sight line" d="M319.859 664.504C378.034 595.125 436.21 525.747 494.385 456.369L486.509 449.441C425.125 515.997 363.74 582.553 302.356 649.109Z" fill="url(#linear-gradient-2)"/>
+        <path id="Sight_line-2" data-name="Sight line" d="M721.644 649.109C660.26 582.553 598.875 515.997 537.491 449.441L529.615 456.369C587.79 525.747 645.966 595.125 704.141 664.504Z" fill="url(#linear-gradient-2)"/>
+        <path id="Near_star" data-name="Near star" d="M531.814 428.401C531.814 439.344 522.943 448.214 512 448.214C501.057 448.214 492.186 439.344 492.186 428.401C492.186 417.458 501.057 408.587 512 408.587C522.943 408.587 531.814 417.458 531.814 428.401Z" fill="url(#linear-gradient-2)"/>
+        <path id="Parallax_angle" data-name="Parallax angle" d="M413.472 572.817 504.209 464.607Q505.788 462.724 506.536 460.574C508.338 460.88 510.165 461.035 512 461.035C513.835 461.035 515.662 460.88 517.464 460.574Q517.466 460.582 517.469 460.59Q518.218 462.731 519.791 464.607L610.528 572.817A113.641 28.422 0 0 1 413.472 572.817Z" fill="url(#linear-gradient-3)"/>
+      </g>
+    </g>
+  </g>
+</svg>
