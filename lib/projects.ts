@@ -88,7 +88,7 @@ const all = {
     name: "Alioth",
     link: page("/research/#alioth"),
     href: "https://projectalioth.blog/",
-    role: "Artificial Intelligence Research",
+    role: "Intelligence Research",
     mark: "alioth-icon.svg?v=20261201",
     description: "Foundational work on how models learn, what they represent inside, how to align them, and how to run them efficiently.",
   },
@@ -96,17 +96,17 @@ const all = {
     name: "Polaris",
     link: page("/research/#polaris"),
     href: "https://projectpolaris.blog/",
-    role: "Logistics Research",
+    role: "Operations Research",
     mark: "polaris-icon.svg?v=20261114",
-    description: "Ontology-driven logistics systems, and the security to protect their data at scale.",
+    description: "The inner workings of business: logistics, supply chains, planning and decisions, and the security to protect their data.",
   },
   nebula: {
     name: "Nebula",
     link: page("/research/#nebula"),
     href: "https://projectnebula.blog/",
-    role: "Semiconductor Research",
+    role: "Biotech Research",
     mark: "nebula-icon.svg?v=20261114",
-    description: "From first hardware programs to a full GPU for graphics and machine learning.",
+    description: "Machine learning applied to biotechnology.",
   },
   orion: {
     name: "Orion",
@@ -116,13 +116,12 @@ const all = {
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics.",
   },
-  betelgeuse: {
-    name: "Betelgeuse",
-    link: page("/research/#betelgeuse"),
-    href: "https://projectbetelgeuse.blog/",
-    role: "Biotech Research",
-    mark: "betelgeuse-icon.svg?v=20261129",
-    description: "Machine learning applied to biotechnology.",
+  sirius: {
+    name: "Sirius",
+    link: page("/research/#sirius"),
+    role: "Semiconductor Research",
+    mark: "placeholder-hexagon.svg",
+    description: "From first hardware programs to a full GPU for graphics and machine learning.",
   },
   eclipse: {
     name: "Eclipse",
@@ -140,6 +139,20 @@ const all = {
     mark: "quasar-icon.svg?v=20261107t",
     description: "The mathematics of physics applied to trading, from random walks to how orders move prices.",
   },
+  parallax: {
+    name: "Parallax",
+    link: page("/research/#parallax"),
+    role: "Literary Research",
+    mark: "parallax-icon.svg?v=20261204",
+    description: "The great books of fiction, poetry, philosophy and history, read as one conversation, and research into clear thought and writing.",
+  },
+  comet: {
+    name: "Comet",
+    link: page("/research/#comet"),
+    role: "Cognitive Research",
+    mark: "comet-icon.svg?v=20261204",
+    description: "The science of how people learn, remember and reason, applied to how Sternbild's learning apps teach.",
+  },
 } satisfies Record<string, Project>;
 
 export type ProjectKey = keyof typeof all;
@@ -156,4 +169,4 @@ export const entryId = (project: Project) => project.name.toLowerCase();
 export const applications: ProjectKey[] = ["alidade", "atlas", "compass", "astrolabe", "sundial", "caliper"];
 
 /** The research projects, in the order the site lists them. */
-export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "betelgeuse", "eclipse", "quasar"];
+export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "sirius", "eclipse", "quasar", "parallax", "comet"];
