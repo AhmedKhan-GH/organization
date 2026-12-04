@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="115.198" y="60" width="793.604" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dx="0" dy="14" result="shadow"/><feFlood flood-color="#000000" flood-opacity="0.3"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-1" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36332d"/>
+      <stop offset="0.5" stop-color="#211f1b"/>
+      <stop offset="1" stop-color="#141311"/>
+    </linearGradient>
+    <filter id="filter-2" filterUnits="userSpaceOnUse" x="80" y="60" width="864" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#050403" flood-opacity="0.35"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-parchment" x1="512" y1="640" x2="512" y2="717" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f0e4"/>
+      <stop offset="0.5" stop-color="#e8e0d0"/>
+      <stop offset="1" stop-color="#cfc3aa"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-bronze" x1="512" y1="620" x2="512" y2="703" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d8b27a"/>
+      <stop offset="0.55" stop-color="#b38b59"/>
+      <stop offset="1" stop-color="#8d6a3e"/>
+    </linearGradient>
+    <linearGradient id="fade-1" x1="512.000" y1="640.500" x2="512.000" y2="800.500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#100f0d" stop-opacity="1"/>
+      <stop offset="0.35" stop-color="#050404" stop-opacity="1"/>
+      <stop offset="1" stop-color="#050404" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow-4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(200.0000 0.0000 -0.0000 110.0000 512.0000 609.5000)">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.8"/>
+      <stop offset="0.3" stop-color="#f6f0e4" stop-opacity="0.496"/>
+      <stop offset="0.65" stop-color="#e8e0d0" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-5" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(35.5967 -25.8626 145.3710 200.0861 346.8323 663.1662)">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.84"/>
+      <stop offset="0.25" stop-color="#f6f0e4" stop-opacity="0.504"/>
+      <stop offset="0.6" stop-color="#e8e0d0" stop-opacity="0.151"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-6" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(41.8465 -13.5967 92.8905 285.8876 425.1662 623.2531)">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.966"/>
+      <stop offset="0.25" stop-color="#f6f0e4" stop-opacity="0.58"/>
+      <stop offset="0.6" stop-color="#e8e0d0" stop-opacity="0.174"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-7" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(44.0000 0.0000 -0.0000 360.0000 512.0000 609.5000)">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="1"/>
+      <stop offset="0.25" stop-color="#f6f0e4" stop-opacity="0.6"/>
+      <stop offset="0.6" stop-color="#e8e0d0" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(41.8465 13.5967 -92.8905 285.8876 598.8338 623.2531)">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.966"/>
+      <stop offset="0.25" stop-color="#f6f0e4" stop-opacity="0.58"/>
+      <stop offset="0.6" stop-color="#e8e0d0" stop-opacity="0.174"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-9" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(35.5967 25.8626 -145.3710 200.0861 677.1677 663.1662)">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.84"/>
+      <stop offset="0.25" stop-color="#f6f0e4" stop-opacity="0.504"/>
+      <stop offset="0.6" stop-color="#e8e0d0" stop-opacity="0.151"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <title>Aurora</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g filter="url(#filter-1)">
+      <path id="Tile" d="M512 100 L868.802 306 L868.802 718 L512 924 L155.198 718 L155.198 306 Z" fill="url(#linear-gradient-1)"/>
+    </g>
+    <path id="Border" d="M512 113.004 L857.541 312.502 L857.541 711.498 L512 910.996 L166.459 711.498 L166.459 312.502 Z" fill="none" stroke="#e8e0d0" stroke-width="22.523"/>
+    <g filter="url(#filter-2)">
+      <g id="Aurora">
+        <path id="Planet" data-name="Planet" d="M343.138 800.5 292.281 771.138C334.648 693.314 417.156 640.5 512 640.5C606.844 640.5 689.352 693.314 731.719 771.138L680.862 800.5H343.138Z" fill="url(#fade-1)"/>
+        <path id="Limb" data-name="Limb" d="M691.697 716.693C639.305 684.842 577.795 666.5 512 666.5C446.205 666.5 384.695 684.842 332.303 716.693C377.755 669.71 441.466 640.5 512 640.5C582.534 640.5 646.245 669.71 691.697 716.693Z" fill="url(#linear-gradient-parchment)"/>
+        <path id="Airglow" data-name="Airglow" d="M324.263 702.763C346.549 675.692 376.803 655.864 408.949 641.714C441.322 627.747 476.654 620.479 512 620.5C547.346 620.479 582.678 627.747 615.051 641.714C647.197 655.864 677.451 675.692 699.737 702.763C672.896 680.653 644.245 661.122 612.154 648.706C580.32 636.036 546.168 629.483 512 629.5C477.832 629.483 443.68 636.036 411.846 648.706C379.755 661.122 351.104 680.653 324.263 702.763Z" fill="url(#linear-gradient-bronze)"/>
+        <path id="Curtain" data-name="Curtain" d="M712 609.5C712 630.62 701.178 650.35 682.418 667.103C655.778 646.788 629.139 633.641 602.5 624.472C572.333 614.248 542.167 609.532 512 609.5C481.833 609.532 451.667 614.248 421.5 624.472C394.861 633.641 368.222 646.788 341.582 667.103C322.822 650.35 312 630.62 312 609.5C312 548.749 401.543 499.5 512 499.5C622.457 499.5 712 548.749 712 609.5Z" fill="url(#glow-4)"/>
+        <path id="Ray" data-name="Ray" d="M382.429 637.304C383.108 638.238 383.784 639.171 384.458 640.103C366.639 649.162 348.819 660.662 331 675.558C325.19 681.269 319.38 686.633 313.569 692.232C312.791 691.167 312.013 690.099 311.236 689.029C230.949 578.524 181.802 477.364 201.461 463.08C221.121 448.797 302.143 526.799 382.429 637.304Z" fill="url(#glow-5)"/>
+        <path id="Ray-2" data-name="Ray" d="M467.013 609.656C467.37 610.756 467.726 611.854 468.08 612.95C452.553 615.407 437.027 619.21 421.5 624.472C409.13 628.73 396.761 633.845 384.391 640.137Q383.855 638.496 383.32 636.85C332.018 478.959 309.165 344.875 332.276 337.366C355.387 329.856 415.711 451.765 467.013 609.656Z" fill="url(#glow-6)"/>
+        <path id="Ray-3" data-name="Ray" d="M556 609.5Q556 611.233 555.998 612.963C541.332 610.638 526.666 609.516 512 609.5C497.334 609.516 482.668 610.638 468.002 612.963C468.001 611.81 468 610.656 468 609.5C468 410.677 487.699 249.5 512 249.5C536.301 249.5 556 410.677 556 609.5Z" fill="url(#glow-7)"/>
+        <path id="Ray-4" data-name="Ray" d="M640.68 636.85C640.324 637.947 639.967 639.043 639.609 640.137C627.239 633.845 614.87 628.73 602.5 624.472C586.973 619.21 571.447 615.407 555.92 612.95C556.274 611.854 556.63 610.756 556.987 609.656C608.289 451.765 668.613 329.856 691.724 337.366C714.836 344.875 691.982 478.958 640.68 636.85Z" fill="url(#glow-8)"/>
+        <path id="Ray-5" data-name="Ray" d="M712.764 689.029C711.987 690.099 711.209 691.167 710.431 692.232C704.62 686.632 698.81 681.269 693 675.558C675.181 660.662 657.361 649.162 639.542 640.103C640.216 639.171 640.892 638.238 641.571 637.304C721.857 526.799 802.879 448.797 822.539 463.08C842.198 477.364 793.051 578.524 712.764 689.029Z" fill="url(#glow-9)"/>
+      </g>
+    </g>
+  </g>
+</svg>

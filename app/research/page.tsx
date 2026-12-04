@@ -8,7 +8,8 @@ import "../landing.css";
 import "./research.css";
 
 const title = "Sternbild Research";
-const description = "Sternbild's nine research projects, from the foundations of intelligence to operations, biotechnology, robotics, semiconductors, cybersecurity, quantitative finance, literature and cognitive science.";
+const description =
+  "Sternbild's seventeen research projects, from the foundations of intelligence to mathematics, computing, engineering, biotechnology, aerospace, economics, society, the environment, literature and cognitive science.";
 
 export const metadata: Metadata = {
   title,
@@ -23,11 +24,12 @@ export const metadata: Metadata = {
  * text marked "Opens soon", as the bar marks its Newsletter. When a blog is live, make its address a link here and
  * remove the project's `link` in lib/projects.ts, which sends the landing page here (see docs/asset-references.md).
  */
-function Entry({ project }: { project: Project }) {
+function Entry({ project, lead = false }: { project: Project; lead?: boolean }) {
   const host = project.href ? new URL(project.href).host : null;
+  const size = lead ? "128" : "112";
   return (
-    <li className="rs-entry" id={entryId(project)}>
-      <AssetImage className="rs-mark" file={web(project.mark)} width="112" height="112" />
+    <li className={lead ? "rs-entry rs-lead" : "rs-entry"} id={entryId(project)}>
+      <AssetImage className="rs-mark" file={web(project.mark)} width={size} height={size} />
       <div className="rs-text">
         <h2 className={nameClass(project)}>{project.name}</h2>
         <span className="rs-role">{project.role}</span>
@@ -51,15 +53,18 @@ export default function Research() {
         <section className="rs-head" aria-labelledby="rs-title">
           <h1 className="rs-title" id="rs-title">Sternbild Research</h1>
           <p className="rs-intro">
-            Sternbild has nine research projects. Alioth works on the foundations of intelligence, and the
-            other eight cover operations, biotechnology, robotics, semiconductors, cybersecurity, quantitative finance,
-            literature and cognitive science. Blogs for the projects open soon.
+            Sternbild has seventeen research projects. Alioth works on the foundations of intelligence. The other
+            sixteen cover mathematics, software, quantum computing, semiconductors, cybersecurity, robotics, aerospace,
+            biotechnology and the environment, alongside operations, quantitative finance, economics, sociology, civil
+            engineering, literature and cognitive science. Blogs for the projects open soon.
           </p>
         </section>
         <section className="rs-projects" aria-label="Research projects">
           <div className="wrap">
             <ul className="rs-grid">
-              {research.map(key => <Entry key={key} project={projects[key]} />)}
+              {research.map((key, index) => (
+                <Entry key={key} project={projects[key]} lead={index === 0} />
+              ))}
             </ul>
           </div>
         </section>

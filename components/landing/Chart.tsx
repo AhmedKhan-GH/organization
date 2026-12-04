@@ -6,19 +6,19 @@ import { entryId, nameClass, projects, type Project } from "@/lib/projects";
 
 /*
  * The two flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the upright,
- * rising from one point on the horizon. Positions are in the drawing's units (1600 by 1000), so the HTML and the SVG
+ * rising from one point on the horizon. Positions are in the drawing's units (2320 by 1120), so the HTML and the SVG
  * share one frame.
  *
- * The logo's five beams continue past its border, from each crown spike's base along its ray from (800, 1051.15),
+ * The logo's five beams continue past its border, from each crown spike's base along its ray from (1160, 1171.15),
  * widening 0.05 per unit as inside the logo. Each beam is its own drawing, so that each breathes on its own layer as
  * the opening's beams do: the browser fades a finished picture rather than redrawing the glow.
  */
 const beams = [
-  { cycle: "13.2s", phase: "-7.1s", points: "769.1,1011.2 -60.1,-17.8 49.1,-97.2 771.6,1009.4", from: ["696.4", "908.5"], to: ["117.0", "111.2"] },
-  { cycle: "9.6s", phase: "-3.3s", points: "785.3,1010.9 314.7,-224.0 443.0,-265.8 788.1,1009.9", from: ["739.6", "865.4"], to: ["494.5", "111.2"] },
-  { cycle: "11.7s", phase: "-9.2s", points: "798.5,1010.4 732.5,-309.5 867.4,-309.5 801.5,1010.4", from: ["800.0", "829.0"], to: ["800.0", "111.2"] },
-  { cycle: "14s", phase: "-1.4s", points: "811.8,1009.9 1156.9,-265.8 1285.3,-224.0 814.6,1010.9", from: ["860.3", "865.4"], to: ["1105.4", "111.2"] },
-  { cycle: "8.8s", phase: "-4.8s", points: "828.4,1009.4 1550.8,-97.2 1660.0,-17.8 830.8,1011.2", from: ["903.5", "908.5"], to: ["1482.9", "111.2"] },
+  { cycle: "13.2s", phase: "-7.1s", points: "1129.1,1131.2 92.6,-155.0 228.5,-253.9 1131.6,1129.4", from: ["1056.4", "1028.5"], to: ["349.5", "55.8"] },
+  { cycle: "9.6s", phase: "-3.3s", points: "1145.3,1130.9 557.1,-412.7 716.7,-464.7 1148.1,1129.9", from: ["1099.6", "985.4"], to: ["800.6", "65.3"] },
+  { cycle: "11.7s", phase: "-9.2s", points: "1158.5,1130.4 1076.0,-519.5 1243.9,-519.5 1161.5,1130.4", from: ["1160.0", "949.0"], to: ["1160.0", "73.3"] },
+  { cycle: "14s", phase: "-1.4s", points: "1171.8,1129.9 1603.2,-464.7 1763.0,-412.7 1174.6,1130.9", from: ["1220.3", "985.4"], to: ["1519.3", "65.3"] },
+  { cycle: "8.8s", phase: "-4.8s", points: "1188.4,1129.4 2091.4,-253.9 2227.3,-155.0 1190.8,1131.2", from: ["1263.5", "1028.5"], to: ["1970.4", "55.8"] },
 ];
 
 /** One place on the drawing: a mark with its kicker, name and role, at (x, y) in percent of the drawing. The
@@ -64,11 +64,11 @@ export function Chart() {
     <section className="chart" aria-label="Atlas then Sundial then Alioth, Alidade then Astrolabe, Compass then Caliper, and the research projects">
       <div className="sky">
         {beams.map((beam, i) => (
-          <svg key={i} className="beam" viewBox="0 0 1600 1000" aria-hidden="true" style={{ "--beam-cycle": beam.cycle, "--beam-phase": beam.phase } as CSSProperties}>
+          <svg key={i} className="beam" viewBox="0 0 2320 1120" aria-hidden="true" style={{ "--beam-cycle": beam.cycle, "--beam-phase": beam.phase } as CSSProperties}>
             <polygon points={beam.points} fill={`url(#beam${i})`} filter="url(#beam-light)" />
           </svg>
         ))}
-        <svg viewBox="0 0 1600 1000" aria-hidden="true">
+        <svg viewBox="0 0 2320 1120" aria-hidden="true">
           <defs>
             {beams.map((beam, i) => (
               <linearGradient key={i} id={`beam${i}`} gradientUnits="userSpaceOnUse" x1={beam.from[0]} y1={beam.from[1]} x2={beam.to[0]} y2={beam.to[1]}>
@@ -77,13 +77,13 @@ export function Chart() {
                 <stop offset="1" stopColor="#e9f0ff" stopOpacity=".055" />
               </linearGradient>
             ))}
-            <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
+            <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2320" y2="0">
               <stop offset="0" stopColor="#6a655a" stopOpacity=".55" />
               <stop offset=".5" stopColor="#6a655a" />
               <stop offset="1" stopColor="#6a655a" stopOpacity=".55" />
             </linearGradient>
             {/* The beams' light: softened edges, and a faint wider glow of the same light around them. */}
-            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-160" width="1720" height="1240" colorInterpolationFilters="sRGB">
+            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-180" width="2440" height="1380" colorInterpolationFilters="sRGB">
               <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft" />
               <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="wide" />
               <feComponentTransfer in="wide" result="glow">
@@ -108,50 +108,62 @@ export function Chart() {
               <path className="flow-head" d="M0 0.5 L12 6 L0 11.5 Z" />
             </marker>
           </defs>
-          {/* The horizon (dimming a little to either side), and three rings about the point, each a little fainter
-              outwards: through the apps you learn in, the apps you work in, and the research projects. On the upright,
-              Atlas sits on the first ring, Sundial on the second and Alioth on the third. The first ring's radius of 320
-              leaves room for Atlas's label under its mark, clear of the seal. */}
+          {/* The horizon (dimming a little to either side), and four rings about the point, each a little fainter
+              outwards: through the apps you learn in, the apps you work in, and the research projects across rings 2, 3
+              and 4. On the upright, Atlas sits on the first ring, Sundial on the second and Alioth on the third. The
+              first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the seal. */}
           <g className="construction">
-            <line x1="-400" y1="940" x2="2000" y2="940" stroke="url(#horizon)" />
-            <path d="M 480 940 A 320 320 0 0 1 1120 940" strokeOpacity="1" />
-            <path d="M 250 940 A 550 550 0 0 1 1350 940" strokeOpacity=".86" />
-            <path d="M -30 940 A 830 830 0 0 1 1630 940" strokeOpacity=".72" />
+            <line x1="-400" y1="1060" x2="2720" y2="1060" stroke="url(#horizon)" />
+            <path d="M 840 1060 A 320 320 0 0 1 1480 1060" strokeOpacity="1" />
+            <path d="M 610 1060 A 550 550 0 0 1 1710 1060" strokeOpacity=".86" />
+            <path d="M 330 1060 A 830 830 0 0 1 1990 1060" strokeOpacity=".72" />
+            <path d="M 120 1060 A 1040 1040 0 0 1 2200 1060" strokeOpacity=".58" />
           </g>
           {/* The logo centred on the horizon: its rays' meeting point, (512, 851.1) in the logo file's 1024 units, is
               the beams' origin, so its crown spikes and stars lie along the five beams. At .328 it sits below the two
               lower apps. */}
-          <image className="seal-glow" href={asset("sternbild-logo.svg")} x="632.2" y="772.25" width="335.5" height="335.5" filter="url(#seal-glow)" />
+          <image className="seal-glow" href={asset("sternbild-logo.svg")} x="992.2" y="892.25" width="335.5" height="335.5" filter="url(#seal-glow)" />
           {/* The glow above is soft by nature; the seal itself is drawn again on top from the filter-free copy, so it stays crisp. */}
-          <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="632.2" y="772.25" width="335.5" height="335.5" />
+          <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="992.2" y="892.25" width="335.5" height="335.5" />
         </svg>
 
-        <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="11.000%" />
-        <ChartNode project={projects.polaris} className="r west" x="16.300%" y="30.900%" />
-        <ChartNode project={projects.quasar} className="r west" x="31.942%" y="16.191%" />
-        <ChartNode project={projects.orion} className="r east" x="83.700%" y="30.900%" />
-        <ChartNode project={projects.nebula} className="r east" x="68.058%" y="16.191%" />
-        {/* Sirius on the second ring, on the 18-degree ray to the right, inside Caliper's 36-degree ray. */}
-        <ChartNode project={projects.sirius} className="r east rise" x="62.643%" y="42.855%" />
-        {/* Eclipse mirrors Sirius: the second ring, on the 18-degree ray to the left, inside Astrolabe's 36-degree ray. */}
-        <ChartNode project={projects.eclipse} className="r west rise" x="37.357%" y="42.855%" />
-        {/* Parallax and Comet on the second ring at 80 degrees either side of the upright, clear of Alidade and Compass and inside the third ring. */}
-        <ChartNode project={projects.parallax} className="r west" x="16.147%" y="84.449%" />
-        <ChartNode project={projects.comet} className="r east" x="83.853%" y="84.449%" />
+        {/* Ring 3: Alioth on the upright, Quasar/Nebula on the 18-degree rays, Polaris/Orion on the 36-degree rays, and
+            Ceres/Enceladus at 68 degrees either side of the upright, clear of Astrolabe/Caliper above and Parallax/Comet below. */}
+        <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="20.536%" />
+        <ChartNode project={projects.quasar} className="r west" x="37.546%" y="25.171%" />
+        <ChartNode project={projects.nebula} className="r east" x="62.454%" y="25.171%" />
+        <ChartNode project={projects.polaris} className="r west" x="26.758%" y="38.304%" />
+        <ChartNode project={projects.orion} className="r east" x="73.242%" y="38.304%" />
+        <ChartNode project={projects.ceres} className="r west" x="16.829%" y="66.882%" />
+        <ChartNode project={projects.enceladus} className="r east" x="83.171%" y="66.882%" />
+
+        {/* Ring 4: Omega/Aurora on the 18-degree rays, Pulsar/Aquarius on the 36-degree rays, and Solstice/Equinox at 57 degrees. */}
+        <ChartNode project={projects.omega} className="r west" x="34.747%" y="7.326%" />
+        <ChartNode project={projects.aurora} className="r east" x="65.253%" y="7.326%" />
+        <ChartNode project={projects.pulsar} className="r west" x="21.425%" y="23.097%" />
+        <ChartNode project={projects.aquarius} className="r east" x="78.575%" y="23.097%" />
+        <ChartNode project={projects.solstice} className="r west" x="12.404%" y="44.069%" />
+        <ChartNode project={projects.equinox} className="r east" x="87.596%" y="44.069%" />
+
+        {/* Ring 2 research: Perseus on the 18-degree ray to the right, Eclipse mirroring it on the left, and Parallax/Comet at 80 degrees. */}
+        <ChartNode project={projects.perseus} className="r east rise" x="58.720%" y="48.978%" />
+        <ChartNode project={projects.eclipse} className="r west rise" x="41.280%" y="48.978%" />
+        <ChartNode project={projects.parallax} className="r west" x="26.653%" y="86.115%" />
+        <ChartNode project={projects.comet} className="r east" x="73.347%" y="86.115%" />
 
         {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
             you write, on the second; and Alioth, the frontier of intelligence, on the third. */}
-        <ChartNode project={projects.atlas} step="App" className="south" x="50.000%" y="62.000%" />
-        <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="39.000%" />
+        <ChartNode project={projects.atlas} step="App" className="south" x="50.000%" y="66.071%" />
+        <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="45.536%" />
 
         <div className="group">
-          <ChartNode project={projects.alidade} step="App" className="west learn" x="35.188%" y="72.497%" />
-          <ChartNode project={projects.astrolabe} step="App" className="west work" x="26.635%" y="53.659%" />
+          <ChartNode project={projects.alidade} step="App" className="west learn" x="39.785%" y="75.444%" />
+          <ChartNode project={projects.astrolabe} step="App" className="west work" x="33.886%" y="58.624%" />
         </div>
 
         <div className="group">
-          <ChartNode project={projects.compass} step="App" className="east learn" x="64.812%" y="72.497%" />
-          <ChartNode project={projects.caliper} step="App" className="east work" x="73.365%" y="53.659%" />
+          <ChartNode project={projects.compass} step="App" className="east learn" x="60.215%" y="75.444%" />
+          <ChartNode project={projects.caliper} step="App" className="east work" x="66.114%" y="58.624%" />
         </div>
       </div>
       <div className="title-block">
