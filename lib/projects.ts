@@ -174,12 +174,19 @@ const all = {
     mark: "pulsar-icon.svg?v=20261204",
     description: "Systems, languages, compilers and the engineering of reliable software.",
   },
-  aquarius: {
-    name: "Aquarius",
-    link: page("/research/#aquarius"),
-    role: "Quantum Research",
+  phoenix: {
+    name: "Phoenix",
+    link: page("/research/#phoenix"),
+    role: "Physics Research",
     mark: "placeholder-hexagon.svg",
-    description: "Quantum computing, from qubits and error correction to algorithms.",
+    description: "Fundamental physics, quantum computing and astronomy.",
+  },
+  mira: {
+    name: "Mira",
+    link: page("/research/#mira"),
+    role: "Molecular Research",
+    mark: "placeholder-hexagon.svg",
+    description: "Materials and chemistry, from single molecules to the matter technology is built from.",
   },
   solstice: {
     name: "Solstice",
@@ -195,9 +202,9 @@ const all = {
     mark: "placeholder-hexagon.svg",
     description: "How economies, work and value change with AI, and the policy around them.",
   },
-  ceres: {
-    name: "Ceres",
-    link: page("/research/#ceres"),
+  cygnus: {
+    name: "Cygnus",
+    link: page("/research/#cygnus"),
     role: "Civil Research",
     mark: "placeholder-hexagon.svg",
     description: "Architecture, civil engineering and the infrastructure people build.",
@@ -238,9 +245,10 @@ export const research: ProjectKey[] = [
   "omega",
   "aurora",
   "pulsar",
-  "aquarius",
+  "phoenix",
+  "mira",
   "solstice",
   "equinox",
-  "ceres",
+  "cygnus",
   "enceladus",
 ];
