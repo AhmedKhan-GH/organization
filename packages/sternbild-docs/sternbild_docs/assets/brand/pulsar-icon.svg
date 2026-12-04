@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="115.198" y="60" width="793.604" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dx="0" dy="14" result="shadow"/><feFlood flood-color="#000000" flood-opacity="0.3"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-1" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36332d"/>
+      <stop offset="0.5" stop-color="#211f1b"/>
+      <stop offset="1" stop-color="#141311"/>
+    </linearGradient>
+    <filter id="filter-2" filterUnits="userSpaceOnUse" x="80" y="60" width="864" height="904" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#050403" flood-opacity="0.35"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-parchment" x1="512" y1="175" x2="512" y2="849" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f0e4"/>
+      <stop offset="0.5" stop-color="#e8e0d0"/>
+      <stop offset="1" stop-color="#cfc3aa"/>
+    </linearGradient>
+    <linearGradient id="fade-3" x1="512.000" y1="512.000" x2="657.836" y2="259.404" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d8b27a" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#b38b59" stop-opacity="0.9"/>
+      <stop offset="0.88" stop-color="#8d6a3e" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#8d6a3e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade-4" x1="512.000" y1="512.000" x2="366.164" y2="764.596" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d8b27a" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#b38b59" stop-opacity="0.9"/>
+      <stop offset="0.88" stop-color="#8d6a3e" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#8d6a3e" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fade-7" cx="512.000" cy="512.000" r="125.000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.7"/>
+      <stop offset="0.3" stop-color="#f6f0e4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#cfc3aa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <title>Pulsar</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g filter="url(#filter-1)">
+      <path id="Tile" d="M512 100 L868.802 306 L868.802 718 L512 924 L155.198 718 L155.198 306 Z" fill="url(#linear-gradient-1)"/>
+    </g>
+    <path id="Border" d="M512 113.004 L857.541 312.502 L857.541 711.498 L512 910.996 L166.459 711.498 L166.459 312.502 Z" fill="none" stroke="#e8e0d0" stroke-width="22.523"/>
+    <g filter="url(#filter-2)">
+      <g id="Pulsar">
+        <path id="Field_line" data-name="Field line" d="M563.116 481.478 562.587 479.868 566.713 476.02C582.46 470.804 601.463 467.36 622.035 467.561C644.716 467.72 669.23 472.384 692.085 482.354C714.94 492.246 736.04 507.447 751.902 526.603C767.811 545.687 778.389 568.7 781.418 592.309C784.549 615.881 780.007 639.92 768.344 660C756.785 680.141 738.238 696.093 716.258 705.168C694.298 714.35 669.079 716.695 644.598 712.459C620.077 708.301 596.362 697.628 576.369 682.781C556.872 668.391 540.932 650.138 529.514 631.165Q529.787 623.7 530.043 616.655C531.757 619.479 533.576 622.289 535.502 625.073C547.763 642.916 564.41 659.543 583.857 671.939C603.25 684.393 625.357 692.531 647.114 694.945C668.874 697.435 690.15 694.213 707.945 686.034C725.784 677.897 740.121 664.924 749.291 649C758.497 633.096 762.563 614.194 760.69 594.676C758.877 575.176 751.029 555.14 737.992 537.54C725.023 519.904 706.922 504.828 686.44 494.26C665.982 483.617 643.258 477.514 621.675 475.817C600.061 474.047 579.69 476.637 563.116 481.478Z" fill="url(#linear-gradient-parchment)"/>
+        <path id="Field_line-2" data-name="Field line" d="M494.486 392.835Q494.209 400.4 493.957 407.345C492.243 404.521 490.424 401.71 488.498 398.927C476.237 381.084 459.59 364.457 440.143 352.061C420.75 339.607 398.643 331.469 376.886 329.055C355.126 326.565 333.85 329.787 316.055 337.966C298.216 346.103 283.879 359.076 274.709 375C265.503 390.904 261.437 409.806 263.31 429.324C265.123 448.824 272.971 468.86 286.008 486.46C298.977 504.096 317.078 519.172 337.56 529.74C358.018 540.383 380.742 546.486 402.325 548.183C423.939 549.953 444.31 547.363 460.884 542.522L461.413 544.132L457.287 547.98C441.54 553.196 422.537 556.64 401.965 556.439C379.284 556.281 354.77 551.616 331.915 541.646C309.06 531.754 287.96 516.553 272.098 497.397C256.189 478.313 245.611 455.3 242.582 431.691C239.451 408.119 243.993 384.08 255.656 364C267.215 343.859 285.762 327.907 307.742 318.832C329.702 309.65 354.921 307.305 379.402 311.541C403.923 315.699 427.638 326.372 447.631 341.219C467.128 355.609 483.068 373.862 494.486 392.835Z" fill="url(#linear-gradient-parchment)"/>
+        <path id="Beam" data-name="Beam" d="M547.836 478.582C541.177 471.441 532.536 466.452 523.023 464.256L580.61 214.817C639.829 228.489 693.613 259.541 735.063 303.991Z" fill="url(#fade-3)"/>
+        <path id="Beam-2" data-name="Beam" d="M476.164 545.418C482.823 552.559 491.464 557.548 500.977 559.744L443.39 809.183C384.171 795.511 330.387 764.459 288.937 720.01Z" fill="url(#fade-4)"/>
+        <path id="Spin_axis" data-name="Spin axis" d="M521 463H503C505.88 376.6 510.02 284.44 512 175C513.98 284.44 518.12 376.6 521 463Z" fill="url(#linear-gradient-parchment)"/>
+        <path id="Spin_axis-2" data-name="Spin axis" d="M503 561H521C518.12 647.4 513.98 739.56 512 849C510.02 739.56 505.88 647.4 503 561Z" fill="url(#linear-gradient-parchment)"/>
+        <path id="Glow" data-name="Glow" d="M637 512C637 581.036 581.036 637 512 637C442.964 637 387 581.036 387 512C387 442.964 442.964 387 512 387C581.036 387 637 442.964 637 512Z" fill="url(#fade-7)"/>
+        <path id="Neutron_star" data-name="Neutron star" d="M550 512C550 532.987 532.987 550 512 550C491.013 550 474 532.987 474 512C474 491.013 491.013 474 512 474C532.987 474 550 491.013 550 512Z" fill="url(#linear-gradient-parchment)"/>
+      </g>
+    </g>
+  </g>
+</svg>

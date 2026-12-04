@@ -20,7 +20,7 @@ export function Footer() {
                 return <a key={key} href={project.link ?? project.href}>{project.name}</a>;
               })}
             </div>
-            <div>
+            <div className="col-research">
               <span className="col-h">Research</span>
               {research.map(key => <a key={key} href={page(`/research/#${entryId(projects[key])}`)}>{projects[key].name}</a>)}
             </div>

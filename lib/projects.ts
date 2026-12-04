@@ -105,7 +105,7 @@ const all = {
     link: page("/research/#nebula"),
     href: "https://projectnebula.blog/",
     role: "Biotech Research",
-    mark: "nebula-icon.svg?v=20261114",
+    mark: "nebula-icon.svg?v=20261204",
     description: "Machine learning applied to biotechnology.",
   },
   orion: {
@@ -116,20 +116,13 @@ const all = {
     mark: "orion-icon.svg?v=20261107",
     description: "Machine learning applied to robotics.",
   },
-  sirius: {
-    name: "Sirius",
-    link: page("/research/#sirius"),
-    role: "Semiconductor Research",
-    mark: "placeholder-hexagon.svg",
-    description: "From first hardware programs to a full GPU for graphics and machine learning.",
-  },
   eclipse: {
     name: "Eclipse",
     link: page("/research/#eclipse"),
     href: "https://projecteclipse.blog/",
     role: "Cybersecurity Research",
     mark: "eclipse-icon.svg?v=20261202",
-    description: "Machine learning applied to cybersecurity.",
+    description: "Networks, cryptography, and agentic attack and defense.",
   },
   quasar: {
     name: "Quasar",
@@ -138,6 +131,13 @@ const all = {
     role: "Quantitative Research",
     mark: "quasar-icon.svg?v=20261107t",
     description: "The mathematics of physics applied to trading, from random walks to how orders move prices.",
+  },
+  perseus: {
+    name: "Perseus",
+    link: page("/research/#perseus"),
+    role: "Semiconductor Research",
+    mark: "placeholder-hexagon.svg",
+    description: "From first hardware programs to a full GPU for graphics and machine learning.",
   },
   parallax: {
     name: "Parallax",
@@ -152,6 +152,62 @@ const all = {
     role: "Cognitive Research",
     mark: "comet-icon.svg?v=20261204",
     description: "The science of how people learn, remember and reason, applied to how Sternbild's learning apps teach.",
+  },
+  omega: {
+    name: "Omega",
+    link: page("/research/#omega"),
+    role: "Mathematical Research",
+    mark: "omega-icon.svg?v=20261204",
+    description: "All of mathematics, from proof and structure to the theory of computation.",
+  },
+  aurora: {
+    name: "Aurora",
+    link: page("/research/#aurora"),
+    role: "Aerospace Research",
+    mark: "aurora-icon.svg?v=20261204",
+    description: "Aircraft, spacecraft and satellites, up to data centres in orbit.",
+  },
+  pulsar: {
+    name: "Pulsar",
+    link: page("/research/#pulsar"),
+    role: "Software Research",
+    mark: "pulsar-icon.svg?v=20261204",
+    description: "Systems, languages, compilers and the engineering of reliable software.",
+  },
+  aquarius: {
+    name: "Aquarius",
+    link: page("/research/#aquarius"),
+    role: "Quantum Research",
+    mark: "placeholder-hexagon.svg",
+    description: "Quantum computing, from qubits and error correction to algorithms.",
+  },
+  solstice: {
+    name: "Solstice",
+    link: page("/research/#solstice"),
+    role: "Sociological Research",
+    mark: "placeholder-hexagon.svg",
+    description: "Societies studied through data, networks and models.",
+  },
+  equinox: {
+    name: "Equinox",
+    link: page("/research/#equinox"),
+    role: "Economics Research",
+    mark: "placeholder-hexagon.svg",
+    description: "How economies, work and value change with AI, and the policy around them.",
+  },
+  ceres: {
+    name: "Ceres",
+    link: page("/research/#ceres"),
+    role: "Civil Research",
+    mark: "placeholder-hexagon.svg",
+    description: "Architecture, civil engineering and the infrastructure people build.",
+  },
+  enceladus: {
+    name: "Enceladus",
+    link: page("/research/#enceladus"),
+    role: "Environmental Research",
+    mark: "placeholder-hexagon.svg",
+    description: "The environment, climate and earth systems, measured and modelled.",
   },
 } satisfies Record<string, Project>;
 
@@ -169,4 +225,22 @@ export const entryId = (project: Project) => project.name.toLowerCase();
 export const applications: ProjectKey[] = ["alidade", "atlas", "compass", "astrolabe", "sundial", "caliper"];
 
 /** The research projects, in the order the site lists them. */
-export const research: ProjectKey[] = ["alioth", "polaris", "nebula", "orion", "sirius", "eclipse", "quasar", "parallax", "comet"];
+export const research: ProjectKey[] = [
+  "alioth",
+  "polaris",
+  "nebula",
+  "orion",
+  "eclipse",
+  "quasar",
+  "perseus",
+  "parallax",
+  "comet",
+  "omega",
+  "aurora",
+  "pulsar",
+  "aquarius",
+  "solstice",
+  "equinox",
+  "ceres",
+  "enceladus",
+];
