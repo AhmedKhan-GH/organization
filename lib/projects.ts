@@ -143,7 +143,7 @@ const all = {
     name: "Parallax",
     link: page("/research/#parallax"),
     role: "Literary Research",
-    mark: "parallax-icon.svg?v=20261204",
+    mark: "parallax-icon.svg?v=20261204b",
     description: "The great books of fiction, poetry, philosophy and history, read as one conversation, and research into clear thought and writing.",
   },
   comet: {
