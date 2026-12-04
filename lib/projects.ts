@@ -135,9 +135,9 @@ const all = {
   perseus: {
     name: "Perseus",
     link: page("/research/#perseus"),
-    role: "Semiconductor Research",
+    role: "Software Research",
     mark: "placeholder-hexagon.svg",
-    description: "From first hardware programs to a full GPU for graphics and machine learning.",
+    description: "Systems, languages, compilers and the engineering of reliable software.",
   },
   parallax: {
     name: "Parallax",
@@ -170,9 +170,9 @@ const all = {
   pulsar: {
     name: "Pulsar",
     link: page("/research/#pulsar"),
-    role: "Software Research",
+    role: "Semiconductor Research",
     mark: "pulsar-icon.svg?v=20261204",
-    description: "Systems, languages, compilers and the engineering of reliable software.",
+    description: "From first hardware programs to a full GPU for graphics and machine learning.",
   },
   phoenix: {
     name: "Phoenix",
