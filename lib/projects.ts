@@ -88,7 +88,7 @@ const all = {
     name: "Alioth",
     link: page("/research/#alioth"),
     href: "https://projectalioth.blog/",
-    role: "Intelligence Research",
+    role: "Artificial Intelligence Research",
     mark: "alioth-icon.svg?v=20261201",
     description: "Foundational work on how models learn, what they represent inside, how to align them, and how to run them efficiently.",
   },
@@ -156,7 +156,7 @@ const all = {
   omega: {
     name: "Omega",
     link: page("/research/#omega"),
-    role: "Mathematical Research",
+    role: "Mathematics Research",
     mark: "omega-icon.svg?v=20261204",
     description: "All of mathematics, from proof and structure to the theory of computation.",
   },
