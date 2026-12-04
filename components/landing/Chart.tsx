@@ -83,7 +83,7 @@ export function Chart() {
               <stop offset="1" stopColor="#6a655a" stopOpacity=".55" />
             </linearGradient>
             {/* The beams' light: softened edges, and a faint wider glow of the same light around them. */}
-            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-180" width="2440" height="1380" colorInterpolationFilters="sRGB">
+            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-240" width="2440" height="1440" colorInterpolationFilters="sRGB">
               <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft" />
               <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="wide" />
               <feComponentTransfer in="wide" result="glow">
@@ -110,8 +110,9 @@ export function Chart() {
           </defs>
           {/* The horizon (dimming a little to either side), and four rings about the point, each a little fainter
               outwards: through the apps you learn in, the apps you work in, and the research projects across rings 2, 3
-              and 4. On the upright, Atlas sits on the first ring, Sundial on the second and Alioth on the third. The
-              first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the seal. */}
+              and 4. On the upright, Atlas sits on the first ring, Sundial on the second, Alioth on the third and Mira
+              on the fourth. The first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the
+              seal. */}
           <g className="construction">
             <line x1="-400" y1="1060" x2="2720" y2="1060" stroke="url(#horizon)" />
             <path d="M 840 1060 A 320 320 0 0 1 1480 1060" strokeOpacity="1" />
@@ -128,20 +129,21 @@ export function Chart() {
         </svg>
 
         {/* Ring 3: Alioth on the upright, Quasar/Nebula on the 18-degree rays, Polaris/Orion on the 36-degree rays, and
-            Ceres/Enceladus at 68 degrees either side of the upright, clear of Astrolabe/Caliper above and Parallax/Comet below. */}
+            Cygnus/Enceladus at 68 degrees either side of the upright, clear of Astrolabe/Caliper above and Parallax/Comet below. */}
         <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="20.536%" />
         <ChartNode project={projects.quasar} className="r west" x="37.546%" y="25.171%" />
         <ChartNode project={projects.nebula} className="r east" x="62.454%" y="25.171%" />
         <ChartNode project={projects.polaris} className="r west" x="26.758%" y="38.304%" />
         <ChartNode project={projects.orion} className="r east" x="73.242%" y="38.304%" />
-        <ChartNode project={projects.ceres} className="r west" x="16.829%" y="66.882%" />
+        <ChartNode project={projects.cygnus} className="r west" x="16.829%" y="66.882%" />
         <ChartNode project={projects.enceladus} className="r east" x="83.171%" y="66.882%" />
 
-        {/* Ring 4: Omega/Aurora on the 18-degree rays, Pulsar/Aquarius on the 36-degree rays, and Solstice/Equinox at 57 degrees. */}
+        {/* Ring 4: Mira on the upright, Omega/Aurora on the 18-degree rays, Pulsar/Phoenix on the 36-degree rays, and Solstice/Equinox at 57 degrees. */}
+        <ChartNode project={projects.mira} className="r south" x="50.000%" y="1.786%" />
         <ChartNode project={projects.omega} className="r west" x="34.747%" y="7.326%" />
         <ChartNode project={projects.aurora} className="r east" x="65.253%" y="7.326%" />
         <ChartNode project={projects.pulsar} className="r west" x="21.425%" y="23.097%" />
-        <ChartNode project={projects.aquarius} className="r east" x="78.575%" y="23.097%" />
+        <ChartNode project={projects.phoenix} className="r east" x="78.575%" y="23.097%" />
         <ChartNode project={projects.solstice} className="r west" x="12.404%" y="44.069%" />
         <ChartNode project={projects.equinox} className="r east" x="87.596%" y="44.069%" />
 
