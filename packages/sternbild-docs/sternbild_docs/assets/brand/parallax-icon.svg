@@ -25,7 +25,7 @@
       <path id="Tile" d="M512 100 L868.802 306 L868.802 718 L512 924 L155.198 718 L155.198 306 Z" fill="url(#linear-gradient-1)"/>
     </g>
     <path id="Border" d="M512 113.004 L857.541 312.502 L857.541 711.498 L512 910.996 L166.459 711.498 L166.459 312.502 Z" fill="none" stroke="#e8e0d0" stroke-width="22.523"/>
-<g id="Rotated" transform="rotate(30 512 490)"><g id="Raised" transform="translate(0 -24)">
+<g id="Raised" transform="translate(0 -24)">
     <g filter="url(#filter-2)">
       <g id="Parallax">
         <path id="Sight_line__beyond" data-name="Sight line, beyond" d="M537.491 407.36C570.856 367.662 604.22 327.963 637.585 288.264L634.959 285.955C599.844 324.114 564.729 362.273 529.615 400.433Z" fill="url(#linear-gradient-2)" opacity="0.75"/>
@@ -39,5 +39,5 @@
         <path id="Parallax_angle" data-name="Parallax angle" d="M413.472 572.817 504.209 464.607Q505.788 462.724 506.536 460.574C508.338 460.88 510.165 461.035 512 461.035C513.835 461.035 515.662 460.88 517.464 460.574Q517.466 460.582 517.469 460.59Q518.218 462.731 519.791 464.607L610.528 572.817A113.641 28.422 0 0 1 413.472 572.817Z" fill="url(#linear-gradient-3)"/>
       </g>
     </g>
-  </g></g></g>
+  </g></g>
 </svg>
