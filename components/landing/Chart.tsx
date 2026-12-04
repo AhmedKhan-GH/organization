@@ -129,18 +129,18 @@ export function Chart() {
             18- and 36-degree beams and three on a further arm at 54 degrees, mirrored west and east and all outside the
             two app rings. Alioth stands alone on the upright. */}
         <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="20.536%" />
-        <ChartNode project={projects.eclipse} className="r west" x="39.744%" y="39.182%" />
-        <ChartNode project={projects.perseus} className="r east" x="60.256%" y="39.182%" />
-        <ChartNode project={projects.quasar} className="r west" x="37.146%" y="22.623%" />
-        <ChartNode project={projects.nebula} className="r east" x="62.854%" y="22.623%" />
-        <ChartNode project={projects.omega} className="r west" x="34.549%" y="6.065%" />
-        <ChartNode project={projects.aurora} className="r east" x="65.451%" y="6.065%" />
-        <ChartNode project={projects.polaris} className="r west" x="24.664%" y="32.333%" />
-        <ChartNode project={projects.orion} className="r east" x="75.336%" y="32.333%" />
-        <ChartNode project={projects.pulsar} className="r west" x="19.471%" y="17.525%" />
-        <ChartNode project={projects.phoenix} className="r east" x="80.529%" y="17.525%" />
-        <ChartNode project={projects.mira} className="r west" x="15.037%" y="4.885%" />
-        <ChartNode project={projects.eridanus} className="r east" x="84.963%" y="4.885%" />
+        <ChartNode project={projects.eclipse} className="r west" x="40.410%" y="43.428%" />
+        <ChartNode project={projects.perseus} className="r east" x="59.590%" y="43.428%" />
+        <ChartNode project={projects.quasar} className="r west" x="38.012%" y="28.143%" />
+        <ChartNode project={projects.nebula} className="r east" x="61.988%" y="28.143%" />
+        <ChartNode project={projects.omega} className="r west" x="35.748%" y="13.707%" />
+        <ChartNode project={projects.aurora} className="r east" x="64.252%" y="13.707%" />
+        <ChartNode project={projects.polaris} className="r west" x="26.058%" y="36.306%" />
+        <ChartNode project={projects.orion} className="r east" x="73.942%" y="36.306%" />
+        <ChartNode project={projects.pulsar} className="r west" x="21.117%" y="22.221%" />
+        <ChartNode project={projects.phoenix} className="r east" x="78.883%" y="22.221%" />
+        <ChartNode project={projects.mira} className="r west" x="16.684%" y="9.580%" />
+        <ChartNode project={projects.eridanus} className="r east" x="83.316%" y="9.580%" />
         <ChartNode project={projects.cygnus} className="r west" x="26.287%" y="68.880%" />
         <ChartNode project={projects.enceladus} className="r east" x="73.713%" y="68.880%" />
         <ChartNode project={projects.solstice} className="r west" x="19.488%" y="58.646%" />
