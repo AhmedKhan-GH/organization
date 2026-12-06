@@ -35,6 +35,11 @@
   var JOIN = ORG + "/join/";
   var FONT = "Sternbild Bar Plex";
   var LOCKUP = ORG + "/assets/sternbild-lockup.svg";
+  // The organization's pages on other networks, shown as small marks before Sign In.
+  var SOCIAL = [
+    { label: "Sternbild on LinkedIn", href: "https://www.linkedin.com/company/sternbild/", icon: "linkedin" },
+    { label: "Sternbild on GitHub", href: "https://github.com/sternbild-org", icon: "github" },
+  ];
   var C = { deep: "#12110f", rule: "#2c2b28", parchment: "#e8e0d0", secondary: "#c1baaa", bronze: "#b38b59" };
 
   // Font faces do not work from inside a shadow root, so the face goes into the document, once.
@@ -68,6 +73,10 @@
     ".btn.primary:hover, .btn.primary:focus-visible { background: #f6f0e4; border-color: #f6f0e4; }",
     ".btn.secondary { background: #1f1e1b; color: " + C.parchment + "; border: 1px solid #3a3833; }",
     ".btn.secondary:hover, .btn.secondary:focus-visible { background: #2a2925; }",
+    ".social { display: inline-flex; align-items: center; gap: 14px; }",
+    ".social a { display: inline-flex; color: " + C.secondary + "; transition: color .15s; }",
+    ".social a:hover, .social a:focus-visible { color: " + C.parchment + "; }",
+    ".social svg { display: block; width: 16px; height: 16px; }",
     ".join { display: inline-flex; align-items: center; background: " + C.parchment + "; color: " + C.deep + ";",
     '  font: 12px/1 "' + FONT + '", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }',
   ].join("\n");
@@ -112,7 +121,9 @@
     ".cta:hover, .cta:focus-visible { background: rgba(232, 224, 208, .1); }",
     ".join { height: 30px; padding: 0 14px; }",
     ".cta + .join { margin-left: 10px; }",
+    ".social { margin-left: auto; margin-right: 22px; }",
     ".signin { margin-left: auto; margin-right: 22px; }",
+    ".social + .signin { margin-left: 0; }",
     ".signin + .cta { margin-left: 0; }",
     ".tag { margin-left: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 14px;",
     "  border: 1px solid " + C.rule + "; color: " + C.secondary + ";",
@@ -122,6 +133,8 @@
     "  .row { padding: 0 32px; }",
     "}",
     "@media (max-width: 760px) {",
+    "  .social { display: none; }",
+    "  .social + .signin { margin-left: auto; }",
     "  .cta, .join, .tag { padding: 0 12px; }",
     "  .cta + .join { margin-left: 8px; }",
     "}",
@@ -152,6 +165,23 @@
     return e;
   }
 
+  var ICONS = {
+    // GitHub's mark (Octicons, MIT licence).
+    github: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+    // LinkedIn's "in" mark, used to link to the organization's page.
+    linkedin: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2.5" fill="currentColor"/><g fill="' + C.deep + '"><rect x="3" y="6.2" width="2.3" height="6.8"/><circle cx="4.15" cy="3.9" r="1.35"/><path d="M7 6.2h2.2v.95c.32-.6 1.1-1.12 2.25-1.12 2.35 0 2.75 1.5 2.75 3.45V13h-2.3V9.9c0-.85-.02-1.9-1.2-1.9-1.2 0-1.38.9-1.38 1.85V13H7z"/></g></svg>',
+  };
+
+  function social() {
+    var box = el("span", { class: "social" });
+    SOCIAL.forEach(function (item) {
+      var a = el("a", { href: item.href, target: "_blank", rel: "noopener", "aria-label": item.label, title: item.label });
+      a.innerHTML = ICONS[item.icon];
+      box.appendChild(a);
+    });
+    return box;
+  }
+
   function disabled(text, cls) {
     return el("span", { class: cls, role: "link", "aria-disabled": "true", title: "Opens soon" }, text);
   }
@@ -173,6 +203,7 @@
       if (product && internal) {
         row.appendChild(el("span", { class: "tag" }, "Internal"));
       } else if (product) {
+        row.appendChild(social());
         row.appendChild(el("a", { class: "signin", href: SIGN_IN }, "Sign In"));
         row.appendChild(el("a", { class: "cta btn secondary", href: SUBSCRIBE }, "Subscribe"));
         row.appendChild(el("a", { class: "join btn primary", href: JOIN }, "Join Org"));
@@ -184,6 +215,7 @@
           nav.appendChild(a);
         });
         nav.appendChild(disabled("Newsletter", "off"));
+        nav.appendChild(social());
         nav.appendChild(el("a", { class: "signin", href: SIGN_IN }, "Sign In"));
         nav.appendChild(el("a", { class: "cta btn secondary", href: SUBSCRIBE }, "Subscribe"));
         nav.appendChild(el("a", { class: "join btn primary", href: JOIN }, "Join Org"));
